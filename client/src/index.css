@@ -316,3 +316,129 @@ button:hover {
     text-xs font-medium text-secondary
     hover:bg-zinc-200 transition;
 }
+
+/* --- Floating Label Inputs --- */
+.floating-field {
+  @apply relative;
+}
+
+.floating-input {
+  @apply w-full h-11 px-3.5 rounded-lg bg-white
+    border border-zinc-200 text-sm text-secondary
+    outline-none transition-colors duration-200
+    focus:border-primary;
+}
+
+.floating-label {
+  @apply absolute left-3 top-1/2 -translate-y-1/2
+    px-1 bg-white text-xs font-medium text-zinc-500
+    pointer-events-none select-none
+    transition-all duration-200 ease-out;
+}
+
+.floating-input:focus + .floating-label,
+.floating-input:not(:placeholder-shown) + .floating-label {
+  @apply top-0 text-[11px];
+}
+
+.floating-input:focus + .floating-label {
+  @apply text-primary;
+}
+
+.floating-password-toggle {
+  @apply absolute right-3 top-5.5 -translate-y-1/2
+    text-secondary/45 hover:text-secondary
+    transition-colors;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-label {
+    transition: none;
+  }
+}
+
+/* --- Floating Input Validation --- */
+.floating-input.floating-input-error {
+  @apply border-rose-500 focus:border-rose-500;
+}
+
+.floating-input-error + .floating-label,
+.floating-input-error:focus + .floating-label {
+  @apply text-rose-600;
+}
+
+.floating-error-wrapper {
+  @apply grid opacity-0 -translate-y-1
+    transition-all duration-200 ease-out
+    motion-reduce:transition-none;
+
+  grid-template-rows: 0fr;
+}
+
+.floating-error-wrapper.is-visible {
+  @apply opacity-100 translate-y-0;
+
+  grid-template-rows: 1fr;
+}
+
+.floating-error {
+  @apply flex items-center gap-1.5
+    text-[11px] font-medium text-rose-600;
+}
+
+.floating-error-wrapper.is-visible .floating-error {
+  @apply pt-1.5;
+}
+
+/* --- Authentication Button --- */
+.btn-auth {
+  @apply relative isolate overflow-hidden
+    w-full h-11 mt-2 rounded-lg
+    inline-flex items-center justify-center gap-2
+    bg-primary text-white text-xs font-semibold
+    transition-all duration-300
+    hover:bg-primary/90
+    hover:shadow-lg hover:shadow-primary/20
+    active:scale-[0.98]
+    disabled:opacity-80
+    disabled:cursor-wait
+    disabled:shadow-none
+    disabled:active:scale-100
+    focus-visible:outline-2
+    focus-visible:outline-offset-2
+    focus-visible:outline-primary
+    motion-reduce:transition-none;
+}
+
+/* Loading shimmer */
+.btn-auth[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgb(255 255 255 / 15%) 50%,
+    transparent 75%
+  );
+
+  animation: auth-shimmer 1.5s infinite;
+}
+
+@keyframes auth-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-auth[aria-busy="true"]::after {
+    animation: none;
+  }
+}

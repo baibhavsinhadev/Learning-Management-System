@@ -2,6 +2,8 @@ import { useLocation } from "react-router-dom";
 
 import Toaster from "@/components/ui/Toaster";
 
+import AuthModal from "@/components/modal/AuthModal";
+
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -16,6 +18,7 @@ export default function App() {
       className={`flex flex-col bg-white font-urbanist ${isPlayer ? "h-screen overflow-hidden" : "min-h-screen"}`}
     >
       <Toaster />
+      <AuthModal />
       <Navbar />
 
       <main
