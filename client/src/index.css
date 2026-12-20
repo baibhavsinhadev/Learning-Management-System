@@ -20,15 +20,14 @@ html {
 }
 
 ::selection {
-  background-color: #ecfdf5;
-  color: #065f46;
+  @apply bg-primary/15 text-primary;
 }
 
 body {
   font-family: var(--font-urbanist);
   background-color: #ffffff;
   color: #0f172a;
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
 }
 
@@ -166,6 +165,154 @@ button:hover {
 }
 .dropdown-item-danger {
   @apply w-full flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer;
+}
+
+/* --- Floating Navbar --- */
+.floating-navbar-wrapper {
+  @apply sticky top-0 z-40 w-full
+    px-3 sm:px-6 lg:px-8
+    pt-3 sm:pt-4
+    pointer-events-none;
+}
+
+.floating-navbar {
+  @apply relative mx-auto max-w-6xl
+    flex items-center justify-between gap-3
+    h-14 sm:h-16 px-3 sm:px-5
+    rounded-full bg-white/85 backdrop-blur-xl
+    border border-zinc-200/80
+    shadow-sm shadow-zinc-900/5
+    pointer-events-auto;
+}
+
+/* --- Navbar Branding --- */
+.navbar-logo {
+  @apply inline-flex items-center gap-2.5
+    shrink-0 pl-1 sm:pl-2 select-none;
+}
+
+.navbar-logo-icon {
+  @apply h-7 w-auto
+    transition-transform duration-300
+    ease-[cubic-bezier(0.22,1,0.36,1)]
+    group-hover:-translate-y-0.5
+    motion-reduce:transition-none
+    motion-reduce:translate-y-0;
+}
+
+.navbar-brand {
+  @apply text-xl sm:text-2xl font-medium
+    tracking-tight leading-none
+    text-slate-900 whitespace-nowrap
+    transition-colors duration-300
+    group-hover:text-primary;
+}
+
+/* --- Elastic Navigation --- */
+.navbar-links {
+  @apply hidden md:flex items-center gap-1
+    absolute left-1/2 -translate-x-1/2
+    isolate;
+}
+
+.navbar-link {
+  @apply relative z-10 px-4 py-2
+    rounded-full whitespace-nowrap
+    text-xs font-semibold text-secondary/65
+    hover:text-primary
+    transition-colors duration-300;
+}
+
+.navbar-link-active {
+  @apply text-primary;
+}
+
+.navbar-indicator {
+  @apply absolute inset-y-0 left-0 right-0
+    z-0 rounded-full bg-indigo-50
+    opacity-0 pointer-events-none;
+
+  will-change: left, right;
+}
+
+/* Active Dropdown Link */
+.navbar-dropdown-item-active {
+  @apply bg-indigo-50 text-primary
+    hover:bg-indigo-50 hover:text-primary;
+}
+
+/* Avatar */
+.navbar-avatar-trigger {
+  @apply flex items-center gap-1.5
+    p-1 sm:pr-2.5 rounded-full
+    hover:bg-zinc-100 transition-colors duration-200;
+}
+
+.navbar-avatar {
+  @apply flex items-center justify-center
+    size-9 shrink-0 rounded-full
+    bg-indigo-50 border border-indigo-200
+    text-primary text-xs font-semibold;
+}
+
+/* Profile Dropdown */
+.navbar-dropdown {
+  @apply absolute right-0 top-[calc(100%+12px)]
+    w-60 rounded-2xl bg-white border border-zinc-200
+    shadow-xl shadow-zinc-900/5 overflow-hidden
+    opacity-0 invisible -translate-y-2 scale-95
+    origin-top-right pointer-events-none
+    transition-all duration-200
+    ease-[cubic-bezier(0.22,1,0.36,1)]
+    motion-reduce:transition-none;
+}
+
+.navbar-dropdown-open {
+  @apply opacity-100 visible translate-y-0
+    scale-100 pointer-events-auto;
+}
+
+.navbar-user-info {
+  @apply flex items-center gap-3 px-3.5 py-3.5
+    border-b border-zinc-100;
+}
+
+.navbar-dropdown-item {
+  @apply flex items-center gap-2.5
+    w-full px-3 py-2.5 rounded-lg
+    text-xs font-medium text-secondary/80
+    hover:bg-zinc-50 hover:text-secondary
+    transition-colors duration-200;
+}
+.navbar-logout {
+  @apply flex items-center gap-2.5
+    w-full px-3 py-2.5 rounded-lg
+    text-xs font-medium text-rose-600
+    hover:bg-rose-50 transition-colors duration-200;
+}
+
+/* Guest Authentication Buttons */
+.navbar-signin {
+  @apply px-3 sm:px-4 py-2 rounded-full
+    whitespace-nowrap text-xs font-semibold
+    text-secondary/70 hover:bg-zinc-100
+    hover:text-secondary transition-colors duration-200;
+}
+
+.navbar-cta {
+  @apply inline-flex items-center justify-center gap-1.5
+    px-4 sm:px-5 py-2.5 rounded-full whitespace-nowrap
+    bg-primary text-white text-xs font-semibold
+    hover:bg-primary/90 hover:shadow-md
+    hover:shadow-primary/20 active:scale-95
+    transition-all duration-300
+    motion-reduce:transition-none;
+}
+
+/* Keyboard Accessibility */
+.floating-navbar a:focus-visible,
+.floating-navbar button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
 }
 
 /* --- Modals --- */
@@ -441,4 +588,54 @@ button:hover {
   .btn-auth[aria-busy="true"]::after {
     animation: none;
   }
+}
+
+/* --- Authentication Role Selector --- */
+
+.auth-role-field {
+  @apply min-w-0;
+}
+
+.auth-role-label {
+  @apply mb-2 text-xs font-semibold text-secondary;
+}
+
+.auth-role-selector {
+  @apply relative isolate grid grid-cols-2 p-1
+    rounded-lg bg-zinc-100 border border-zinc-200;
+}
+
+.auth-role-indicator {
+  @apply absolute inset-y-1 left-1
+    w-[calc(50%-4px)] rounded-md
+    bg-indigo-50 border border-indigo-200
+    pointer-events-none
+    transition-transform duration-350
+    ease-[cubic-bezier(0.22,1,0.36,1)]
+    motion-reduce:transition-none;
+}
+
+.auth-role-option {
+  @apply relative z-10 flex items-center justify-center
+    gap-2 py-2.5 rounded-md
+    text-xs font-semibold text-secondary/65
+    hover:text-primary
+    transition-colors duration-300
+    disabled:cursor-not-allowed
+    focus-visible:outline-2
+    focus-visible:outline-primary
+    motion-reduce:transition-none;
+}
+
+.auth-role-option-active {
+  @apply text-primary;
+}
+
+.auth-role-description {
+  @apply mt-2 text-[11px] font-medium
+    leading-relaxed text-zinc-500;
+}
+
+.auth-role-field:disabled {
+  @apply opacity-60;
 }

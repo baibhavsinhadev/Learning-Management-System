@@ -1,24 +1,26 @@
 import { useLocation } from "react-router-dom";
 
 import Toaster from "@/components/ui/Toaster";
-
 import AuthModal from "@/components/modal/AuthModal";
-
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 import AppRouter from "@/routes/AppRouter";
 
+import useAuth from "./hooks/use-auth";
+
 export default function App() {
   const location = useLocation();
   const isPlayer = location.pathname.startsWith("/learn/");
+
+  const { isAuthModalOpen } = useAuth();
 
   return (
     <div
       className={`flex flex-col bg-white font-urbanist ${isPlayer ? "h-screen overflow-hidden" : "min-h-screen"}`}
     >
       <Toaster />
-      <AuthModal />
+      {isAuthModalOpen && <AuthModal />}
       <Navbar />
 
       <main

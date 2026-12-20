@@ -1,0 +1,44 @@
+import { useState, type ReactNode } from "react";
+import { AuthContext, type AuthMode, type User } from "@/context/auth-context";
+
+interface AuthProviderProps {
+  children: ReactNode;
+}
+
+export default function AuthProvider({ children }: AuthProviderProps) {
+  const [user, setUser] = useState<User | null>(null);
+  const [authMode, setAuthMode] = useState<AuthMode>("login");
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  const openAuthModal = (mode: AuthMode = "login") => {
+    setAuthMode(mode);
+    setIsAuthModalOpen(true);
+  };
+
+  const closeAuthModal = () => {
+    setIsAuthModalOpen(false);
+  };
+
+  const login = (authenticatedUser: User) => {
+    setUser(authenticatedUser);
+    closeAuthModal();
+  };
+
+  const logout = () => {
+    setUser(null);
+    closeAuthModal();
+  };
+
+  const value = {
+    user,
+    authMode,
+    isAuthModalOpen,
+    setAuthMode,
+    openAuthModal,
+    closeAuthModal,
+    login,
+    logout,
+  };
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}

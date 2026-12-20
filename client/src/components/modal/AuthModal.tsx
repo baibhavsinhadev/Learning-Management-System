@@ -16,18 +16,25 @@ import {
 } from "@/lib/auth-validation";
 
 import FloatingInput from "@/components/ui/floating-input";
+import useAuth from "@/hooks/use-auth";
+import ROLE_OPTIONS from "@/data/auth";
 
-const AuthModal = () => {
-  const [user, setUser] = useState();
+export default function AuthModal() {
+  const {
+    user,
+    authMode,
+    setAuthMode,
+    isAuthModalOpen,
+    closeAuthModal,
+    login,
+  } = useAuth();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [role, setRole] = useState<"student" | "instructor">("student");
-  const [authMode, setAuthMode] = useState<"login" | "register">("login");
 
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -35,8 +42,6 @@ const AuthModal = () => {
   const [touched, setTouched] = useState<
     Partial<Record<keyof AuthFields, boolean>>
   >({});
-
-  if (!isAuthModalOpen) return null;
 
   const handleBlur = (field: keyof AuthFields, value: string) => {
     setTouched((prev) => ({
@@ -89,7 +94,16 @@ const AuthModal = () => {
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
-      setUser(DUMMY_USER as any);
+      login(
+        authMode === "register"
+          ? {
+              ...DUMMY_USER,
+              name: name.trim(),
+              email: email.trim(),
+              role,
+            }
+          : DUMMY_USER,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +118,7 @@ const AuthModal = () => {
     setShowPassword(false);
   };
 
-  if (user) return null;
+  if (!isAuthModalOpen || user) return null;
 
   return (
     <div className="modal-backdrop">
@@ -112,7 +126,10 @@ const AuthModal = () => {
         <img src="/logo.svg" alt="Logo" className="h-8 w-full mb-10 mt-6" />
 
         <button
-          onClick={() => setIsAuthModalOpen(false)}
+          type="button"
+          onClick={closeAuthModal}
+          disabled={isLoading}
+          aria-label="Close authentication modal"
           className="absolute top-4 right-4 p-1.5 rounded-md"
         >
           <XIcon className="size-4" />
@@ -211,6 +228,44 @@ const AuthModal = () => {
             </button>
           </div>
 
+          {authMode === "register" && (
+            <fieldset className="auth-role-field" disabled={isLoading}>
+              <legend className="auth-role-label">I want to:</legend>
+
+              <div className="auth-role-selector">
+                {/* Sliding Indicator */}
+                <span
+                  aria-hidden="true"
+                  className={`auth-role-indicator ${
+                    role === "instructor" ? "translate-x-full" : "translate-x-0"
+                  }`}
+                />
+
+                {ROLE_OPTIONS.map(({ value, label, icon: Icon }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setRole(value)}
+                    aria-pressed={role === value}
+                    className={`auth-role-option ${
+                      role === value ? "auth-role-option-active" : ""
+                    }`}
+                  >
+                    <Icon className="size-4 shrink-0" />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <p className="auth-role-description" aria-live="polite">
+                {
+                  ROLE_OPTIONS.find((option) => option.value === role)
+                    ?.description
+                }
+              </p>
+            </fieldset>
+          )}
+
           <button
             type="submit"
             disabled={isLoading}
@@ -241,6 +296,4 @@ const AuthModal = () => {
       </div>
     </div>
   );
-};
-
-export default AuthModal;
+}
