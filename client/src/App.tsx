@@ -1,9 +1,9 @@
-import { Toaster } from "sonner";
+import Toaster from "@/components/ui/Toaster";
 
 export default function App() {
   return (
-    <div>
-      <Toaster position="bottom-right" />
-    </div>
+    <>
+      <Toaster />
+    </>
   );
 }
