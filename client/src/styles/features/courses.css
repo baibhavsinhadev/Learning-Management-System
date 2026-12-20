@@ -1,0 +1,25 @@
+/* --- Course UI --- */
+.lecture-row {
+  @apply p-3.5 rounded-lg bg-white border border-zinc-200 flex items-center justify-between hover:border-zinc-300 transition;
+}
+.lesson-row {
+  @apply p-3 rounded-lg bg-[#f8fafc] border border-zinc-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs;
+}
+.video-overlay-btn {
+  @apply absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition cursor-pointer;
+}
+.play-circle {
+  @apply w-12 h-12 rounded-full bg-white flex items-center justify-center border border-white/60 transition;
+}
+.group:hover .play-circle {
+  transform: scale(1.05);
+}
+.upload-zone {
+  @apply cursor-pointer flex flex-col items-center justify-center p-8 border-2 border-dashed border-zinc-200 hover:border-primary rounded-lg bg-zinc-50 hover:bg-zinc-50/80 transition text-center;
+}
+.badge-category {
+  @apply px-3.5 py-1 text-xs font-medium rounded-full bg-indigo-50 text-primary border border-indigo-200;
+}
+.badge-level {
+  @apply px-3.5 py-1 text-xs font-medium rounded-full bg-white border border-zinc-200 text-secondary/80;
+}

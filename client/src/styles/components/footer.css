@@ -1,0 +1,68 @@
+/* --- Footer --- */
+
+.footer {
+  @apply w-full bg-white border-t border-zinc-200;
+}
+
+.footer-container {
+  @apply max-w-6xl mx-auto
+    px-4 sm:px-6 lg:px-8;
+}
+
+.footer-main {
+  @apply flex flex-col md:flex-row
+    md:items-center md:justify-between
+    gap-6 py-10;
+}
+
+.footer-brand {
+  @apply flex flex-col items-start gap-3;
+}
+
+.footer-logo {
+  @apply inline-flex items-center gap-2.5
+    select-none;
+}
+
+.footer-description {
+  @apply max-w-64 text-xs font-medium
+    leading-relaxed text-secondary/60;
+}
+
+.footer-links {
+  @apply grid grid-cols-2 sm:grid-flow-col
+    sm:auto-cols-max sm:grid-cols-none
+    items-start gap-x-10 gap-y-6 lg:gap-x-16;
+}
+
+.footer-link-group {
+  @apply flex flex-col items-start gap-2.5;
+}
+
+.footer-link-heading {
+  @apply mb-1 text-sm font-semibold text-secondary;
+}
+
+.footer-link {
+  @apply text-sm font-medium text-secondary/65
+    hover:text-primary
+    transition-colors duration-200
+    focus-visible:outline-2
+    focus-visible:outline-offset-4
+    focus-visible:outline-primary
+    motion-reduce:transition-none;
+}
+
+.footer-bottom {
+  @apply flex flex-col sm:flex-row
+    sm:items-center sm:justify-between
+    gap-3 py-5 border-t border-zinc-200;
+}
+
+.footer-copyright {
+  @apply text-xs text-secondary/50;
+}
+
+.footer-legal-links {
+  @apply flex flex-wrap items-center gap-4;
+}

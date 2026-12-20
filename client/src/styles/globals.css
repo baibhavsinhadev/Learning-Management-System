@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+@import "./theme.css";
+@import "./base.css";
+@import "./components/buttons.css";
+@import "./components/inputs.css";
+@import "./components/cards.css";
+@import "./components/navbar.css";
+@import "./components/modal.css";
+@import "./features/courses.css";
+@import "./features/player.css";
+@import "./features/instructor.css";
+@import "./components/toaster.css";
+@import "./components/auth.css";
+@import "./components/cta.css";
+@import "./components/footer.css";

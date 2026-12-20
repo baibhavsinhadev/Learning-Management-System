@@ -1,0 +1,7 @@
+/* --- Player --- */
+.player-sidebar-desktop {
+  @apply hidden lg:flex w-80 xl:w-88 bg-white border-l border-zinc-200 p-5 flex-col h-full overflow-y-auto shrink-0 min-w-0;
+}
+.player-sidebar-mobile-overlay {
+  @apply relative w-full max-w-sm bg-white h-full flex flex-col p-5 overflow-y-auto border-l border-zinc-200 z-10;
+}

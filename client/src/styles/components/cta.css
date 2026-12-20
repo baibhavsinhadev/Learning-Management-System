@@ -1,0 +1,27 @@
+/* --- Call To Action --- */
+
+.cta-section {
+  @apply w-full max-w-6xl mx-auto
+    px-4 sm:px-6 lg:px-8 py-12 sm:py-16;
+}
+
+.cta-container {
+  @apply flex flex-col items-center text-center
+    rounded-xl border border-zinc-200 bg-white
+    px-6 py-12 sm:py-16;
+}
+
+.cta-title {
+  @apply text-2xl sm:text-3xl lg:text-4xl
+    font-semibold tracking-tight text-slate-900;
+}
+
+.cta-description {
+  @apply mt-3 max-w-md text-sm
+    leading-relaxed text-secondary/60;
+}
+
+.cta-actions {
+  @apply mt-6 flex flex-wrap
+    items-center justify-center gap-3;
+}

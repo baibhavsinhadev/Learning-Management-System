@@ -1,0 +1,7 @@
+/* --- Instructor Panel --- */
+.stat-card-icon {
+  @apply absolute right-0 top-0 flex size-12 items-center justify-center rounded-bl-xl rounded-tr-xl bg-secondary/15 text-secondary/80 transition;
+}
+.empty-state-icon-wrap {
+  @apply mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/5;
+}

@@ -1,0 +1,17 @@
+/* --- Modals --- */
+.modal-backdrop {
+  @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/40;
+  animation: fadeIn 0.15s ease-out;
+}
+.modal-card {
+  @apply relative w-full max-w-sm p-6 overflow-hidden rounded-xl bg-white border border-zinc-200;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

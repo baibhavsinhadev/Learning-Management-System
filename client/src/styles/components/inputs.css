@@ -1,0 +1,98 @@
+/* --- Inputs / Form fields --- */
+.input-icon {
+  @apply w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+}
+.field-input {
+  @apply w-full px-3.5 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+}
+.field-textarea {
+  @apply w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm placeholder-zinc-400 focus:outline-hidden focus:border-primary transition resize-y;
+}
+.field-input-sm {
+  @apply w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+}
+.field-select {
+  @apply w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:outline-hidden focus:border-primary transition;
+}
+.composer-input {
+  @apply px-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary;
+}
+.lesson-title-input {
+  @apply flex-1 px-2.5 py-1.5 bg-white border border-zinc-200 rounded-md text-xs font-medium focus:outline-hidden focus:border-primary transition;
+}
+.search-input {
+  @apply w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+}
+
+/* --- Floating Label Inputs --- */
+.floating-field {
+  @apply relative;
+}
+
+.floating-input {
+  @apply w-full h-11 px-3.5 rounded-lg bg-white
+    border border-zinc-200 text-sm text-secondary
+    outline-none transition-colors duration-200
+    focus:border-primary;
+}
+
+.floating-label {
+  @apply absolute left-3 top-1/2 -translate-y-1/2
+    px-1 bg-white text-xs font-medium text-zinc-500
+    pointer-events-none select-none
+    transition-all duration-200 ease-out;
+}
+
+.floating-input:focus + .floating-label,
+.floating-input:not(:placeholder-shown) + .floating-label {
+  @apply top-0 text-[11px];
+}
+
+.floating-input:focus + .floating-label {
+  @apply text-primary;
+}
+
+.floating-password-toggle {
+  @apply absolute right-3 top-5.5 -translate-y-1/2
+    text-secondary/45 hover:text-secondary
+    transition-colors;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-label {
+    transition: none;
+  }
+}
+
+/* --- Floating Input Validation --- */
+.floating-input.floating-input-error {
+  @apply border-rose-500 focus:border-rose-500;
+}
+
+.floating-input-error + .floating-label,
+.floating-input-error:focus + .floating-label {
+  @apply text-rose-600;
+}
+
+.floating-error-wrapper {
+  @apply grid opacity-0 -translate-y-1
+    transition-all duration-200 ease-out
+    motion-reduce:transition-none;
+
+  grid-template-rows: 0fr;
+}
+
+.floating-error-wrapper.is-visible {
+  @apply opacity-100 translate-y-0;
+
+  grid-template-rows: 1fr;
+}
+
+.floating-error {
+  @apply flex items-center gap-1.5
+    text-[11px] font-medium text-rose-600;
+}
+
+.floating-error-wrapper.is-visible .floating-error {
+  @apply pt-1.5;
+}
