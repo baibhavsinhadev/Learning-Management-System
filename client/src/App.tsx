@@ -1,18 +1,30 @@
+import { useLocation } from "react-router-dom";
+
 import Toaster from "@/components/ui/Toaster";
-import AppRouter from "./routes/AppRouter";
+
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+
+import AppRouter from "@/routes/AppRouter";
 
 export default function App() {
+  const location = useLocation();
+  const isPlayer = location.pathname.startsWith("/learn/");
+
   return (
-    <>
+    <div
+      className={`flex flex-col bg-white font-urbanist ${isPlayer ? "h-screen overflow-hidden" : "min-h-screen"}`}
+    >
       <Toaster />
+      <Navbar />
 
-      <p>Navbar</p>
-
-      <main>
+      <main
+        className={`flex-1 ${isPlayer ? "h-full min-h-0 overflow-hidden" : ""}`}
+      >
         <AppRouter />
       </main>
 
-      <p>Footer</p>
-    </>
+      {!isPlayer && <Footer />}
+    </div>
   );
 }
