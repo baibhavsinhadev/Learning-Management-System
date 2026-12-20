@@ -43,7 +43,7 @@ export const DUMMY_COURSES = [
     category: "Development",
     level: "Intermediate",
     price: 0,
-    thumbnail: "/images/course_cover_3.jpg",
+    thumbnail: "/images/course/course_cover_3.jpg",
     instructor: "6adf50ad65b2191156e7f388",
     instructorName: "John Doe",
     lectures: [
@@ -79,7 +79,7 @@ export const DUMMY_COURSES = [
     category: "Development",
     level: "Intermediate",
     price: 49.99,
-    thumbnail: "/images/course_cover_2.jpg",
+    thumbnail: "/images/course/course_cover_2.jpg",
     instructor: "6adb1351fca76571a44319e9",
     instructorName: "Natalie Storm, Design Department",
     lectures: [
@@ -104,7 +104,7 @@ export const DUMMY_COURSES = [
     createdAt: "2026-10-23T07:57:05.744Z",
     updatedAt: "2026-10-29T10:13:02.241Z",
     progressPercentage: 0,
-    completedLecturesCount: 0,
+    completedLecturesCount: 30,
     isCompleted: false,
   },
   {
@@ -115,7 +115,7 @@ export const DUMMY_COURSES = [
     category: "Design",
     level: "Beginner",
     price: 0,
-    thumbnail: "/images/course_cover_1.jpg",
+    thumbnail: "/images/course/course_cover_1.jpg",
     instructor: "6adb1351fca76571a44319e9",
     instructorName: "Natalie Storm, Design Department",
     lectures: [

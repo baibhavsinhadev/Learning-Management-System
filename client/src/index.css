@@ -107,7 +107,7 @@ button:hover {
   @apply mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition;
 }
 .btn-browse-all {
-  @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium transition;
+  @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-primary/50 text-primary bg-white hover:bg-primary/5 text-xs font-medium transition;
 }
 
 /* --- Inputs / Form fields --- */
@@ -638,4 +638,32 @@ button:hover {
 
 .auth-role-field:disabled {
   @apply opacity-60;
+}
+
+/* --- Call To Action --- */
+
+.cta-section {
+  @apply w-full max-w-6xl mx-auto
+    px-4 sm:px-6 lg:px-8 py-12 sm:py-16;
+}
+
+.cta-container {
+  @apply flex flex-col items-center text-center
+    rounded-xl border border-zinc-200 bg-white
+    px-6 py-12 sm:py-16;
+}
+
+.cta-title {
+  @apply text-2xl sm:text-3xl lg:text-4xl
+    font-semibold tracking-tight text-slate-900;
+}
+
+.cta-description {
+  @apply mt-3 max-w-md text-sm
+    leading-relaxed text-secondary/60;
+}
+
+.cta-actions {
+  @apply mt-6 flex flex-wrap
+    items-center justify-center gap-3;
 }
