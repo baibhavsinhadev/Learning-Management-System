@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { DUMMY_USER } from "@/assets/assets";
 import {
   XIcon,
@@ -19,6 +19,7 @@ import ROLE_OPTIONS from "@/data/auth";
 import FloatingInput from "@/components/ui/floating-input";
 import useAuth from "@/hooks/use-auth";
 import useScrollLock from "@/hooks/use-scroll-lock";
+import useOutsideClick from "@/hooks/use-outside-click";
 
 export default function AuthModal() {
   const {
@@ -29,6 +30,8 @@ export default function AuthModal() {
     closeAuthModal,
     login,
   } = useAuth();
+
+  const modalRef = useRef<HTMLDivElement>(null);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -119,12 +122,22 @@ export default function AuthModal() {
     setShowPassword(false);
   };
 
-  useScrollLock(Boolean(isAuthModalOpen));
-  if (!isAuthModalOpen || user) return null;
+  const isOpen = isAuthModalOpen && !user;
+
+  useOutsideClick(modalRef, closeAuthModal, isOpen && !isLoading);
+  useScrollLock(isOpen);
+
+  if (!isOpen) return null;
 
   return (
     <div className="modal-backdrop">
-      <div className="modal-card">
+      <div
+        ref={modalRef}
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label={authMode === "login" ? "Sign in" : "Create account"}
+      >
         <img src="/logo.svg" alt="Logo" className="h-8 w-full mb-10 mt-6" />
 
         <button

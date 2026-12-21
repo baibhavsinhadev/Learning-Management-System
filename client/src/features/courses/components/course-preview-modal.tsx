@@ -1,5 +1,8 @@
+import { useRef } from "react";
 import { XIcon } from "lucide-react";
+
 import useScrollLock from "@/hooks/use-scroll-lock";
+import useOutsideClick from "@/hooks/use-outside-click";
 
 interface CoursePreviewModalProps {
   previewVideo: { title: string; url: string } | null;
@@ -10,19 +13,21 @@ export default function CoursePreviewModal({
   previewVideo,
   onClose,
 }: CoursePreviewModalProps) {
-  useScrollLock(Boolean(previewVideo));
+  const modalRef = useRef<HTMLDivElement>(null);
+  const isOpen = Boolean(previewVideo);
+
+  useScrollLock(isOpen);
+  useOutsideClick(modalRef, onClose, isOpen);
+
   if (!previewVideo) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={previewVideo.title}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60">
       <div
-        onClick={(event) => event.stopPropagation()}
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={previewVideo.title}
         className="relative w-full max-w-3xl rounded-xl bg-white overflow-hidden border border-zinc-200"
       >
         <div className="flex items-center justify-between p-3.5 border-b border-zinc-100 bg-[#f8fafc]">
@@ -30,7 +35,12 @@ export default function CoursePreviewModal({
             {previewVideo.title}
           </span>
 
-          <button onClick={onClose} className="btn-icon-subtle">
+          <button
+            type="button"
+            onClick={onClose}
+            className="btn-icon-subtle"
+            aria-label="Close course preview"
+          >
             <XIcon className="size-4" />
           </button>
         </div>

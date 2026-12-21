@@ -1,0 +1,60 @@
+/* --- Learning Empty State --- */
+
+.learning-empty-state {
+  @apply flex flex-col items-center justify-center
+    min-h-[55dvh] px-6 py-16 text-center;
+}
+
+.learning-empty-title {
+  @apply text-lg sm:text-xl font-semibold
+    tracking-tight text-secondary mb-2;
+}
+
+.learning-empty-description {
+  @apply max-w-sm text-xs sm:text-sm
+    leading-relaxed text-secondary/60 mb-6;
+}
+
+/* --- Empty State Illustration --- */
+
+.learning-empty-illustration {
+  @apply relative flex items-center justify-center
+    size-36 mb-6 select-none pointer-events-none;
+}
+
+.learning-empty-orbit {
+  @apply absolute inset-2 rounded-full bg-indigo-50;
+}
+
+.learning-empty-orbit::after {
+  content: "";
+
+  @apply absolute inset-3 rounded-full
+    border border-dashed border-indigo-200;
+}
+
+.learning-empty-paper {
+  @apply absolute w-24 h-20 rounded-xl
+    bg-white border border-indigo-200;
+}
+
+.learning-empty-paper-left {
+  transform: rotate(-12deg);
+}
+
+.learning-empty-paper-right {
+  transform: rotate(12deg);
+}
+
+.learning-empty-book {
+  @apply relative flex items-center justify-center
+    w-24 h-20 rounded-xl bg-white
+    border border-indigo-200 text-primary shadow-sm;
+}
+
+.learning-empty-plus {
+  @apply absolute bottom-5 right-4
+    flex items-center justify-center size-8
+    rounded-full bg-primary text-white
+    border-3 border-white;
+}

@@ -103,8 +103,8 @@ export const DUMMY_COURSES = [
     enrolledStudents: ["6adb1351fca76571a44319ea", "6adf50ad65b2191156e7f388"],
     createdAt: "2026-10-23T07:57:05.744Z",
     updatedAt: "2026-10-29T10:13:02.241Z",
-    progressPercentage: 0,
-    completedLecturesCount: 30,
+    progressPercentage: 100,
+    completedLecturesCount: 2,
     isCompleted: false,
   },
   {
