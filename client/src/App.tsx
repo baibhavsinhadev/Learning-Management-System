@@ -1,9 +1,11 @@
 import { useLocation } from "react-router-dom";
 
 import Toaster from "@/components/ui/toaster";
-import AuthModal from "@/components/modal/AuthModal";
+
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+import AuthModal from "@/features/auth/components/AuthModal";
 
 import AppRouter from "@/routes/AppRouter";
 

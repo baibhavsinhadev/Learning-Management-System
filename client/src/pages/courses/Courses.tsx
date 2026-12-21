@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { SearchXIcon } from "lucide-react";
 import { DUMMY_COURSES } from "@/assets/assets";
-import type { CourseData } from "@/components/ui/course-card";
 import useAuth from "@/hooks/use-auth";
 
 import ExpandableSearch from "@/components/ui/expandable-search";
-import CourseCard from "@/components/ui/course-card";
-import CourseCardSkeleton from "@/components/ui/course-card-skeleton";
-import CategorySkeleton from "@/components/ui/category-skeleton";
+
+import type { CourseData } from "@/features/courses/components/course-card";
+import CourseCard from "@/features/courses/components/course-card";
+import CourseCardSkeleton from "@/features/courses/components/course-card-skeleton";
+import CategorySkeleton from "@/features/courses/components/category-skeleton";
 
 export default function Courses() {
   const { user } = useAuth();

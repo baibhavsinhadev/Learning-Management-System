@@ -1,8 +1,8 @@
 import useAuth from "@/hooks/use-auth";
 import { useEffect, useState } from "react";
 import { DUMMY_COURSES } from "@/assets/assets";
-import type { CourseData } from "@/components/ui/course-card";
-import CourseCard from "@/components/ui/course-card";
+import type { CourseData } from "@/features/courses/components/course-card";
+import CourseCard from "@/features/courses/components/course-card";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon } from "lucide-react";
 
