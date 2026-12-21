@@ -1,7 +1,96 @@
-/* --- Player --- */
+/* --- Desktop Player Sidebar --- */
 .player-sidebar-desktop {
-  @apply hidden lg:flex w-80 xl:w-88 bg-white border-l border-zinc-200 p-5 flex-col h-full overflow-y-auto shrink-0 min-w-0;
+  @apply hidden lg:flex h-full min-w-0 shrink-0 overflow-hidden;
+  width: 0;
+  transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.player-sidebar-desktop-open {
+  @apply w-80 xl:w-88;
+}
+
+.player-sidebar-desktop-content {
+  @apply flex flex-col w-80 xl:w-88 h-full shrink-0
+    bg-white border-l border-zinc-200 p-5
+    overflow-y-auto overscroll-contain;
+
+  transform: translateX(100%);
+  opacity: 0;
+
+  transition:
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease;
+}
+
+.player-sidebar-desktop-open .player-sidebar-desktop-content {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* --- Player Empty State --- */
+.player-empty-state {
+  @apply flex flex-col items-center justify-center
+    min-h-[65dvh] px-6 py-16 text-center;
+}
+
+.player-empty-icon {
+  @apply flex items-center justify-center
+    size-16 mb-5 rounded-2xl
+    bg-indigo-50 text-primary border border-indigo-100;
+}
+
+/* --- Mobile Player Sidebar --- */
+.player-sidebar-mobile {
+  @apply fixed inset-0 z-50 flex justify-end
+    lg:hidden overflow-hidden;
+
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: visibility 350ms;
+}
+
+.player-sidebar-mobile-open {
+  visibility: visible;
+  pointer-events: auto;
+
+  transition: visibility 0ms;
+}
+
+/* --- Sidebar Backdrop --- */
+.player-sidebar-backdrop {
+  @apply absolute inset-0 bg-secondary/40;
+
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.player-sidebar-mobile-open .player-sidebar-backdrop {
+  opacity: 1;
+}
+
+/* --- Sliding Sidebar Panel --- */
 .player-sidebar-mobile-overlay {
-  @apply relative w-full max-w-sm bg-white h-full flex flex-col p-5 overflow-y-auto border-l border-zinc-200 z-10;
+  @apply relative flex flex-col
+    w-full max-w-sm h-full min-w-0
+    bg-white border-l border-zinc-200
+    p-5 overflow-y-auto overscroll-contain;
+
+  transform: translateX(100%);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.player-sidebar-mobile-open .player-sidebar-mobile-overlay {
+  transform: translateX(0);
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .player-sidebar-desktop,
+  .player-sidebar-desktop-content,
+  .player-sidebar-mobile,
+  .player-sidebar-backdrop,
+  .player-sidebar-mobile-overlay {
+    transition: none;
+  }
 }
