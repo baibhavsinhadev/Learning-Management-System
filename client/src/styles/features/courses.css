@@ -23,3 +23,80 @@
 .badge-level {
   @apply px-3.5 py-1 text-xs font-medium rounded-full bg-white border border-zinc-200 text-secondary/80;
 }
+
+/* --- Course Discovery Toolbar --- */
+.course-toolbar {
+  @apply flex flex-col gap-4 mb-6;
+}
+
+.course-toolbar-top {
+  @apply flex items-center gap-3 min-w-0;
+}
+
+/* Category Filters */
+.course-categories {
+  @apply flex flex-1 min-w-0 items-center gap-1
+    overflow-x-auto;
+
+  scrollbar-width: none;
+}
+
+.course-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.course-category {
+  @apply inline-flex items-center justify-center
+    gap-2 shrink-0 h-10 px-3.5
+    rounded-lg border border-transparent
+    whitespace-nowrap text-xs font-semibold
+    text-secondary/65
+    hover:bg-zinc-50 hover:text-secondary
+    transition-colors duration-200
+    focus-visible:outline-2
+    focus-visible:-outline-offset-2
+    focus-visible:outline-primary
+    motion-reduce:transition-none;
+}
+
+.course-category-active {
+  @apply bg-indigo-50 border-indigo-200
+    text-primary hover:bg-indigo-50
+    hover:text-primary;
+}
+
+.course-category-count {
+  @apply inline-flex items-center justify-center
+    min-w-5 h-5 px-1.5 rounded-md
+    bg-zinc-100 text-secondary/60
+    text-[10px] font-semibold tabular-nums
+    transition-colors duration-200;
+}
+
+.course-category-active .course-category-count {
+  @apply bg-primary/10 text-primary;
+}
+
+.course-category-skeleton {
+  @apply inline-flex items-center justify-center
+    gap-2 shrink-0 h-10 px-3.5
+    rounded-lg border border-zinc-100
+    pointer-events-none select-none;
+}
+
+/* Search */
+.course-toolbar-search {
+  @apply flex items-center justify-end
+    shrink-0 max-w-[75%] sm:max-w-[50%];
+}
+
+.course-empty-state {
+  @apply flex flex-col items-center justify-center
+    min-h-80 px-6 py-12 text-center;
+}
+
+.course-empty-icon {
+  @apply flex items-center justify-center
+    size-14 mb-4 rounded-2xl
+    bg-indigo-50 text-primary border border-indigo-100;
+}

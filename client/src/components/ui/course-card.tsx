@@ -99,13 +99,13 @@ export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
             )}
           </div>
 
-          <button className="btn-pill-primary">
+          <span className="btn-pill-primary">
             {isEnrolled
               ? course.progressPercentage === 100
                 ? "Completed"
                 : "Continue"
               : "Details"}
-          </button>
+          </span>
         </div>
       </div>
     </Link>

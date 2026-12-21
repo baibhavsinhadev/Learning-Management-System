@@ -20,9 +20,6 @@
 .lesson-title-input {
   @apply flex-1 px-2.5 py-1.5 bg-white border border-zinc-200 rounded-md text-xs font-medium focus:outline-hidden focus:border-primary transition;
 }
-.search-input {
-  @apply w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
-}
 
 /* --- Floating Label Inputs --- */
 .floating-field {
@@ -95,4 +92,58 @@
 
 .floating-error-wrapper.is-visible .floating-error {
   @apply pt-1.5;
+}
+
+/* --- Expandable Search --- */
+.expandable-search {
+  @apply relative flex items-center
+    w-10 h-10 max-w-full overflow-hidden
+    rounded-lg bg-zinc-50 border border-zinc-200
+    transition-[width,border-color,background-color,box-shadow]
+    duration-350
+    ease-[cubic-bezier(0.22,1,0.36,1)]
+    motion-reduce:transition-none;
+}
+
+.expandable-search.is-expanded {
+  @apply w-80 bg-white duration-500
+    motion-reduce:transition-none;
+}
+
+.expandable-search:focus-within {
+  @apply border-primary ring-2 ring-primary/10;
+}
+
+.expandable-search-trigger {
+  @apply flex items-center justify-center
+    size-9.5 shrink-0 rounded-lg
+    text-secondary/65 hover:text-primary
+    transition-colors duration-200;
+}
+
+.expandable-search-input {
+  @apply flex-1 min-w-0 w-0 h-full
+    bg-transparent outline-none
+    text-xs sm:text-sm text-secondary
+    placeholder-zinc-400
+    opacity-0 pointer-events-none
+    transition-opacity duration-200
+    motion-reduce:transition-none;
+}
+
+.expandable-search-close {
+  @apply flex items-center justify-center
+    size-7 shrink-0 mr-1.5 rounded-md
+    text-secondary/45
+    hover:text-secondary hover:bg-zinc-100
+    opacity-0 pointer-events-none
+    transition-[opacity,color,background-color]
+    duration-200
+    motion-reduce:transition-none;
+}
+
+.expandable-search.is-expanded .expandable-search-input,
+.expandable-search.is-expanded .expandable-search-close {
+  @apply opacity-100 pointer-events-auto delay-100
+    motion-reduce:delay-0;
 }
