@@ -1,5 +1,5 @@
 import { XIcon } from "lucide-react";
-import { useEffect } from "react";
+import useScrollLock from "@/hooks/use-scroll-lock";
 
 interface CoursePreviewModalProps {
   previewVideo: { title: string; url: string } | null;
@@ -10,19 +10,7 @@ export default function CoursePreviewModal({
   previewVideo,
   onClose,
 }: CoursePreviewModalProps) {
-  const isOpen = Boolean(previewVideo);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isOpen]);
-
+  useScrollLock(Boolean(previewVideo));
   if (!previewVideo) return null;
 
   return (

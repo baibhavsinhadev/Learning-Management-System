@@ -1,7 +1,9 @@
-interface SkeletonProps {
-  className?: string;
-}
+import type { ComponentPropsWithoutRef } from "react";
 
-export default function Skeleton({ className = "" }: SkeletonProps) {
-  return <div aria-hidden="true" className={`skeleton ${className}`} />;
+type SkeletonProps = ComponentPropsWithoutRef<"div">;
+
+export default function Skeleton({ className = "", ...props }: SkeletonProps) {
+  return (
+    <div {...props} aria-hidden="true" className={`skeleton ${className}`} />
+  );
 }

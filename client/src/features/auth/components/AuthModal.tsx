@@ -15,9 +15,10 @@ import {
   type AuthFields,
 } from "@/lib/auth-validation";
 
+import ROLE_OPTIONS from "@/data/auth";
 import FloatingInput from "@/components/ui/floating-input";
 import useAuth from "@/hooks/use-auth";
-import ROLE_OPTIONS from "@/data/auth";
+import useScrollLock from "@/hooks/use-scroll-lock";
 
 export default function AuthModal() {
   const {
@@ -118,6 +119,7 @@ export default function AuthModal() {
     setShowPassword(false);
   };
 
+  useScrollLock(Boolean(isAuthModalOpen));
   if (!isAuthModalOpen || user) return null;
 
   return (

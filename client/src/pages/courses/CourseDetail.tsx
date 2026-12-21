@@ -13,6 +13,7 @@ import useAuth from "@/hooks/use-auth";
 import CourseCurriculamList from "@/features/courses/components/course-curriculam-list";
 import CourseEnrollCard from "@/features/courses/components/course-enroll-card";
 import CoursePreviewModal from "@/features/courses/components/course-preview-modal";
+import CourseDetailSkeleton from "@/features/courses/components/course-detail-skeleton";
 
 export default function CourseDetail() {
   const { courseId } = useParams<{ courseId: string }>();
@@ -35,26 +36,19 @@ export default function CourseDetail() {
   useEffect(() => {
     setLoading(true);
     setCourse(null);
+    setPreviewVideo(null);
 
-    const fetchCourse = () => {
+    const timeout = window.setTimeout(() => {
       const selectedCourse = DUMMY_COURSES.find(
         (course) => course._id === courseId,
       );
 
-      if (!selectedCourse) {
-        setLoading(false);
-        return;
-      }
-
-      setCourse(selectedCourse);
+      setCourse(selectedCourse ?? null);
       setLoading(false);
-    };
-
-    // Simulate an API request
-    const timeout = window.setTimeout(fetchCourse, 0);
+    }, 500);
 
     return () => window.clearTimeout(timeout);
-  }, [courseId, user]);
+  }, [courseId]);
 
   const handleEnroll = async () => {
     if (!user) return;
@@ -67,7 +61,7 @@ export default function CourseDetail() {
     }, 1000);
   };
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <CourseDetailSkeleton />;
   if (!course)
     return (
       <div className="course-empty-state">
