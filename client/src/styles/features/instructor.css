@@ -5,3 +5,76 @@
 .empty-state-icon-wrap {
   @apply mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/5;
 }
+
+/* --- Instructor Empty State --- */
+
+.instructor-empty-state {
+  @apply flex flex-col items-center justify-center
+    min-h-100 px-6 py-14 text-center;
+}
+
+.instructor-empty-title {
+  @apply text-lg sm:text-xl font-semibold
+    tracking-tight text-secondary mb-2;
+}
+
+.instructor-empty-description {
+  @apply max-w-sm text-xs sm:text-sm
+    leading-relaxed text-secondary/60 mb-6;
+}
+
+/* --- Empty State Illustration --- */
+
+.instructor-empty-illustration {
+  @apply relative flex items-center justify-center
+    size-36 mb-6 select-none pointer-events-none;
+}
+
+.instructor-empty-orbit {
+  @apply absolute inset-2 rounded-full bg-indigo-50;
+}
+
+.instructor-empty-orbit::after {
+  content: "";
+
+  @apply absolute inset-3 rounded-full
+    border border-dashed border-indigo-200;
+}
+
+/* --- Stacked Course Cards --- */
+
+.instructor-empty-paper {
+  @apply absolute w-24 h-20 rounded-xl
+    bg-white border border-indigo-200;
+}
+
+.instructor-empty-paper-left {
+  transform: rotate(-12deg);
+}
+
+.instructor-empty-paper-right {
+  transform: rotate(12deg);
+}
+
+.instructor-empty-course {
+  @apply relative w-24 h-20 p-2 rounded-xl
+    bg-white border border-indigo-200 shadow-sm;
+}
+
+.instructor-empty-thumbnail {
+  @apply flex items-center justify-center
+    w-full h-10 rounded-md bg-indigo-50;
+}
+
+.instructor-empty-play {
+  @apply flex items-center justify-center
+    size-6 rounded-full bg-white
+    border border-indigo-200;
+}
+
+.instructor-empty-plus {
+  @apply absolute bottom-5 right-4
+    flex items-center justify-center size-8
+    rounded-full bg-primary text-white
+    border-3 border-white;
+}
