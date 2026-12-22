@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { DUMMY_COURSES } from "@/assets/assets";
-import useAuth from "@/hooks/use-auth";
 import { toast } from "sonner";
 import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
+import useAuth from "@/hooks/use-auth";
 import StatCard from "@/features/instructor/components/StatCard";
-import InstructorEmptyState from "@/features/instructor/components/InstructorEmptyState";
 import CourseItemRow from "@/features/instructor/components/CourseItemRow";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
+import InstructorEmptyState from "@/features/instructor/components/InstructorEmptyState";
+import StatCardSkeleton from "@/features/instructor/components/StatCardSkeleton";
+import CourseItemRowSkeleton from "@/features/instructor/components/CourseItemRowSkeleton";
 
 export interface LectureData {
   _id?: string;
@@ -39,6 +41,8 @@ export default function InstructorPanel() {
   const [courseToDelete, setCourseToDelete] =
     useState<InstructorCourseData | null>(null);
 
+  const isPageLoading = loading || isAuthLoading;
+
   const navigate = useNavigate();
 
   const fetchInstructorCourses = async () => {
@@ -59,10 +63,12 @@ export default function InstructorPanel() {
 
       if (!user) {
         toast.info("Sign in required", {
+          id: "instructor-auth-required",
           description: "Please sign in to access the instructor dashboard.",
         });
       } else {
         toast.warning("Access restricted", {
+          id: "instructor-access-restricted",
           description:
             "You need an instructor account or administrator privileges to access this dashboard.",
         });
@@ -71,7 +77,14 @@ export default function InstructorPanel() {
       return;
     }
 
-    if (user) fetchInstructorCourses();
+    setLoading(true);
+
+    const timeout = window.setTimeout(() => {
+      setCourses(DUMMY_COURSES as InstructorCourseData[]);
+      setLoading(false);
+    }, 500);
+
+    return () => window.clearTimeout(timeout);
   }, [user, isAuthLoading, navigate]);
 
   const totalStudents = courses.reduce(
@@ -162,16 +175,23 @@ export default function InstructorPanel() {
           </Link>
         </div>
 
-        <div className="mb-8 flex max-md:flex-wrap gap-4">
-          {stats.map(({ icon, label, value, description }, index) => (
-            <StatCard
-              key={index}
-              icon={icon}
-              label={label}
-              value={value}
-              description={description}
-            />
-          ))}
+        <div
+          className="mb-8 flex max-md:flex-wrap gap-4"
+          aria-busy={isPageLoading}
+        >
+          {isPageLoading
+            ? Array.from({ length: 3 }, (_, index) => (
+                <StatCardSkeleton key={index} />
+              ))
+            : stats.map(({ icon, label, value, description }) => (
+                <StatCard
+                  key={label}
+                  icon={icon}
+                  label={label}
+                  value={value}
+                  description={description}
+                />
+              ))}
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
@@ -185,11 +205,15 @@ export default function InstructorPanel() {
             </div>
           </div>
 
-          {loading ? (
-            <div className="min-h-100 flex items-center justify-center">
-              <p className="text-sm text-secondary/60">
-                Loading your courses...
-              </p>
+          {isPageLoading ? (
+            <div
+              role="status"
+              aria-label="Loading your courses"
+              className="divide-y divide-zinc-100"
+            >
+              {Array.from({ length: 5 }, (_, index) => (
+                <CourseItemRowSkeleton key={index} />
+              ))}
             </div>
           ) : courses.length > 0 ? (
             <div className="divide-y divide-zinc-100">

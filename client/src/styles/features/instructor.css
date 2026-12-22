@@ -78,3 +78,19 @@
     rounded-full bg-primary text-white
     border-3 border-white;
 }
+
+/* --- Instructor Statistics Skeleton --- */
+
+.instructor-stat-skeleton {
+  @apply flex-1 min-w-0 max-md:min-w-40
+    rounded-xl border border-zinc-200
+    bg-white p-5;
+}
+
+/* --- Instructor Course Row Skeleton --- */
+
+.instructor-course-row-skeleton {
+  @apply flex flex-col sm:flex-row
+    sm:items-center gap-4 sm:gap-5
+    px-5 py-5;
+}
