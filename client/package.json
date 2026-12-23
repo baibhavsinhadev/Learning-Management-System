@@ -1,13 +1,19 @@
 {
-  "name": "client",
+  "name": "greatskills-client",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "GreatSkills — A modern learning management platform.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "lint:fix": "oxlint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -26,6 +32,8 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   }

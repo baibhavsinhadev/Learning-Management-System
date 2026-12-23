@@ -1,11 +1,13 @@
+import type { LecturePreview } from "@/types";
+
 import { useRef } from "react";
 import { XIcon } from "lucide-react";
 
-import useScrollLock from "@/hooks/use-scroll-lock";
 import useOutsideClick from "@/hooks/use-outside-click";
+import useScrollLock from "@/hooks/use-scroll-lock";
 
 interface CoursePreviewModalProps {
-  previewVideo: { title: string; url: string } | null;
+  previewVideo: LecturePreview | null;
   onClose: () => void;
 }
 
@@ -22,15 +24,15 @@ export default function CoursePreviewModal({
   if (!previewVideo) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-secondary/60 p-4">
       <div
         ref={modalRef}
         role="dialog"
         aria-modal="true"
         aria-label={previewVideo.title}
-        className="relative w-full max-w-3xl rounded-xl bg-white overflow-hidden border border-zinc-200"
+        className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-zinc-200 bg-white"
       >
-        <div className="flex items-center justify-between p-3.5 border-b border-zinc-100 bg-[#f8fafc]">
+        <div className="flex items-center justify-between border-b border-zinc-100 bg-[#f8fafc] p-3.5">
           <span className="text-xs font-semibold text-secondary">
             {previewVideo.title}
           </span>
@@ -50,7 +52,7 @@ export default function CoursePreviewModal({
             src={previewVideo.url}
             controls
             autoPlay
-            className="w-full h-full object-contain"
+            className="h-full w-full object-contain"
           />
         </div>
       </div>

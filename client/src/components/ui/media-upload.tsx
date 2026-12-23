@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+
 import {
   ImagePlusIcon,
   VideoIcon,
@@ -148,12 +149,12 @@ export default function MediaUpload({
               <LoaderCircleIcon className="size-5 animate-spin motion-reduce:animate-none" />
             </div>
 
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold truncate">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold">
                 {fileName || `Uploading ${type}`}
               </p>
 
-              <p className="text-[11px] text-secondary/50 mt-1">
+              <p className="mt-1 text-[11px] text-secondary/50">
                 Uploading {type}...
               </p>
             </div>
@@ -189,23 +190,23 @@ export default function MediaUpload({
               <img
                 src={value}
                 alt={`${label} preview`}
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
             ) : (
               <video
                 src={value}
                 controls
                 preload="metadata"
-                className="w-full h-full object-contain"
+                className="h-full w-full object-contain"
               />
             )}
           </div>
 
           <div className="media-upload-preview-footer">
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex min-w-0 items-center gap-2">
               <Icon className="size-4 shrink-0 text-primary" />
 
-              <span className="text-xs font-medium truncate">
+              <span className="truncate text-xs font-medium">
                 {fileName ||
                   (type === "image" ? "Uploaded image" : "Uploaded video")}
               </span>
@@ -242,7 +243,6 @@ export default function MediaUpload({
           type="button"
           disabled={isDisabled}
           aria-label={`Upload ${label}`}
-          aria-invalid={Boolean(displayError)}
           aria-describedby={
             displayError
               ? `${inputId}-error`
@@ -273,7 +273,7 @@ export default function MediaUpload({
 
           <div className="space-y-1">
             <p className="text-xs font-medium text-secondary/65">
-              <span className="text-primary font-semibold">
+              <span className="font-semibold text-primary">
                 Click to upload
               </span>{" "}
               or drag and drop
@@ -294,7 +294,7 @@ export default function MediaUpload({
         </p>
       ) : hint ? (
         <p id={`${inputId}-hint`} className="floating-hint">
-          <InfoIcon className="size-3 shrink-0 mt-0.5" />
+          <InfoIcon className="mt-0.5 size-3 shrink-0" />
           <span>{hint}</span>
         </p>
       ) : null}

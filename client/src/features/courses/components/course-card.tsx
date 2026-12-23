@@ -1,23 +1,10 @@
+import type { Course, CourseProgressSummary } from "@/types";
+
 import { BookOpenIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export interface CourseData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  price: number;
-  thumbnail: string;
-  instructorName: string;
-  lectures?: Array<{ _id: string; title: string; duration: string }>;
-  enrolledStudents?: string[];
-  progressPercentage?: number;
-  completedLecturesCount?: number;
-}
-
 interface CourseCardProps {
-  course: CourseData;
+  course: Course & Partial<CourseProgressSummary>;
   isEnrolled?: boolean;
 }
 
@@ -35,28 +22,28 @@ export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
           <img
             src={course.thumbnail}
             alt={`${course.title} thumbnail`}
-            className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
             loading="lazy"
           />
 
           <div className="absolute top-3 right-3">
-            <span className="px-2 py-0.5 text-[10px] font-medium rounded-full bg-zinc-50 text-secondary/80 border border-zinc-100">
+            <span className="rounded-full border border-zinc-100 bg-zinc-50 px-2 py-0.5 text-[10px] font-medium text-secondary/80">
               {course.category}
             </span>
           </div>
 
           {isEnrolled && typeof course.progressPercentage === "number" && (
-            <div className="absolute bottom-2 left-3 right-3 bg-white p-2 rounded-lg border border-zinc-200">
-              <div className="flex justify-between text-[10px] font-semibold mb-1">
+            <div className="absolute right-3 bottom-2 left-3 rounded-lg border border-zinc-200 bg-white p-2">
+              <div className="mb-1 flex justify-between text-[10px] font-semibold">
                 <span>Progress</span>
                 <span className="text-primary tabular-nums">
                   {course.progressPercentage}%
                 </span>
               </div>
 
-              <div className="w-full h-1.5 bg-secondary/5 rounded-full overflow-hidden">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary/5">
                 <div
-                  className="h-full bg-primary rounded-full transition-all duration-300"
+                  className="h-full rounded-full bg-primary transition-all duration-300"
                   style={{ width: `${course.progressPercentage}%` }}
                 />
               </div>
@@ -65,21 +52,21 @@ export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
         </div>
 
         <div className="p-5">
-          <p className="text-xs font-medium text-secondary/65 mb-1.5">
+          <p className="mb-1.5 text-xs font-medium text-secondary/65">
             {course.instructorName}
           </p>
 
           <h3 className="course-card-title">{course.title}</h3>
 
-          <p className="text-xs text-secondary/65 line-clamp-2 leading-relaxed">
+          <p className="line-clamp-2 text-xs leading-relaxed text-secondary/65">
             {course.description}
           </p>
         </div>
       </div>
 
-      <div className="p-5 border-t border-zinc-100 mt-auto flex items-center justify-between">
+      <div className="mt-auto flex items-center justify-between border-t border-zinc-100 p-5">
         <div className="flex items-center gap-1.5 text-xs text-secondary/65">
-          <BookOpenIcon className="w-3.5 h-3.5 text-primary" />
+          <BookOpenIcon className="h-3.5 w-3.5 text-primary" />
 
           <span>
             {lectureCount} {lectureCount <= 1 ? "lesson" : "lessons"}
@@ -89,7 +76,7 @@ export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
         <div className="flex items-center gap-3">
           <div>
             {isFree ? (
-              <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              <span className="text-xs font-semibold tracking-wider text-primary uppercase">
                 Free
               </span>
             ) : (

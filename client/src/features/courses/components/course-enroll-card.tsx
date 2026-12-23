@@ -1,29 +1,11 @@
-import { DUMMY_FEATURES } from "@/assets/assets";
+import type { Course } from "@/types";
+
 import { CheckIcon, PlayIcon } from "lucide-react";
 
-export interface Lecture {
-  _id: string;
-  title: string;
-  videoUrl: string;
-  duration?: string;
-  freePreview?: boolean;
-}
-
-export interface CourseDetailData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  level: string;
-  price: number;
-  thumbnail: string;
-  instructorName: string;
-  lectures: Lecture[];
-  enrolledStudents: string[];
-}
+import COURSE_FEATURES from "../constants/course.constants";
 
 interface CourseEnrollCardProps {
-  course: CourseDetailData;
+  course: Course;
   isEnrolled: boolean;
   enrolling: boolean;
   onEnroll: () => void;
@@ -42,12 +24,12 @@ export default function CourseEnrollCard({
   );
 
   return (
-    <div className="bg-white rounded-xl border border-zinc-200">
-      <div className="relative aspect-video rounded-t-lg overflow-hidden bg-secondary/5 group">
+    <div className="rounded-xl border border-zinc-200 bg-white">
+      <div className="group relative aspect-video overflow-hidden rounded-t-lg bg-secondary/5">
         <img
           src={course.thumbnail}
           alt={`${course.title} thumbnail`}
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover"
         />
 
         {hasFreePreview && (
@@ -92,9 +74,9 @@ export default function CourseEnrollCard({
         </button>
 
         <ul className="mt-4 space-y-2 text-xs text-secondary/80">
-          {DUMMY_FEATURES.map((text, index) => (
+          {COURSE_FEATURES.map((text, index) => (
             <li key={index} className="flex items-center gap-2">
-              <CheckIcon className="w-3.5 h-3.5 text-primary" />
+              <CheckIcon className="h-3.5 w-3.5 text-primary" />
               {text}
             </li>
           ))}

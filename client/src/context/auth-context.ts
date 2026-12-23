@@ -1,14 +1,11 @@
+import type { User, AuthMode } from "@/types";
 import { createContext } from "react";
-import type { DUMMY_USER } from "@/assets/assets";
-
-export type User = typeof DUMMY_USER;
-export type AuthMode = "login" | "register";
 
 export interface AuthContextType {
   user: User | null;
 
   authMode: AuthMode;
-  
+
   isAuthLoading: boolean;
   isAuthModalOpen: boolean;
 
@@ -18,7 +15,7 @@ export interface AuthContextType {
   closeAuthModal: () => void;
 
   login: (user: User) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);

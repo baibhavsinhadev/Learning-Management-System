@@ -1,13 +1,13 @@
 /* --- Cards --- */
 .course-card {
-  @apply rounded-xl bg-white border border-zinc-200 hover:border-zinc-300 overflow-hidden flex flex-col justify-between h-full transition duration-200;
+  @apply flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white transition duration-200 hover:border-zinc-300;
 }
 .course-card-title {
-  @apply font-semibold text-base transition line-clamp-2 leading-snug mb-2;
+  @apply mb-2 line-clamp-2 text-base leading-snug font-semibold transition;
 }
 .group:hover .course-card-title {
   color: var(--color-primary);
 }
 .my-learning-card {
-  @apply bg-white rounded-xl border border-zinc-200 hover:border-zinc-300 overflow-hidden flex flex-col justify-between transition;
+  @apply flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white transition hover:border-zinc-300;
 }

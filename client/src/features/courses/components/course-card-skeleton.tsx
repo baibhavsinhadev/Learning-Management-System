@@ -8,14 +8,14 @@ export default function CourseCardSkeleton() {
         <div className="relative aspect-video w-full overflow-hidden">
           <Skeleton className="size-full rounded-none" />
 
-          <Skeleton className="absolute top-3 right-3 w-16 h-4.5 rounded-full bg-zinc-200" />
+          <Skeleton className="absolute top-3 right-3 h-4.5 w-16 rounded-full bg-zinc-200" />
         </div>
 
         {/* Course information */}
         <div className="p-5">
-          <Skeleton className="h-3 w-24 mb-2.5" />
+          <Skeleton className="mb-2.5 h-3 w-24" />
 
-          <div className="flex flex-col gap-1.5 mb-3">
+          <div className="mb-3 flex flex-col gap-1.5">
             <Skeleton className="h-4 w-[95%]" />
             <Skeleton className="h-4 w-[65%]" />
           </div>
@@ -28,7 +28,7 @@ export default function CourseCardSkeleton() {
       </div>
 
       {/* Footer */}
-      <div className="p-5 border-t border-zinc-100 mt-auto flex items-center justify-between">
+      <div className="mt-auto flex items-center justify-between border-t border-zinc-100 p-5">
         <div className="flex items-center gap-1.5">
           <Skeleton className="size-3.5" />
           <Skeleton className="h-3 w-14" />

@@ -1,6 +1,9 @@
+import type { AuthMode, User } from "@/types";
 import { useEffect, useState, type ReactNode } from "react";
-import { AuthContext, type AuthMode, type User } from "@/context/auth-context";
-import { DUMMY_USER } from "@/assets/assets";
+
+import { authService } from "@/features/auth/services/auth.service";
+
+import { AuthContext } from "./auth-context";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -13,13 +16,21 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const [isAuthLoading, setIsAuthLoading] = useState(true);
 
   useEffect(() => {
-    const checkUser = () => {
-      // TODO: Replace with authenticated user API
-      setUser(DUMMY_USER);
-      setIsAuthLoading(false);
+    let active = true;
+    void authService
+      .getCurrentUser()
+      .then((currentUser) => {
+        if (active) setUser(currentUser);
+      })
+      .catch(() => {
+        if (active) setUser(null);
+      })
+      .finally(() => {
+        if (active) setIsAuthLoading(false);
+      });
+    return () => {
+      active = false;
     };
-
-    checkUser();
   }, []);
 
   const openAuthModal = (mode: AuthMode = "login") => {
@@ -36,7 +47,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     closeAuthModal();
   };
 
-  const logout = () => {
+  const logout = async () => {
+    await authService.logout();
     setUser(null);
     closeAuthModal();
   };

@@ -1,12 +1,4 @@
-export type AuthMode = "login" | "register";
-
-export interface AuthFields {
-  name: string;
-  email: string;
-  password: string;
-}
-
-export type AuthErrors = Partial<Record<keyof AuthFields, string>>;
+import type { AuthMode, AuthFields, AuthErrors } from "@/types";
 
 export const validateAuthField = (
   field: keyof AuthFields,

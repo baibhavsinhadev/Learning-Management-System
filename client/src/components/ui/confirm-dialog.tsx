@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { Trash2Icon, XIcon, LoaderCircleIcon } from "lucide-react";
 
-import useScrollLock from "@/hooks/use-scroll-lock";
-import useOutsideClick from "@/hooks/use-outside-click";
 import useHoldToConfirm from "@/hooks/use-hold-to-confirm";
+import useOutsideClick from "@/hooks/use-outside-click";
+import useScrollLock from "@/hooks/use-scroll-lock";
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -88,7 +88,7 @@ export default function ConfirmDialog({
         className="confirm-dialog-card"
       >
         {/* Header */}
-        <div className="flex items-start justify-between mb-4">
+        <div className="mb-4 flex items-start justify-between">
           <div className="confirm-dialog-icon">
             <Trash2Icon className="size-5" strokeWidth={1.75} />
           </div>

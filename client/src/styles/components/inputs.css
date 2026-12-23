@@ -1,24 +1,24 @@
 /* --- Inputs / Form fields --- */
 .input-icon {
-  @apply w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+  @apply w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pr-3 pl-9 text-xs placeholder-zinc-400 transition focus:border-primary focus:outline-hidden;
 }
 .field-input {
-  @apply w-full px-3.5 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+  @apply w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs placeholder-zinc-400 transition focus:border-primary focus:outline-hidden sm:text-sm;
 }
 .field-textarea {
-  @apply w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm placeholder-zinc-400 focus:outline-hidden focus:border-primary transition resize-y;
+  @apply w-full resize-y rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs placeholder-zinc-400 transition focus:border-primary focus:outline-hidden sm:text-sm;
 }
 .field-input-sm {
-  @apply w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary transition;
+  @apply w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs placeholder-zinc-400 transition focus:border-primary focus:outline-hidden;
 }
 .field-select {
-  @apply w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:outline-hidden focus:border-primary transition;
+  @apply w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs transition focus:border-primary focus:outline-hidden;
 }
 .composer-input {
-  @apply px-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs placeholder-zinc-400 focus:outline-hidden focus:border-primary;
+  @apply rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs placeholder-zinc-400 focus:border-primary focus:outline-hidden;
 }
 .lesson-title-input {
-  @apply flex-1 px-2.5 py-1.5 bg-white border border-zinc-200 rounded-md text-xs font-medium focus:outline-hidden focus:border-primary transition;
+  @apply flex-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium transition focus:border-primary focus:outline-hidden;
 }
 
 /* --- Floating Label Inputs --- */
@@ -27,17 +27,11 @@
 }
 
 .floating-input {
-  @apply w-full h-11 px-3.5 rounded-lg bg-white
-    border border-zinc-200 text-sm text-secondary
-    outline-none transition-colors duration-200
-    focus:border-primary;
+  @apply h-11 w-full rounded-lg border border-zinc-200 bg-white px-3.5 text-sm text-secondary transition-colors duration-200 outline-none focus:border-primary;
 }
 
 .floating-label {
-  @apply absolute left-3 top-1/2 -translate-y-1/2
-    px-1 bg-white text-xs font-medium text-zinc-500
-    pointer-events-none select-none
-    transition-all duration-200 ease-out;
+  @apply pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 bg-white px-1 text-xs font-medium text-zinc-500 transition-all duration-200 ease-out select-none;
 }
 
 .floating-input:focus + .floating-label,
@@ -50,9 +44,7 @@
 }
 
 .floating-password-toggle {
-  @apply absolute right-3 top-5.5 -translate-y-1/2
-    text-secondary/45 hover:text-secondary
-    transition-colors;
+  @apply absolute top-5.5 right-3 -translate-y-1/2 text-secondary/45 transition-colors hover:text-secondary;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,22 +64,19 @@
 }
 
 .floating-error-wrapper {
-  @apply grid opacity-0 -translate-y-1
-    transition-all duration-200 ease-out
-    motion-reduce:transition-none;
+  @apply grid -translate-y-1 opacity-0 transition-all duration-200 ease-out motion-reduce:transition-none;
 
   grid-template-rows: 0fr;
 }
 
 .floating-error-wrapper.is-visible {
-  @apply opacity-100 translate-y-0;
+  @apply translate-y-0 opacity-100;
 
   grid-template-rows: 1fr;
 }
 
 .floating-error {
-  @apply flex items-center gap-1.5
-    text-[11px] font-medium text-rose-600;
+  @apply flex items-center gap-1.5 text-[11px] font-medium text-rose-600;
 }
 
 .floating-error-wrapper.is-visible .floating-error {
@@ -107,8 +96,7 @@
 }
 
 .floating-hint {
-  @apply flex items-start gap-1.5 mt-1.5 px-0.5
-    text-[11px] leading-relaxed text-secondary/50;
+  @apply mt-1.5 flex items-start gap-1.5 px-0.5 text-[11px] leading-relaxed text-secondary/50;
 }
 
 .floating-field-footer {
@@ -116,14 +104,12 @@
 }
 
 .floating-character-count {
-  @apply ml-auto mt-1.5 shrink-0
-    text-[10px] text-secondary/45 tabular-nums;
+  @apply mt-1.5 ml-auto shrink-0 text-[10px] text-secondary/45 tabular-nums;
 }
 
 /* --- Floating Textarea --- */
 .floating-textarea {
-  @apply block w-full min-h-32 h-auto
-    resize-none py-3.5 leading-relaxed;
+  @apply block h-auto min-h-32 w-full resize-none py-3.5 leading-relaxed;
 }
 
 .floating-textarea-label {
@@ -146,15 +132,7 @@
 /* --- Trigger --- */
 
 .floating-select-trigger {
-  @apply relative flex items-center justify-between
-    gap-3 w-full h-11 px-3.5
-    rounded-lg bg-white border border-zinc-200
-    text-sm text-secondary text-left
-    cursor-pointer outline-none
-    transition-colors duration-200
-    hover:border-zinc-300
-    focus:border-primary
-    disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply relative flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white px-3.5 text-left text-sm text-secondary transition-colors duration-200 outline-none hover:border-zinc-300 focus:border-primary disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .floating-select-trigger.is-open {
@@ -162,7 +140,7 @@
 }
 
 .floating-select-value {
-  @apply flex items-center gap-2 flex-1 min-w-0;
+  @apply flex min-w-0 flex-1 items-center gap-2;
 }
 
 .floating-select-value > svg {
@@ -188,9 +166,7 @@
 /* --- Chevron --- */
 
 .floating-select-chevron {
-  @apply size-4 shrink-0 text-secondary/45
-    transition-[rotate,color] duration-300
-    ease-[cubic-bezier(0.22,1,0.36,1)];
+  @apply size-4 shrink-0 text-secondary/45 transition-[rotate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)];
 }
 
 .floating-select-chevron.is-open {
@@ -200,9 +176,7 @@
 /* --- Animated Dropdown --- */
 
 .floating-select-dropdown {
-  @apply absolute top-full left-0 right-0 z-30 mt-2
-    grid opacity-0 invisible pointer-events-none
-    origin-top;
+  @apply pointer-events-none invisible absolute top-full right-0 left-0 z-30 mt-2 grid origin-top opacity-0;
 
   grid-template-rows: 0fr;
   translate: 0 -6px;
@@ -217,7 +191,7 @@
 }
 
 .floating-select-dropdown.is-open {
-  @apply visible opacity-100 pointer-events-auto;
+  @apply pointer-events-auto visible opacity-100;
 
   grid-template-rows: 1fr;
   translate: 0 0;
@@ -232,24 +206,17 @@
 }
 
 .floating-select-dropdown-inner {
-  @apply min-h-0 overflow-hidden rounded-xl
-    bg-white border border-zinc-200
-    shadow-lg shadow-secondary/5;
+  @apply min-h-0 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg shadow-secondary/5;
 }
 
 /* --- Options --- */
 
 .floating-select-options {
-  @apply flex flex-col gap-0.5 p-1.5
-    max-h-64 overflow-y-auto overscroll-contain;
+  @apply flex max-h-64 flex-col gap-0.5 overflow-y-auto overscroll-contain p-1.5;
 }
 
 .floating-select-option {
-  @apply flex items-center gap-2.5
-    min-h-9 px-3 py-2.5 rounded-lg
-    text-xs text-secondary/75
-    cursor-pointer select-none
-    transition-colors duration-150;
+  @apply flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs text-secondary/75 transition-colors duration-150 select-none;
 }
 
 .floating-select-option.is-active {
@@ -261,11 +228,11 @@
 }
 
 .floating-select-option.is-disabled {
-  @apply opacity-40 cursor-not-allowed;
+  @apply cursor-not-allowed opacity-40;
 }
 
 .floating-select-option-icon {
-  @apply flex items-center justify-center shrink-0;
+  @apply flex shrink-0 items-center justify-center;
 }
 
 .floating-select-option-icon svg {
@@ -273,17 +240,15 @@
 }
 
 .floating-select-option-label {
-  @apply font-medium leading-snug;
+  @apply leading-snug font-medium;
 }
 
 .floating-select-option-description {
-  @apply mt-1 text-[10px] leading-relaxed
-    text-secondary/50;
+  @apply mt-1 text-[10px] leading-relaxed text-secondary/50;
 }
 
 .floating-select-empty {
-  @apply px-3 py-5 text-center
-    text-xs text-secondary/45;
+  @apply px-3 py-5 text-center text-xs text-secondary/45;
 }
 
 /* --- Validation --- */
@@ -310,18 +275,11 @@
 
 /* --- Expandable Search --- */
 .expandable-search {
-  @apply relative flex items-center
-    w-10 h-10 max-w-full overflow-hidden
-    rounded-lg bg-zinc-50 border border-zinc-200
-    transition-[width,border-color,background-color,box-shadow]
-    duration-350
-    ease-[cubic-bezier(0.22,1,0.36,1)]
-    motion-reduce:transition-none;
+  @apply relative flex h-10 w-10 max-w-full items-center overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 transition-[width,border-color,background-color,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none;
 }
 
 .expandable-search.is-expanded {
-  @apply w-80 bg-white duration-500
-    motion-reduce:transition-none;
+  @apply w-80 bg-white duration-500 motion-reduce:transition-none;
 }
 
 .expandable-search:focus-within {
@@ -329,35 +287,18 @@
 }
 
 .expandable-search-trigger {
-  @apply flex items-center justify-center
-    size-9.5 shrink-0 rounded-lg
-    text-secondary/65 hover:text-primary
-    transition-colors duration-200;
+  @apply flex size-9.5 shrink-0 items-center justify-center rounded-lg text-secondary/65 transition-colors duration-200 hover:text-primary;
 }
 
 .expandable-search-input {
-  @apply flex-1 min-w-0 w-0 h-full
-    bg-transparent outline-none
-    text-xs sm:text-sm text-secondary
-    placeholder-zinc-400
-    opacity-0 pointer-events-none
-    transition-opacity duration-200
-    motion-reduce:transition-none;
+  @apply pointer-events-none h-full w-0 min-w-0 flex-1 bg-transparent text-xs text-secondary placeholder-zinc-400 opacity-0 transition-opacity duration-200 outline-none motion-reduce:transition-none sm:text-sm;
 }
 
 .expandable-search-close {
-  @apply flex items-center justify-center
-    size-7 shrink-0 mr-1.5 rounded-md
-    text-secondary/45
-    hover:text-secondary hover:bg-zinc-100
-    opacity-0 pointer-events-none
-    transition-[opacity,color,background-color]
-    duration-200
-    motion-reduce:transition-none;
+  @apply pointer-events-none mr-1.5 flex size-7 shrink-0 items-center justify-center rounded-md text-secondary/45 opacity-0 transition-[opacity,color,background-color] duration-200 hover:bg-zinc-100 hover:text-secondary motion-reduce:transition-none;
 }
 
 .expandable-search.is-expanded .expandable-search-input,
 .expandable-search.is-expanded .expandable-search-close {
-  @apply opacity-100 pointer-events-auto delay-100
-    motion-reduce:delay-0;
+  @apply pointer-events-auto opacity-100 delay-100 motion-reduce:delay-0;
 }
