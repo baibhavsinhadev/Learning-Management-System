@@ -121,3 +121,45 @@ Use the @/ alias for cross-directory imports and relative imports for nearby mod
 
 - Create directories only when they contain meaningful implementation files.
 - Avoid placeholder components and premature abstractions.
+
+## Import Conventions
+
+### Path Aliases
+
+- Use `@/` to reference the source directory.
+- Keep TypeScript and Vite alias configurations synchronized.
+- Avoid unnecessary additional aliases.
+
+### Relative Imports
+
+- Use relative imports for nearby files within the same feature.
+- Use absolute aliases for shared modules and cross-feature dependencies.
+- Avoid deeply nested relative imports.
+
+### Import Ordering
+
+1. React imports.
+2. External dependencies.
+3. Domain types.
+4. Shared modules.
+5. Cross-feature dependencies.
+6. Local feature dependencies.
+
+Separate import groups with blank lines.
+
+### Type Imports
+
+- Use `import type` for type-only dependencies.
+- Import centralized domain types from `@/types`.
+
+### Barrel Files
+
+- Avoid global page and component barrel files.
+- Use barrel files only when they provide a meaningful public interface.
+- Keep route-level dependencies explicit.
+
+### Dependency Boundaries
+
+- Shared UI components must remain independent of business features.
+- Features may consume shared modules.
+- Avoid circular dependencies and unnecessary cross-feature coupling.
