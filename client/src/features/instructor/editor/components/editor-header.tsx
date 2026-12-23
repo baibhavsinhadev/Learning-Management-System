@@ -4,13 +4,11 @@ import { Link } from "react-router-dom";
 interface EditorHeaderProps {
   isEdit: boolean;
   submitting: boolean;
-  onSubmit: any;
 }
 
 export default function EditorHeader({
   isEdit,
   submitting,
-  onSubmit,
 }: EditorHeaderProps) {
   return (
     <header className="border-b border-zinc-200 bg-white pt-10">
@@ -37,16 +35,16 @@ export default function EditorHeader({
           </Link>
 
           <button
-            onClick={onSubmit}
+            type="submit"
+            form="course-editor-form"
             disabled={submitting}
-            type="button"
-            className="btn-save"
+            className="btn-create-course"
           >
             {submitting
               ? "Saving..."
               : isEdit
                 ? "Save Changes"
-                : "Publish Couse"}
+                : "Publish Course"}
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { CourseFormValues, LectureDraft } from "@/types";
+import type { SubmitEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -187,7 +188,7 @@ export default function CourseEditor() {
     handleChange("thumbnail", "");
   };
 
-  const handleSubmit = (event: any) => {
+  const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault();
     if (!form.title.trim()) return toast.error("Course title is required");
 
@@ -216,13 +217,10 @@ export default function CourseEditor() {
 
   return (
     <div className="min-h-screen bg-white pb-20">
-      <EditorHeader
-        isEdit={isEdit}
-        submitting={submitting}
-        onSubmit={handleSubmit}
-      />
+      <EditorHeader isEdit={isEdit} submitting={submitting} />
 
       <form
+        id="course-editor-form"
         onSubmit={handleSubmit}
         className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
       >

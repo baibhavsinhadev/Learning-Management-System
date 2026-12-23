@@ -281,7 +281,6 @@ export default function CoursePlayer() {
         course={course}
         currentLectureIndex={currentLectureIndex}
         completedLectures={completedLectures}
-        user={user}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         onSelectLecture={(index) => {

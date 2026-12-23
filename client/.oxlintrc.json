@@ -21,7 +21,7 @@
       }
     ],
 
-    "typescript/no-explicit-any": "warn",
+    "typescript/no-explicit-any": "error",
 
     "react/react-in-jsx-scope": "off",
     "react/jsx-key": "error",

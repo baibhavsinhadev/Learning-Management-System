@@ -11,7 +11,6 @@ interface PlayerRightSidebarProps {
   course: Course;
   currentLectureIndex: number;
   completedLectures: string[];
-  user: any;
   isOpen?: boolean;
   onSelectLecture: (index: number) => void;
   onClose?: () => void;
@@ -21,7 +20,6 @@ export default function PlayerRightSidebar({
   course,
   currentLectureIndex,
   completedLectures,
-  user,
   isOpen = true,
   onSelectLecture,
   onClose,

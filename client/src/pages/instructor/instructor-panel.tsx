@@ -26,7 +26,7 @@ export default function InstructorPanel() {
 
   const fetchInstructorCourses = async () => {
     setTimeout(() => {
-      setCourses(DUMMY_COURSES as any);
+      setCourses(DUMMY_COURSES);
       setLoading(false);
     }, 500);
   };
