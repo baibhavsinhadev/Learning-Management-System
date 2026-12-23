@@ -1,3 +1,4 @@
+import type { AuthErrors, AuthFields } from "@/types";
 import { useRef, useState } from "react";
 import { DUMMY_USER } from "@/assets/assets";
 import {
@@ -8,12 +9,7 @@ import {
   LoaderCircleIcon,
 } from "lucide-react";
 
-import {
-  validateAuth,
-  validateAuthField,
-  type AuthErrors,
-  type AuthFields,
-} from "@/lib/auth-validation";
+import { validateAuth, validateAuthField } from "@/lib/auth-validation";
 
 import ROLE_OPTIONS from "@/data/auth";
 import FloatingInput from "@/components/ui/floating-input";

@@ -1,25 +1,16 @@
+import type { CourseFormValues, LectureDraft } from "@/types";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
-import type { LectureData } from "./instructor-panel";
 import EditorHeader from "@/features/instructor/editor/components/editor-header";
 import CourseBasics from "@/features/instructor/editor/components/course-basics";
 import CurriculamEditor from "@/features/instructor/editor/components/curriculam-editor";
 import ThumbnailUpload from "@/features/instructor/editor/components/thumbnail-upload";
 
-export interface FormState {
-  title: string;
-  description: string;
-  category: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  price: number;
-  thumbnail: string;
-}
-
-const INITIAL_FORM: FormState = {
+const INITIAL_FORM: CourseFormValues = {
   title: "",
   description: "",
   category: "",
@@ -36,8 +27,8 @@ export default function CourseEditor() {
   const uploadedUrlsRef = useRef<Set<string>>(new Set());
   const navigate = useNavigate();
 
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [lectures, setLectures] = useState<LectureData[]>([]);
+  const [form, setForm] = useState<CourseFormValues>(INITIAL_FORM);
+  const [lectures, setLectures] = useState<LectureDraft[]>([]);
   const [loading, setLoading] = useState(isEdit);
   const [submitting, setSubmitting] = useState(false);
   const [uploadingThumbnail, setUploadingThumbnail] = useState(false);
@@ -109,7 +100,7 @@ export default function CourseEditor() {
         title: course.title,
         description: course.description,
         category: course.category,
-        level: course.level as FormState["level"],
+        level: course.level as CourseFormValues["level"],
         price: course.price,
         thumbnail: course.thumbnail,
       });
@@ -157,9 +148,9 @@ export default function CourseEditor() {
     }
   };
 
-  const handleChange = <K extends keyof FormState>(
+  const handleChange = <K extends keyof CourseFormValues>(
     key: K,
-    value: FormState[K],
+    value: CourseFormValues[K],
   ) => {
     setForm((prev) => ({
       ...prev,

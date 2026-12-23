@@ -1,5 +1,6 @@
+import type { AuthMode, User } from "@/types";
 import { useEffect, useState, type ReactNode } from "react";
-import { AuthContext, type AuthMode, type User } from "@/context/auth-context";
+import { AuthContext } from "@/context/auth-context";
 import { DUMMY_USER } from "@/assets/assets";
 
 interface AuthProviderProps {

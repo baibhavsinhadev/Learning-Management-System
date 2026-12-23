@@ -43,5 +43,6 @@ Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
+*.zip
 *.sln
 *.sw?

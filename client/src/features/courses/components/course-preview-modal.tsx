@@ -1,3 +1,4 @@
+import type { LecturePreview } from "@/types";
 import { useRef } from "react";
 import { XIcon } from "lucide-react";
 
@@ -5,7 +6,7 @@ import useScrollLock from "@/hooks/use-scroll-lock";
 import useOutsideClick from "@/hooks/use-outside-click";
 
 interface CoursePreviewModalProps {
-  previewVideo: { title: string; url: string } | null;
+  previewVideo: LecturePreview | null;
   onClose: () => void;
 }
 

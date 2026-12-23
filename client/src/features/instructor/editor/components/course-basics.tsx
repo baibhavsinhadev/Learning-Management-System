@@ -1,12 +1,15 @@
+import type { CourseFormValues } from "@/types";
+import { COURSE_LEVELS } from "@/data/level";
 import FloatingInput from "@/components/ui/floating-input";
 import FloatingTextarea from "@/components/ui/floating-textarea";
 import FloatingSelect from "@/components/ui/floating-select";
-import { COURSE_LEVELS } from "@/data/level";
-import type { FormState } from "@/pages/instructor/course-editor";
 
 interface CourseBasicProps {
-  form: FormState;
-  onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
+  form: CourseFormValues;
+  onChange: <K extends keyof CourseFormValues>(
+    key: K,
+    value: CourseFormValues[K],
+  ) => void;
 }
 
 export default function CourseBasics({ form, onChange }: CourseBasicProps) {
@@ -48,7 +51,7 @@ export default function CourseBasics({ form, onChange }: CourseBasicProps) {
           required
         />
 
-        <FloatingSelect<FormState["level"]>
+        <FloatingSelect<CourseFormValues["level"]>
           label="Course level"
           value={form.level}
           options={COURSE_LEVELS}

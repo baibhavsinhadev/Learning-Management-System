@@ -1,3 +1,4 @@
+import type { EnrolledCourse } from "@/types";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -11,20 +12,6 @@ import useAuth from "@/hooks/use-auth";
 import Skeleton from "@/components/ui/skeleton";
 import MyLearningCardSkeleton from "@/features/my-learning/components/my-learning-card-skeleton";
 import MyLearningEmptyState from "@/features/my-learning/components/my-learning-empty-state";
-
-interface EnrolledCourse {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  level: string;
-  thumbnail: string;
-  instructorName: string;
-  lectures: any[];
-  progressPercentage: number;
-  completedLecturesCount: number;
-  isCompleted: boolean;
-}
 
 export default function MyLearning() {
   const { user, isAuthLoading, openAuthModal } = useAuth();
@@ -45,7 +32,7 @@ export default function MyLearning() {
 
     const fetchEnrolled = async () => {
       setTimeout(() => {
-        setCourses(DUMMY_COURSES as any);
+        setCourses(DUMMY_COURSES);
         setLoading(false);
       }, 500);
     };

@@ -1,4 +1,4 @@
-import type { Lecture } from "./course-enroll-card";
+import type { Lecture } from "@/types";
 import { ClockIcon, LockIcon, PlayIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 

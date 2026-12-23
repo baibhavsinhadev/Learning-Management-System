@@ -1,4 +1,4 @@
-import type { CourseDetailData } from "@/features/courses/components/course-enroll-card";
+import type { Course, LecturePreview } from "@/types";
 
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -20,14 +20,11 @@ export default function CourseDetail() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [course, setCourse] = useState<CourseDetailData | null>(null);
+  const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
   const [enrolling, setEnrolling] = useState(false);
 
-  const [previewVideo, setPreviewVideo] = useState<{
-    title: string;
-    url: string;
-  } | null>(null);
+  const [previewVideo, setPreviewVideo] = useState<LecturePreview | null>(null);
 
   const isEnrolled = Boolean(
     user && course?.enrolledStudents?.includes(user._id),

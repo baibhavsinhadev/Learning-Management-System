@@ -1,26 +1,9 @@
+import type { Course, Lecture } from "@/types";
 import { CheckCircle2Icon, CheckIcon } from "lucide-react";
-
-interface Lecture {
-  _id: string;
-  title: string;
-  videoUrl: string;
-  duration?: string;
-  freePreview?: boolean;
-}
-
-interface CourseData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  thumbnail: string;
-  instructorName: string;
-  lectures: Lecture[];
-}
 
 interface PlayerLessonInfoProps {
   activeLecture: Lecture;
-  course: CourseData;
+  course: Course;
   completedLectures: string[];
   onToggleCompletion: () => void;
 }

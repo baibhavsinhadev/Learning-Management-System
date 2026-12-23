@@ -1,10 +1,10 @@
+import type { LectureDraft } from "@/types";
 import { useState } from "react";
 import { toast } from "sonner";
 import { PlusIcon, VideoIcon, LockOpenIcon, RotateCcwIcon } from "lucide-react";
 
 import FloatingInput from "@/components/ui/floating-input";
 import MediaUpload from "@/components/ui/media-upload";
-import type { LectureData } from "@/pages/instructor/instructor-panel";
 import LectureRow from "./lecture-row";
 
 const INITIAL_DRAFT = {
@@ -15,9 +15,9 @@ const INITIAL_DRAFT = {
 };
 
 interface CurriculamEditorProps {
-  lectures: LectureData[];
+  lectures: LectureDraft[];
   uploadingVideo: boolean;
-  onChange: (lectures: LectureData[]) => void;
+  onChange: (lectures: LectureDraft[]) => void;
   onUploadVideo: (file: File) => Promise<string | null>;
 }
 
@@ -74,7 +74,7 @@ export default function CurriculamEditor({
       });
     }
 
-    const newLecture: LectureData = {
+    const newLecture: LectureDraft = {
       title: draft.title.trim(),
       duration: draft.duration.trim(),
       videoUrl: draft.videoUrl,
@@ -102,7 +102,7 @@ export default function CurriculamEditor({
     draft.videoUrl !== INITIAL_DRAFT.videoUrl ||
     draft.freePreview !== INITIAL_DRAFT.freePreview;
 
-  const updateLecture = (index: number, updates: Partial<LectureData>) => {
+  const updateLecture = (index: number, updates: Partial<LectureDraft>) => {
     onChange(
       lectures.map((lecture, idx) =>
         idx === index ? { ...lecture, ...updates } : lecture,

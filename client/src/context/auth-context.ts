@@ -1,8 +1,5 @@
 import { createContext } from "react";
-import type { DUMMY_USER } from "@/assets/assets";
-
-export type User = typeof DUMMY_USER;
-export type AuthMode = "login" | "register";
+import type { User, AuthMode } from "@/types";
 
 export interface AuthContextType {
   user: User | null;

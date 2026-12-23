@@ -1,3 +1,4 @@
+import type { Course } from "@/types";
 import { DUMMY_COURSES } from "@/assets/assets";
 import {
   ArrowLeftIcon,
@@ -23,30 +24,12 @@ import CoursePlayerSkeleton from "@/features/courses/components/course-player-sk
 import PlayerLessonInfo from "@/features/player/components/player-lesson-info";
 import PlayerRightSidebar from "@/features/player/components/player-right-sidebar";
 
-interface Lecture {
-  _id: string;
-  title: string;
-  videoUrl: string;
-  duration?: string;
-  freePreview?: boolean;
-}
-
-interface CourseData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  thumbnail: string;
-  instructorName: string;
-  lectures: Lecture[];
-}
-
 export default function CoursePlayer() {
   const { courseId } = useParams<{ courseId: string }>();
   const { user, isAuthLoading } = useAuth();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const [course, setCourse] = useState<CourseData | null>(null);
+  const [course, setCourse] = useState<Course | null>(null);
   const [currentLectureIndex, setCurrentLectureIndex] = useState(0);
   const [completedLectures, setCompletedLectures] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);

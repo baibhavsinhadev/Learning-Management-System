@@ -1,3 +1,4 @@
+import type { LectureDraft } from "@/types";
 import {
   ChevronUpIcon,
   ChevronDownIcon,
@@ -8,13 +9,12 @@ import {
 } from "lucide-react";
 
 import FloatingInput from "@/components/ui/floating-input";
-import type { LectureData } from "@/pages/instructor/instructor-panel";
 
 interface LectureRowProps {
-  lecture: LectureData;
+  lecture: LectureDraft;
   index: number;
   totalLectures: number;
-  onChange: (updates: Partial<LectureData>) => void;
+  onChange: (updates: Partial<LectureDraft>) => void;
   onMove: (direction: "up" | "down") => void;
   onRemove: () => void;
 }

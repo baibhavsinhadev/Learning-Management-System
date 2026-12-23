@@ -1,3 +1,4 @@
+import type { Course } from "@/types";
 import {
   CheckIcon,
   ChevronRightIcon,
@@ -6,26 +7,8 @@ import {
   XIcon,
 } from "lucide-react";
 
-interface Lecture {
-  _id: string;
-  title: string;
-  videoUrl: string;
-  duration?: string;
-  freePreview?: boolean;
-}
-
-interface CourseData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  thumbnail: string;
-  instructorName: string;
-  lectures: Lecture[];
-}
-
 interface PlayerRightSidebarProps {
-  course: CourseData;
+  course: Course;
   currentLectureIndex: number;
   completedLectures: string[];
   user: any;

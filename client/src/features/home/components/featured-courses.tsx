@@ -1,7 +1,7 @@
+import type { Course } from "@/types";
 import useAuth from "@/hooks/use-auth";
 import { useEffect, useState } from "react";
 import { DUMMY_COURSES } from "@/assets/assets";
-import type { CourseData } from "@/features/courses/components/course-card";
 import CourseCard from "@/features/courses/components/course-card";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon } from "lucide-react";
@@ -9,13 +9,13 @@ import { ArrowRightIcon } from "lucide-react";
 export default function FeaturedCourses() {
   const { user } = useAuth();
 
-  const [courses, setCourses] = useState<CourseData[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchFeaturedCourses = async () => {
       try {
-        setCourses(DUMMY_COURSES as any);
+        setCourses(DUMMY_COURSES);
       } finally {
         setLoading(false);
       }

@@ -1,9 +1,9 @@
-import type { InstructorCourseData } from "@/pages/instructor/instructor-panel";
+import type { Course } from "@/types";
 import { EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface CourseItemRowProps {
-  course: InstructorCourseData;
+  course: Course;
   onDeleteCourse: (courseId: string) => void;
 }
 

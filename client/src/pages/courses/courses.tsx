@@ -1,3 +1,4 @@
+import type { Course } from "@/types";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { SearchXIcon } from "lucide-react";
@@ -6,7 +7,6 @@ import useAuth from "@/hooks/use-auth";
 
 import ExpandableSearch from "@/components/ui/expandable-search";
 
-import type { CourseData } from "@/features/courses/components/course-card";
 import CourseCard from "@/features/courses/components/course-card";
 import CourseCardSkeleton from "@/features/courses/components/course-card-skeleton";
 import CategorySkeleton from "@/features/courses/components/category-skeleton";
@@ -16,8 +16,8 @@ export default function Courses() {
 
   const [searchParams] = useSearchParams();
 
-  const [courses, setCourses] = useState<CourseData[]>([]);
-  const [allCourses, setAllCourses] = useState<CourseData[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [allCourses, setAllCourses] = useState<Course[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [categoriesLoading, setCategoriesLoading] = useState(true);
@@ -29,7 +29,7 @@ export default function Courses() {
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      setAllCourses(DUMMY_COURSES as CourseData[]);
+      setAllCourses(DUMMY_COURSES as Course[]);
       setCategoriesLoading(false);
     }, 500);
 

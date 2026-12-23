@@ -1,29 +1,9 @@
+import type { Course } from "@/types";
 import { DUMMY_FEATURES } from "@/assets/assets";
 import { CheckIcon, PlayIcon } from "lucide-react";
 
-export interface Lecture {
-  _id: string;
-  title: string;
-  videoUrl: string;
-  duration?: string;
-  freePreview?: boolean;
-}
-
-export interface CourseDetailData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  level: string;
-  price: number;
-  thumbnail: string;
-  instructorName: string;
-  lectures: Lecture[];
-  enrolledStudents: string[];
-}
-
 interface CourseEnrollCardProps {
-  course: CourseDetailData;
+  course: Course;
   isEnrolled: boolean;
   enrolling: boolean;
   onEnroll: () => void;

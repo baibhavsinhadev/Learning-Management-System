@@ -1,3 +1,5 @@
+import type { User, EnrolledCourse, CourseProgress } from "@/types/index";
+
 export const DUMMY_FEATURES = [
   "Full access to all video lectures",
   "Self-paced curriculum",
@@ -34,7 +36,7 @@ export const DUMMY_FAQS = [
   },
 ];
 
-export const DUMMY_COURSES = [
+export const DUMMY_COURSES: EnrolledCourse[] = [
   {
     _id: "6adf51b565b2191156e7f38e",
     title: "Full Stack Web Development",
@@ -169,7 +171,7 @@ export const DUMMY_COURSES = [
   },
 ];
 
-export const DUMMY_USER = {
+export const DUMMY_USER: User = {
   _id: "6adf50ad65b2191156e7f388",
   name: "John Doe",
   email: "john@example.com",
@@ -178,7 +180,7 @@ export const DUMMY_USER = {
   updatedAt: "2026-10-26T13:07:57.381Z",
 };
 
-export const DUMMY_PROGRESS = {
+export const DUMMY_PROGRESS: CourseProgress = {
   completedLectures: ["6ae1d05878ccd75290de84ba", "6ae1e9f356e7a9ee91a44722"],
   isCompleted: true,
   percentage: 100,

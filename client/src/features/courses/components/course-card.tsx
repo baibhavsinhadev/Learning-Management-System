@@ -1,23 +1,9 @@
+import type { Course, CourseProgressSummary } from "@/types";
 import { BookOpenIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export interface CourseData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  price: number;
-  thumbnail: string;
-  instructorName: string;
-  lectures?: Array<{ _id: string; title: string; duration: string }>;
-  enrolledStudents?: string[];
-  progressPercentage?: number;
-  completedLecturesCount?: number;
-}
-
 interface CourseCardProps {
-  course: CourseData;
+  course: Course & Partial<CourseProgressSummary>;
   isEnrolled?: boolean;
 }
 

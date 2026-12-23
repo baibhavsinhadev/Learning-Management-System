@@ -1,3 +1,4 @@
+import type { Course } from "@/types";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { DUMMY_COURSES } from "@/assets/assets";
@@ -11,35 +12,13 @@ import CourseItemRow from "@/features/instructor/components/course-item-row";
 import InstructorEmptyState from "@/features/instructor/components/instructor-empty-state";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 
-export interface LectureData {
-  _id?: string;
-  title: string;
-  videoUrl: string;
-  duration?: string;
-  freePreview?: boolean;
-}
-
-export interface InstructorCourseData {
-  _id: string;
-  title: string;
-  description: string;
-  category: string;
-  level: string;
-  price: number;
-  thumbnail: string;
-  enrolledStudents: string[];
-  createdAt: string;
-  lectures: LectureData[];
-}
-
 export default function InstructorPanel() {
   const { user, isAuthLoading } = useAuth();
 
-  const [courses, setCourses] = useState<InstructorCourseData[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [courseToDelete, setCourseToDelete] =
-    useState<InstructorCourseData | null>(null);
+  const [courseToDelete, setCourseToDelete] = useState<Course | null>(null);
 
   const isPageLoading = loading || isAuthLoading;
 
@@ -80,7 +59,7 @@ export default function InstructorPanel() {
     setLoading(true);
 
     const timeout = window.setTimeout(() => {
-      setCourses(DUMMY_COURSES as InstructorCourseData[]);
+      setCourses(DUMMY_COURSES);
       setLoading(false);
     }, 500);
 
