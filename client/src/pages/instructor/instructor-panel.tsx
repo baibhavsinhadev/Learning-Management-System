@@ -4,12 +4,12 @@ import { DUMMY_COURSES } from "@/assets/assets";
 import { toast } from "sonner";
 import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
 import useAuth from "@/hooks/use-auth";
-import StatCard from "@/features/instructor/components/StatCard";
-import CourseItemRow from "@/features/instructor/components/CourseItemRow";
+import StatCardSkeleton from "@/features/instructor/components/stat-card-skeleton";
+import StatCard from "@/features/instructor/components/stat-card";
+import CourseItemRowSkeleton from "@/features/instructor/components/course-item-row-skeleton";
+import CourseItemRow from "@/features/instructor/components/course-item-row";
+import InstructorEmptyState from "@/features/instructor/components/instructor-empty-state";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
-import InstructorEmptyState from "@/features/instructor/components/InstructorEmptyState";
-import StatCardSkeleton from "@/features/instructor/components/StatCardSkeleton";
-import CourseItemRowSkeleton from "@/features/instructor/components/CourseItemRowSkeleton";
 
 export interface LectureData {
   _id?: string;

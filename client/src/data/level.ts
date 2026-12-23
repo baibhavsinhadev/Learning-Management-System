@@ -1,5 +1,5 @@
 import type { SelectOption } from "@/components/ui/floating-select";
-import type { FormState } from "@/pages/instructor/CourseEditor";
+import type { FormState } from "@/pages/instructor/course-editor";
 import { createElement } from "react";
 import { SignalLowIcon, SignalMediumIcon, SignalIcon } from "lucide-react";
 

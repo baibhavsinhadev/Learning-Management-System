@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
-import type { LectureData } from "./InstructorPanel";
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
-import EditorHeader from "@/features/instructor/editor/components/EditorHeader";
-import CourseBasics from "@/features/instructor/editor/components/CourseBasics";
-import CurriculamEditor from "@/features/instructor/editor/components/CurriculamEditor";
-import ThumbnailUpload from "@/features/instructor/editor/components/ThumbnailUpload";
+import type { LectureData } from "./instructor-panel";
+import EditorHeader from "@/features/instructor/editor/components/editor-header";
+import CourseBasics from "@/features/instructor/editor/components/course-basics";
+import CurriculamEditor from "@/features/instructor/editor/components/curriculam-editor";
+import ThumbnailUpload from "@/features/instructor/editor/components/thumbnail-upload";
 
 export interface FormState {
   title: string;

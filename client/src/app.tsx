@@ -2,14 +2,13 @@ import { useLocation } from "react-router-dom";
 
 import Toaster from "@/components/ui/toaster";
 
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
 
-import AuthModal from "@/features/auth/components/AuthModal";
-
-import AppRouter from "@/routes/AppRouter";
+import AuthModal from "@/features/auth/components/auth-modal";
 
 import useAuth from "./hooks/use-auth";
+import AppRouter from "./routes/app-router";
 
 export default function App() {
   const location = useLocation();

@@ -264,6 +264,7 @@ export default function FloatingSelect<T extends string>({
                     key={option.value}
                     id={`${listboxId}-option-${index}`}
                     role="option"
+                    tabIndex={-1}
                     aria-selected={isSelected}
                     aria-disabled={option.disabled}
                     className={`floating-select-option ${

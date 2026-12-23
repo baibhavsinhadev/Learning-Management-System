@@ -1,4 +1,4 @@
-import type { InstructorCourseData } from "@/pages/instructor/InstructorPanel";
+import type { InstructorCourseData } from "@/pages/instructor/instructor-panel";
 import { EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router-dom";
 

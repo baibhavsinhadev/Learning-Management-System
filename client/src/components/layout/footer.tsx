@@ -1,6 +1,8 @@
 import { FOOTER_LINKS, LEGAL_LINKS } from "@/data/footer";
 import { Link } from "react-router-dom";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -44,7 +46,7 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            &copy; {new Date().getFullYear()} GreatSkills. All rights reserved.
+            &copy; {CURRENT_YEAR} GreatSkills. All rights reserved.
           </p>
 
           <nav aria-label="Legal navigation" className="footer-legal-links">

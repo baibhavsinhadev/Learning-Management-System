@@ -242,7 +242,6 @@ export default function MediaUpload({
           type="button"
           disabled={isDisabled}
           aria-label={`Upload ${label}`}
-          aria-invalid={Boolean(displayError)}
           aria-describedby={
             displayError
               ? `${inputId}-error`

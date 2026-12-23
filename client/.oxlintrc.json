@@ -24,7 +24,6 @@
     "typescript/no-explicit-any": "warn",
 
     "react/react-in-jsx-scope": "off",
-    "react/jsx-uses-react": "off",
     "react/jsx-key": "error",
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
@@ -35,6 +34,7 @@
     "jsx-a11y/media-has-caption": "warn",
     "jsx-a11y/click-events-have-key-events": "warn",
     "jsx-a11y/no-static-element-interactions": "warn",
+    "jsx-a11y/prefer-tag-over-role": "warn",
 
     "import/no-duplicates": "warn",
     "import/no-named-as-default": "warn"

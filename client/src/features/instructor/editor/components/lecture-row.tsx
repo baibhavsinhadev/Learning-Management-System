@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 import FloatingInput from "@/components/ui/floating-input";
-import type { LectureData } from "@/pages/instructor/InstructorPanel";
+import type { LectureData } from "@/pages/instructor/instructor-panel";
 
 interface LectureRowProps {
   lecture: LectureData;
@@ -126,6 +126,7 @@ export default function LectureRow({
           <input
             type="checkbox"
             role="switch"
+            aria-checked={isFreePreview}
             checked={isFreePreview}
             onChange={(event) =>
               onChange({

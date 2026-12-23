@@ -4,9 +4,8 @@ import { PlusIcon, VideoIcon, LockOpenIcon, RotateCcwIcon } from "lucide-react";
 
 import FloatingInput from "@/components/ui/floating-input";
 import MediaUpload from "@/components/ui/media-upload";
-import type { LectureData } from "@/pages/instructor/InstructorPanel";
-
-import LectureRow from "./LectureRow";
+import type { LectureData } from "@/pages/instructor/instructor-panel";
+import LectureRow from "./lecture-row";
 
 const INITIAL_DRAFT = {
   title: "",
@@ -253,6 +252,7 @@ export default function CurriculamEditor({
             <input
               type="checkbox"
               role="switch"
+              aria-checked={draft.freePreview}
               checked={draft.freePreview}
               onChange={(event) =>
                 handleDraftChange("freePreview", event.target.checked)

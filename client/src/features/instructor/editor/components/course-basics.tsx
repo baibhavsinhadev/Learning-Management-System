@@ -1,8 +1,8 @@
-import type { FormState } from "@/pages/instructor/CourseEditor";
 import FloatingInput from "@/components/ui/floating-input";
 import FloatingTextarea from "@/components/ui/floating-textarea";
 import FloatingSelect from "@/components/ui/floating-select";
 import { COURSE_LEVELS } from "@/data/level";
+import type { FormState } from "@/pages/instructor/course-editor";
 
 interface CourseBasicProps {
   form: FormState;

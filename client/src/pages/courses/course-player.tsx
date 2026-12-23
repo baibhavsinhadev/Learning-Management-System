@@ -20,8 +20,8 @@ import {
 
 import useAuth from "@/hooks/use-auth";
 import CoursePlayerSkeleton from "@/features/courses/components/course-player-skeleton";
-import PlayerLessonInfo from "@/features/player/components/PlayerLessonInfo";
-import PlayerRightSidebar from "@/features/player/components/PlayerRightSidebar";
+import PlayerLessonInfo from "@/features/player/components/player-lesson-info";
+import PlayerRightSidebar from "@/features/player/components/player-right-sidebar";
 
 interface Lecture {
   _id: string;
