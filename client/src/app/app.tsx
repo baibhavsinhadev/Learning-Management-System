@@ -6,9 +6,8 @@ import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 
 import AuthModal from "@/features/auth/components/auth-modal";
-
-import useAuth from "./hooks/use-auth";
-import AppRouter from "./routes/app-router";
+import useAuth from "@/hooks/use-auth";
+import AppRouter from "./router";
 
 export default function App() {
   const location = useLocation();
