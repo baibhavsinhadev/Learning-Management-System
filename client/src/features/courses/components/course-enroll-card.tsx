@@ -1,6 +1,8 @@
 import type { Course } from "@/types";
-import { DUMMY_FEATURES } from "@/assets/assets";
+
 import { CheckIcon, PlayIcon } from "lucide-react";
+
+import { DUMMY_FEATURES } from "@/assets/assets";
 
 interface CourseEnrollCardProps {
   course: Course;

@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
 import {
   ArrowUpRightIcon,
   PlayIcon,
   PlusIcon,
   SparklesIcon,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function InstructorEmptyState() {
   return (

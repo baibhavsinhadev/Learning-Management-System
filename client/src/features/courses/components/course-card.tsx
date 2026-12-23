@@ -1,4 +1,5 @@
 import type { Course, CourseProgressSummary } from "@/types";
+
 import { BookOpenIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 

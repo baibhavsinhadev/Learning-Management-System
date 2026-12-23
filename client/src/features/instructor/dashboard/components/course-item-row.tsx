@@ -1,4 +1,5 @@
 import type { Course } from "@/types";
+
 import { EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router-dom";
 

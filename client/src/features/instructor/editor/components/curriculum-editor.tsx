@@ -1,10 +1,12 @@
 import type { LectureDraft } from "@/types";
+
 import { useState } from "react";
-import { toast } from "sonner";
 import { PlusIcon, VideoIcon, LockOpenIcon, RotateCcwIcon } from "lucide-react";
+import { toast } from "sonner";
 
 import FloatingInput from "@/components/ui/floating-input";
 import MediaUpload from "@/components/ui/media-upload";
+
 import LectureRow from "./lecture-row";
 
 const INITIAL_DRAFT = {

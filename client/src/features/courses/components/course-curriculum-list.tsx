@@ -1,4 +1,5 @@
 import type { Lecture } from "@/types";
+
 import { ClockIcon, LockIcon, PlayIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 

@@ -1,6 +1,5 @@
-import type { AuthErrors, AuthFields } from "@/types";
 import { useRef, useState } from "react";
-import { DUMMY_USER } from "@/assets/assets";
+
 import {
   XIcon,
   EyeIcon,
@@ -9,13 +8,15 @@ import {
   LoaderCircleIcon,
 } from "lucide-react";
 
-import { validateAuth, validateAuthField } from "@/lib/auth-validation";
+import type { AuthErrors, AuthFields } from "@/types";
 
+import { DUMMY_USER } from "@/assets/assets";
+import FloatingInput from "@/components/ui/floating-input";
 import ROLE_OPTIONS from "@/data/auth";
 import useAuth from "@/hooks/use-auth";
-import FloatingInput from "@/components/ui/floating-input";
-import useScrollLock from "@/hooks/use-scroll-lock";
 import useOutsideClick from "@/hooks/use-outside-click";
+import useScrollLock from "@/hooks/use-scroll-lock";
+import { validateAuth, validateAuthField } from "@/lib/auth-validation";
 
 export default function AuthModal() {
   const {

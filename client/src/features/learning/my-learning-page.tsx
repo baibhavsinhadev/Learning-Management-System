@@ -1,18 +1,20 @@
 import type { EnrolledCourse } from "@/types";
+
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
 import {
   BookOpenIcon,
   CheckCircleIcon,
   PlayCircleIcon,
   TrophyIcon,
 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+
 import { DUMMY_COURSES } from "@/assets/assets";
-import useAuth from "@/hooks/use-auth";
 import Skeleton from "@/components/ui/skeleton";
+import useAuth from "@/hooks/use-auth";
 
 import MyLearningCardSkeleton from "./components/my-learning-card-skeleton";
-
 import MyLearningEmptyState from "./components/my-learning-empty-state";
 
 export default function MyLearningPage() {

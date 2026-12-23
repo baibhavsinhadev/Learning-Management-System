@@ -1,6 +1,8 @@
-import type { SelectOption } from "@/components/ui/floating-select";
 import type { CourseFormValues } from "@/types";
+import type { SelectOption } from "@/components/ui/floating-select";
+
 import { createElement } from "react";
+
 import { SignalLowIcon, SignalMediumIcon, SignalIcon } from "lucide-react";
 
 export const COURSE_LEVELS: SelectOption<CourseFormValues["level"]>[] = [

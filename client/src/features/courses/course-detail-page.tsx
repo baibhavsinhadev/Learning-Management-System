@@ -1,20 +1,22 @@
 import type { Course, LecturePreview } from "@/types";
 
-import { Link, useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+
 import {
   ArrowLeftIcon,
   BookOpenIcon,
   SearchXIcon,
   UsersIcon,
 } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
 
 import CourseCurriculumList from "./components/course-curriculum-list";
+import CourseDetailSkeleton from "./components/course-detail-skeleton";
 import CourseEnrollCard from "./components/course-enroll-card";
 import CoursePreviewModal from "./components/course-preview-modal";
-import CourseDetailSkeleton from "./components/course-detail-skeleton";
 
 export default function CourseDetailPage() {
   const { courseId } = useParams<{ courseId: string }>();

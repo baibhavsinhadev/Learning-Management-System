@@ -1,14 +1,12 @@
 import { Route, Routes } from "react-router-dom";
 
-import HomePage from "@/features/home/home-page";
-import CoursesPage from "@/features/courses/courses-page";
 import CourseDetailPage from "@/features/courses/course-detail-page";
-import CoursePlayerPage from "@/features/player/course-player-page";
-import MyLearningPage from "@/features/learning/my-learning-page";
-
+import CoursesPage from "@/features/courses/courses-page";
+import HomePage from "@/features/home/home-page";
 import InstructorPanel from "@/features/instructor/dashboard/instructor-page";
-
 import CourseEditorPage from "@/features/instructor/editor/course-editor-page";
+import MyLearningPage from "@/features/learning/my-learning-page";
+import CoursePlayerPage from "@/features/player/course-player-page";
 
 export default function AppRouter() {
   return (

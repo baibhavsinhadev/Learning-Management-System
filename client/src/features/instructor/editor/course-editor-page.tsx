@@ -1,15 +1,17 @@
 import type { CourseFormValues, LectureDraft } from "@/types";
 import type { SubmitEvent } from "react";
+
 import { useEffect, useRef, useState } from "react";
+
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
 
-import EditorHeader from "./components/editor-header";
 import CourseBasics from "./components/course-basics";
 import CurriculumEditor from "./components/curriculum-editor";
+import EditorHeader from "./components/editor-header";
 import ThumbnailUpload from "./components/thumbnail-upload";
 
 const INITIAL_FORM: CourseFormValues = {

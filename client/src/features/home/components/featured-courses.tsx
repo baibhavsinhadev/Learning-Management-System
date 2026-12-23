@@ -1,10 +1,14 @@
 import type { Course } from "@/types";
-import useAuth from "@/hooks/use-auth";
+
 import { useEffect, useState } from "react";
-import { DUMMY_COURSES } from "@/assets/assets";
-import CourseCard from "@/features/courses/components/course-card";
-import { Link } from "react-router-dom";
+
 import { ArrowRightIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { DUMMY_COURSES } from "@/assets/assets";
+import useAuth from "@/hooks/use-auth";
+
+import CourseCard from "@/features/courses/components/course-card";
 
 export default function FeaturedCourses() {
   const { user } = useAuth();

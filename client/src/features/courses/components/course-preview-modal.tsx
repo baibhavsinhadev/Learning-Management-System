@@ -1,9 +1,10 @@
 import type { LecturePreview } from "@/types";
+
 import { useRef } from "react";
 import { XIcon } from "lucide-react";
 
-import useScrollLock from "@/hooks/use-scroll-lock";
 import useOutsideClick from "@/hooks/use-outside-click";
+import useScrollLock from "@/hooks/use-scroll-lock";
 
 interface CoursePreviewModalProps {
   previewVideo: LecturePreview | null;

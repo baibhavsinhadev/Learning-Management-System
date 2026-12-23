@@ -1,5 +1,6 @@
 import type { Course } from "@/types";
-import { DUMMY_COURSES } from "@/assets/assets";
+
+import { useEffect, useState } from "react";
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
@@ -10,8 +11,6 @@ import {
   VideoOffIcon,
 } from "lucide-react";
 
-import { useEffect, useState } from "react";
-
 import {
   Link,
   useNavigate,
@@ -19,11 +18,12 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
+import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
 
+import CoursePlayerSkeleton from "./components/course-player-skeleton";
 import PlayerLessonInfo from "./components/player-lesson-info";
 import PlayerRightSidebar from "./components/player-right-sidebar";
-import CoursePlayerSkeleton from "./components/course-player-skeleton";
 
 export default function CoursePlayerPage() {
   const { courseId } = useParams<{ courseId: string }>();

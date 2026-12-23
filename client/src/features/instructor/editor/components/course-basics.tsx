@@ -1,8 +1,9 @@
 import type { CourseFormValues } from "@/types";
-import { COURSE_LEVELS } from "@/data/level";
+
 import FloatingInput from "@/components/ui/floating-input";
-import FloatingTextarea from "@/components/ui/floating-textarea";
 import FloatingSelect from "@/components/ui/floating-select";
+import FloatingTextarea from "@/components/ui/floating-textarea";
+import { COURSE_LEVELS } from "@/data/level";
 
 interface CourseBasicProps {
   form: CourseFormValues;

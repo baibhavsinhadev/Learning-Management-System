@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { Trash2Icon, XIcon, LoaderCircleIcon } from "lucide-react";
 
-import useScrollLock from "@/hooks/use-scroll-lock";
-import useOutsideClick from "@/hooks/use-outside-click";
 import useHoldToConfirm from "@/hooks/use-hold-to-confirm";
+import useOutsideClick from "@/hooks/use-outside-click";
+import useScrollLock from "@/hooks/use-scroll-lock";
 
 interface ConfirmDialogProps {
   isOpen: boolean;

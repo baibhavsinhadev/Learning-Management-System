@@ -1,13 +1,11 @@
-import { Toaster as Sonner } from "sonner";
-
 import {
   CheckCircle2Icon,
-  XCircleIcon,
   AlertTriangleIcon,
   InfoIcon,
   LoaderCircleIcon,
   XIcon,
 } from "lucide-react";
+import { Toaster as Sonner } from "sonner";
 
 export default function Toaster() {
   return (

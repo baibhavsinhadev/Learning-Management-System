@@ -1,5 +1,6 @@
 import { useState, type SetStateAction } from "react";
 import { MinusIcon, PlusIcon } from "lucide-react";
+
 import { DUMMY_FAQS } from "@/assets/assets";
 
 export default function FAQ() {

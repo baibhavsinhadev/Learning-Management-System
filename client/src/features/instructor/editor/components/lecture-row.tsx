@@ -1,4 +1,5 @@
 import type { LectureDraft } from "@/types";
+
 import {
   ChevronUpIcon,
   ChevronDownIcon,

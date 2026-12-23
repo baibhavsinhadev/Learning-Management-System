@@ -1,7 +1,7 @@
-import Hero from "./components/hero";
-import FeaturedCourses from "./components/featured-courses";
-import FAQ from "./components/faq";
 import CallToAction from "./components/call-to-action";
+import FAQ from "./components/faq";
+import FeaturedCourses from "./components/featured-courses";
+import Hero from "./components/hero";
 
 export default function HomePage() {
   return (

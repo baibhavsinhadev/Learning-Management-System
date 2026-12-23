@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { LogOutIcon, ChevronDownIcon, ArrowUpRightIcon } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
+import { LogOutIcon, ChevronDownIcon, ArrowUpRightIcon } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
-import useAuth from "@/hooks/use-auth";
 import NAV_LINKS from "@/data/navbar";
+import useAuth from "@/hooks/use-auth";
 
 gsap.registerPlugin(useGSAP);
 

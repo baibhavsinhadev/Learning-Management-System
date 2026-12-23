@@ -1,17 +1,20 @@
 import type { Course } from "@/types";
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { DUMMY_COURSES } from "@/assets/assets";
-import { toast } from "sonner";
-import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
-import useAuth from "@/hooks/use-auth";
-import ConfirmDialog from "@/components/ui/confirm-dialog";
 
-import StatCardSkeleton from "./components/stat-card-skeleton";
-import StatCard from "./components/stat-card";
-import CourseItemRowSkeleton from "./components/course-item-row-skeleton";
+import { useEffect, useState } from "react";
+
+import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+
+import { DUMMY_COURSES } from "@/assets/assets";
+import ConfirmDialog from "@/components/ui/confirm-dialog";
+import useAuth from "@/hooks/use-auth";
+
 import CourseItemRow from "./components/course-item-row";
+import CourseItemRowSkeleton from "./components/course-item-row-skeleton";
 import InstructorEmptyState from "./components/instructor-empty-state";
+import StatCard from "./components/stat-card";
+import StatCardSkeleton from "./components/stat-card-skeleton";
 
 export default function InstructorPanel() {
   const { user, isAuthLoading } = useAuth();

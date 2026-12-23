@@ -1,5 +1,6 @@
-import { FOOTER_LINKS, LEGAL_LINKS } from "@/data/footer";
 import { Link } from "react-router-dom";
+
+import { FOOTER_LINKS, LEGAL_LINKS } from "@/data/footer";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
