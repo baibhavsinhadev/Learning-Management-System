@@ -10,8 +10,10 @@ import {
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
 import Skeleton from "@/components/ui/skeleton";
-import MyLearningCardSkeleton from "@/features/learning/components/my-learning-card-skeleton";
-import MyLearningEmptyState from "@/features/learning/components/my-learning-empty-state";
+
+import MyLearningCardSkeleton from "./components/my-learning-card-skeleton";
+
+import MyLearningEmptyState from "./components/my-learning-empty-state";
 
 export default function MyLearningPage() {
   const { user, isAuthLoading, openAuthModal } = useAuth();

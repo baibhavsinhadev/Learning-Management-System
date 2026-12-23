@@ -10,6 +10,7 @@
   },
 
   "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.preferences.importModuleSpecifierEnding": "minimal",
   "js/ts.updateImportsOnFileMove.enabled": "always",
 
   "files.eol": "\n",

@@ -1,6 +1,7 @@
 import Skeleton from "@/components/ui/skeleton";
-import PlayerLessonInfoSkeleton from "@/features/player/components/player-lesson-info-skeleton";
-import PlayerRightSidebarSkeleton from "@/features/player/components/player-right-sidebar-skeleton";
+
+import PlayerLessonInfoSkeleton from "./player-lesson-info-skeleton";
+import PlayerRightSidebarSkeleton from "./player-right-sidebar-skeleton";
 
 interface CoursePlayerSkeletonProps {
   sidebarOpen?: boolean;

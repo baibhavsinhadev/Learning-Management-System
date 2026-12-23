@@ -12,8 +12,8 @@ import {
 import { validateAuth, validateAuthField } from "@/lib/auth-validation";
 
 import ROLE_OPTIONS from "@/data/auth";
-import FloatingInput from "@/components/ui/floating-input";
 import useAuth from "@/hooks/use-auth";
+import FloatingInput from "@/components/ui/floating-input";
 import useScrollLock from "@/hooks/use-scroll-lock";
 import useOutsideClick from "@/hooks/use-outside-click";
 

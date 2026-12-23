@@ -20,8 +20,9 @@ import {
 } from "react-router-dom";
 
 import useAuth from "@/hooks/use-auth";
-import PlayerLessonInfo from "@/features/player/components/player-lesson-info";
-import PlayerRightSidebar from "@/features/player/components/player-right-sidebar";
+
+import PlayerLessonInfo from "./components/player-lesson-info";
+import PlayerRightSidebar from "./components/player-right-sidebar";
 import CoursePlayerSkeleton from "./components/course-player-skeleton";
 
 export default function CoursePlayerPage() {

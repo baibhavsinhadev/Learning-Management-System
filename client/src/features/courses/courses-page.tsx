@@ -7,9 +7,9 @@ import useAuth from "@/hooks/use-auth";
 
 import ExpandableSearch from "@/components/ui/expandable-search";
 
-import CourseCard from "@/features/courses/components/course-card";
-import CourseCardSkeleton from "@/features/courses/components/course-card-skeleton";
-import CategorySkeleton from "@/features/courses/components/category-skeleton";
+import CourseCard from "./components/course-card";
+import CourseCardSkeleton from "./components/course-card-skeleton";
+import CategorySkeleton from "./components/category-skeleton";
 
 export default function CoursesPage() {
   const { user } = useAuth();

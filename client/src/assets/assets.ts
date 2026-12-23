@@ -1,4 +1,4 @@
-import type { User, EnrolledCourse, CourseProgress } from "@/types/index";
+import type { User, EnrolledCourse, CourseProgress } from "@/types";
 
 export const DUMMY_FEATURES = [
   "Full access to all video lectures",

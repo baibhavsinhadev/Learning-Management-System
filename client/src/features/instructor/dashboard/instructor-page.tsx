@@ -5,12 +5,13 @@ import { DUMMY_COURSES } from "@/assets/assets";
 import { toast } from "sonner";
 import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
 import useAuth from "@/hooks/use-auth";
-import StatCardSkeleton from "@/features/instructor/components/stat-card-skeleton";
-import StatCard from "@/features/instructor/components/stat-card";
-import CourseItemRowSkeleton from "@/features/instructor/components/course-item-row-skeleton";
-import CourseItemRow from "@/features/instructor/components/course-item-row";
-import InstructorEmptyState from "@/features/instructor/components/instructor-empty-state";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
+
+import StatCardSkeleton from "./components/stat-card-skeleton";
+import StatCard from "./components/stat-card";
+import CourseItemRowSkeleton from "./components/course-item-row-skeleton";
+import CourseItemRow from "./components/course-item-row";
+import InstructorEmptyState from "./components/instructor-empty-state";
 
 export default function InstructorPanel() {
   const { user, isAuthLoading } = useAuth();

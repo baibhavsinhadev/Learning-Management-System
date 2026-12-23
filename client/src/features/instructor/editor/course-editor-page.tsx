@@ -6,10 +6,11 @@ import { toast } from "sonner";
 
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
-import EditorHeader from "@/features/instructor/editor/components/editor-header";
-import CourseBasics from "@/features/instructor/editor/components/course-basics";
-import CurriculamEditor from "@/features/instructor/editor/components/curriculum-editor";
-import ThumbnailUpload from "@/features/instructor/editor/components/thumbnail-upload";
+
+import EditorHeader from "./components/editor-header";
+import CourseBasics from "./components/course-basics";
+import CurriculumEditor from "./components/curriculum-editor";
+import ThumbnailUpload from "./components/thumbnail-upload";
 
 const INITIAL_FORM: CourseFormValues = {
   title: "",
@@ -238,7 +239,7 @@ export default function CourseEditorPage() {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
           <div className="max-w-3xl space-y-8 lg:col-span-2">
             <CourseBasics form={form} onChange={handleChange} />
-            <CurriculamEditor
+            <CurriculumEditor
               lectures={lectures}
               uploadingVideo={uploadingVideo}
               onChange={setLectures}

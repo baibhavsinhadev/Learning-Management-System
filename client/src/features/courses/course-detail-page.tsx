@@ -10,10 +10,11 @@ import {
 } from "lucide-react";
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
-import CourseCurriculamList from "@/features/courses/components/course-curriculum-list";
-import CourseEnrollCard from "@/features/courses/components/course-enroll-card";
-import CoursePreviewModal from "@/features/courses/components/course-preview-modal";
-import CourseDetailSkeleton from "@/features/courses/components/course-detail-skeleton";
+
+import CourseCurriculumList from "./components/course-curriculum-list";
+import CourseEnrollCard from "./components/course-enroll-card";
+import CoursePreviewModal from "./components/course-preview-modal";
+import CourseDetailSkeleton from "./components/course-detail-skeleton";
 
 export default function CourseDetailPage() {
   const { courseId } = useParams<{ courseId: string }>();
@@ -135,7 +136,7 @@ export default function CourseDetailPage() {
                   {totalLectures} {totalLectures > 1 ? "lessons" : "lesson"}
                 </p>
 
-                <CourseCurriculamList
+                <CourseCurriculumList
                   courseId={course._id}
                   lectures={course.lectures}
                   isEnrolled={isEnrolled}
