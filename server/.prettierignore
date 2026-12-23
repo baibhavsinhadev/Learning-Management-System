@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Lockfiles
+package-lock.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage/
+test-results/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+uploads/
