@@ -92,3 +92,32 @@ Use the @/ alias for cross-directory imports and relative imports for nearby mod
 - Preserve accessibility and responsive behavior.
 - Run formatting, linting, type checking and production build checks before committing.
 - Preserve existing functionality throughout refactoring.
+
+## Component Organization
+
+### Shared UI Components
+
+- Store generic, reusable UI components in `src/components/ui/`.
+- Keep UI components independent of feature-specific business logic.
+- Prefer composition and typed props over feature-specific configuration.
+
+### Common Components
+
+- Store shared application-level components in `src/components/common/`.
+- Use this directory for reusable empty states, error states and page loaders.
+
+### Layout Components
+
+- Store application layouts in `src/layouts/`.
+- Store layout-specific components in `src/layouts/components/`.
+
+### Feature Components
+
+- Store domain-specific components inside their respective feature directories.
+- A component used by multiple features does not automatically become a shared UI component.
+- Avoid unnecessary cross-feature dependencies and circular imports.
+
+### Directory Management
+
+- Create directories only when they contain meaningful implementation files.
+- Avoid placeholder components and premature abstractions.
