@@ -88,7 +88,7 @@ export default function ConfirmDialog({
         className="confirm-dialog-card"
       >
         {/* Header */}
-        <div className="flex items-start justify-between mb-4">
+        <div className="mb-4 flex items-start justify-between">
           <div className="confirm-dialog-icon">
             <Trash2Icon className="size-5" strokeWidth={1.75} />
           </div>

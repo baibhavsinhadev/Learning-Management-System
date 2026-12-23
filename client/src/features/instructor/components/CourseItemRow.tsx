@@ -12,19 +12,19 @@ export default function CourseItemRow({
   onDeleteCourse,
 }: CourseItemRowProps) {
   return (
-    <div className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 transition">
+    <div className="flex flex-col items-start justify-between gap-4 p-4 transition hover:bg-zinc-50 sm:flex-row sm:items-center">
       <div className="flex items-center gap-3">
         <img
           src={course.thumbnail}
           alt={`${course.title} thumbnail`}
-          className="w-14 h-10 rounded-md object-cover bg-secondary/5"
+          className="h-10 w-14 rounded-md bg-secondary/5 object-cover"
         />
 
         <div>
           <h3 className="text-xs font-medium">{course.title}</h3>
 
-          <div className="flex items-center gap-2 text-[11px] text-secondary/45 mt-0.5">
-            <span className="text-primary font-medium">{course.category}</span>
+          <div className="mt-0.5 flex items-center gap-2 text-[11px] text-secondary/45">
+            <span className="font-medium text-primary">{course.category}</span>
 
             <span>{course.level}</span>
             <span>{course.lectures?.length || 0} lessons</span>
@@ -34,7 +34,7 @@ export default function CourseItemRow({
       </div>
 
       <div className="flex items-center gap-2 self-end sm:self-auto">
-        <span className="text-xs font-medium mr-2">
+        <span className="mr-2 text-xs font-medium">
           {course.price === 0 ? "FREE" : `$${course.price}`}
         </span>
 

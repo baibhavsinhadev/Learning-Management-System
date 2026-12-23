@@ -127,13 +127,13 @@ export default function CurriculamEditor({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
+      <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
         <div>
           <h2 className="text-sm font-medium">
             Curriculam & Lessons ({lectures.length})
           </h2>
 
-          <p className="text-xs text-secondary/65 mt-0.5">
+          <p className="mt-0.5 text-xs text-secondary/65">
             Organize lessons and reorder lectures with up/down arrows
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function CurriculamEditor({
             <PlusIcon className="size-5" strokeWidth={1.75} />
           </div>
 
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1">
             <h3 className="text-sm font-semibold text-secondary">
               Add New Lesson
             </h3>
@@ -240,7 +240,7 @@ export default function CurriculamEditor({
               <LockOpenIcon className="size-4" />
             </div>
 
-            <div className="flex-1 min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-secondary">
                 Enable free preview
               </p>

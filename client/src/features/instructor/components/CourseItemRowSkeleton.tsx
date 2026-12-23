@@ -4,10 +4,10 @@ export default function CourseItemRowSkeleton() {
   return (
     <div aria-hidden="true" className="instructor-course-row-skeleton">
       {/* Course thumbnail */}
-      <Skeleton className="aspect-video w-full sm:w-32 shrink-0 rounded-lg" />
+      <Skeleton className="aspect-video w-full shrink-0 rounded-lg sm:w-32" />
 
       {/* Course information */}
-      <div className="flex-1 min-w-0 space-y-2.5">
+      <div className="min-w-0 flex-1 space-y-2.5">
         {/* Title */}
         <Skeleton className="h-3.5 w-full max-w-72" />
 

@@ -13,20 +13,20 @@ export default function Hero() {
   const navigate = useNavigate();
 
   return (
-    <section className="pb-32 md:pb-4 bg-[url(/images/bg-with-grid.png)] bg-cover bg-center bg-no-repeat text-slate-800 text-sm">
-      <div className="flex flex-col-reverse gap-10 md:flex-row px-4 md:px-16 lg:px-24 xl:px-32 mt-12 md:mt-32">
+    <section className="bg-[url(/images/bg-with-grid.png)] bg-cover bg-center bg-no-repeat pb-32 text-sm text-slate-800 md:pb-4">
+      <div className="mt-12 flex flex-col-reverse gap-10 px-4 md:mt-32 md:flex-row md:px-16 lg:px-24 xl:px-32">
         <div className="max-md:text-center">
-          <h5 className="text-4xl md:text-6xl/[76px] font-semibold max-w-xl bg-linear-to-r from-slate-900 to-[#6D8FE4] text-transparent bg-clip-text">
+          <h5 className="max-w-xl bg-linear-to-r from-slate-900 to-[#6D8FE4] bg-clip-text text-4xl font-semibold text-transparent md:text-6xl/[76px]">
             Build Skills That Get You Hired
           </h5>
 
-          <p className="text-sm md:text-base max-w-lg mt-6 max-md:px-2 text-slate-600">
+          <p className="mt-6 max-w-lg text-sm text-slate-600 max-md:px-2 md:text-base">
             Join a world-class, personalized learning journey built to turn you
             into a high-performing tech professional — and get hired by top
             product companies.
           </p>
 
-          <div className="flex items-center gap-4 mt-6 max-md:justify-center">
+          <div className="mt-6 flex items-center gap-4 max-md:justify-center">
             <button
               onClick={() => navigate("/")}
               className="btn-hero-primary"
@@ -45,14 +45,14 @@ export default function Hero() {
             </button>
           </div>
 
-          <div className="flex items-center mt-9 max-md:justify-center">
+          <div className="mt-9 flex items-center max-md:justify-center">
             <div className="flex -space-x-3.5 pr-3">
               {REVIEWS_IMAGES.map((src, index) => (
                 <img
                   key={src}
                   src={src}
                   alt="User"
-                  className="size-10 border-2 border-white rounded-full hover:-translate-y-px transition"
+                  className="size-10 rounded-full border-2 border-white transition hover:-translate-y-px"
                   style={{ zIndex: index + 1 }}
                 />
               ))}
@@ -61,7 +61,12 @@ export default function Hero() {
             <div>
               <div className="flex items-center gap-px">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <StarIcon key={star} size={13} fill="#FF8F20" color="#FF8F20" />
+                  <StarIcon
+                    key={star}
+                    size={13}
+                    fill="#FF8F20"
+                    color="#FF8F20"
+                  />
                 ))}
               </div>
 
@@ -71,7 +76,7 @@ export default function Hero() {
         </div>
 
         <div className="w-full md:max-w-xs lg:max-w-lg">
-          <img className="w-full h-auto" src="/images/users-group.png" alt="" />
+          <img className="h-auto w-full" src="/images/users-group.png" alt="" />
         </div>
       </div>
     </section>

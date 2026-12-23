@@ -10,12 +10,10 @@ import CourseEditor from "./instructor/CourseEditor";
 
 export {
   Home,
-
   Courses,
   CourseDetail,
   CoursePlayer,
   MyLearning,
-  
   InstructorPanel,
   CourseEditor,
 };

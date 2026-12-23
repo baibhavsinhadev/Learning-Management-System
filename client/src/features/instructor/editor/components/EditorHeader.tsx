@@ -13,20 +13,20 @@ export default function EditorHeader({
   onSubmit,
 }: EditorHeaderProps) {
   return (
-    <header className="bg-white border-b border-zinc-200 pt-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+    <header className="border-b border-zinc-200 bg-white pt-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <Link
             to="/instructor"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 hover:text-secondary transition"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 transition hover:text-secondary"
           >
-            <ArrowLeftIcon className="w-3.5 h-3.5" />
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
             <span>Back to Studio</span>
           </Link>
 
           <span className="text-secondary/20">/</span>
 
-          <h1 className="text-xs font-medium truncate">
+          <h1 className="truncate text-xs font-medium">
             {isEdit ? "Edit Course & Curriculam" : "Create New Course"}
           </h1>
         </div>

@@ -12,7 +12,7 @@ export default function StatCardSkeleton() {
       </div>
 
       {/* Stat value */}
-      <Skeleton className="h-7 w-14 mt-4 mb-2" />
+      <Skeleton className="mt-4 mb-2 h-7 w-14" />
 
       {/* Description */}
       <Skeleton className="h-2.5 w-28" />

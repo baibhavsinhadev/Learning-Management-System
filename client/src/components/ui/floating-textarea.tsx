@@ -75,7 +75,7 @@ export default function FloatingTextarea({
         <div className="floating-field-footer">
           {hint && !error && (
             <p id={hintId} className="floating-hint">
-              <InfoIcon className="size-3 shrink-0 mt-0.5" />
+              <InfoIcon className="mt-0.5 size-3 shrink-0" />
               <span>{hint}</span>
             </p>
           )}

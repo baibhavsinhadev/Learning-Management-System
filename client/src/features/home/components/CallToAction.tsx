@@ -29,7 +29,7 @@ export default function CallToAction() {
               className="btn-cta-outline group"
             >
               Sign In
-              <ArrowRightIcon className="size-4 transition-transform duration-300   group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none" />
             </button>
           )}
         </div>

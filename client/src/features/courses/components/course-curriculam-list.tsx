@@ -21,14 +21,14 @@ export default function CourseCurriculamList({
         lectures.map((lecture, index) => (
           <div key={lecture._id} className="lecture-row">
             <div className="flex items-center gap-3">
-              <div className="size-6 rounded-full bg-secondary/5 flex items-center justify-center text-xs font-medium">
+              <div className="flex size-6 items-center justify-center rounded-full bg-secondary/5 text-xs font-medium">
                 {index + 1}
               </div>
 
               <div>
                 <p>{lecture.title}</p>
 
-                <div className="flex items-center gap-1.5 text-xs text-secondary/45 mt-1">
+                <div className="mt-1 flex items-center gap-1.5 text-xs text-secondary/45">
                   <ClockIcon className="size-3" />
                   <span>{lecture.duration || "5 mins"}</span>
                 </div>
@@ -48,12 +48,12 @@ export default function CourseCurriculamList({
               ) : isEnrolled ? (
                 <Link
                   to={`/learn/${courseId}?lecture=${lecture._id}`}
-                  className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
+                  className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                 >
                   <PlayIcon className="size-2.5" strokeWidth={2.5} /> Play
                 </Link>
               ) : (
-                <div className="flex items-center gap-1 text-secondary/45 text-xs">
+                <div className="flex items-center gap-1 text-xs text-secondary/45">
                   <LockIcon className="size-3" />
                   Locked
                 </div>

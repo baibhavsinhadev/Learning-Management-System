@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LogOutIcon, ChevronDownIcon, ArrowUpRightIcon } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { gsap } from "gsap";
 
 import useAuth from "@/hooks/use-auth";
 import NAV_LINKS from "@/data/navbar";
@@ -290,7 +290,7 @@ export default function Navbar() {
         )}
 
         {/* Right Section */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           {user ? (
             <div ref={menuRef} className="relative">
               {/* Avatar */}
@@ -308,7 +308,7 @@ export default function Navbar() {
                 </span>
 
                 <ChevronDownIcon
-                  className={`hidden sm:block size-3.5 text-secondary/50 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+                  className={`hidden size-3.5 text-secondary/50 transition-transform duration-300 motion-reduce:transition-none sm:block ${open ? "rotate-180" : ""}`}
                 />
               </button>
 
@@ -359,7 +359,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Sign Out */}
-                <div className="p-1.5 border-t border-zinc-100">
+                <div className="border-t border-zinc-100 p-1.5">
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -390,7 +390,7 @@ export default function Navbar() {
               >
                 <span>Get Started</span>
 
-                <ArrowUpRightIcon className="hidden sm:block size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                <ArrowUpRightIcon className="hidden size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none sm:block" />
               </button>
             </>
           )}

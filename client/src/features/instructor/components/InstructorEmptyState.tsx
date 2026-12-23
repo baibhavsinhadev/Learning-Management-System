@@ -19,11 +19,11 @@ export default function InstructorEmptyState() {
         <div className="instructor-empty-course">
           <div className="instructor-empty-thumbnail">
             <div className="instructor-empty-play">
-              <PlayIcon className="size-3.5 fill-primary text-primary ml-0.5" />
+              <PlayIcon className="ml-0.5 size-3.5 fill-primary text-primary" />
             </div>
           </div>
 
-          <div className="space-y-1.5 mt-2">
+          <div className="mt-2 space-y-1.5">
             <div className="h-1 w-3/4 rounded-full bg-indigo-200" />
             <div className="h-1 w-1/2 rounded-full bg-indigo-100" />
           </div>

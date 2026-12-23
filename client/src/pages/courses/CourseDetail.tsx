@@ -78,33 +78,33 @@ export default function CourseDetail() {
   const totalLectures = course.lectures?.length ?? 0;
 
   return (
-    <div className="min-h-screen bg-white text-secondary pt-5">
+    <div className="min-h-screen bg-white pt-5 text-secondary">
       <div className="border-b border-zinc-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
           <Link
             to="/courses"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 hover:text-secondary transition"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/65 transition hover:text-secondary"
           >
-            <ArrowLeftIcon className="w-3.5 h-3.5" />
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
             Back to Courses
           </Link>
         </div>
       </div>
 
       <div className="border-b border-zinc-100 py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 space-y-3">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+            <div className="space-y-3 lg:col-span-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="badge-category">{course.category}</span>
                 <span className="badge-level">{course.level}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl font-medium tracking-tight leading-tight font-urbanist">
+              <h1 className="font-urbanist text-2xl leading-tight font-medium tracking-tight sm:text-4xl">
                 {course.title}
               </h1>
 
-              <p className="text-xs sm:text-sm text-secondary/80 leading-relaxed max-w-2xl">
+              <p className="max-w-2xl text-xs leading-relaxed text-secondary/80 sm:text-sm">
                 {course.description}
               </p>
 
@@ -117,24 +117,24 @@ export default function CourseDetail() {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <BookOpenIcon className="w-3.5 h-3.5 text-primary" />
+                  <BookOpenIcon className="h-3.5 w-3.5 text-primary" />
                   <span>
                     {totalLectures} {totalLectures > 1 ? "lessons" : "lesson"}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <UsersIcon className="w-3.5 h-3.5 text-primary" />
+                  <UsersIcon className="h-3.5 w-3.5 text-primary" />
                   <span>{course.enrolledStudents?.length || 0} enrolled</span>
                 </div>
               </div>
 
               <div className="max-w-3xl pt-15 pb-40">
-                <h2 className="text-xl font-medium mb-1">
+                <h2 className="mb-1 text-xl font-medium">
                   Curriculam & Syllabus
                 </h2>
 
-                <p className="text-xs text-secondary/65 mb-6">
+                <p className="mb-6 text-xs text-secondary/65">
                   {totalLectures} {totalLectures > 1 ? "lessons" : "lesson"}
                 </p>
 

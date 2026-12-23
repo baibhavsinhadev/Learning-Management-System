@@ -13,12 +13,12 @@ export default function CoursePlayerSkeleton({
     <div
       role="status"
       aria-label="Loading course player"
-      className="h-full w-full bg-white flex flex-col lg:flex-row antialiased font-urbanist select-none overflow-hidden pt-5"
+      className="flex h-full w-full flex-col overflow-hidden bg-white pt-5 font-urbanist antialiased select-none lg:flex-row"
     >
       {/* Mobile header */}
       <div
         aria-hidden="true"
-        className="lg:hidden flex items-center justify-between px-4 py-2 border-b border-zinc-200 bg-zinc-50 shrink-0"
+        className="flex shrink-0 items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-2 lg:hidden"
       >
         <Skeleton className="h-3 w-36" />
         <Skeleton className="h-7 w-28 rounded-md" />
@@ -27,32 +27,32 @@ export default function CoursePlayerSkeleton({
       {/* Main player */}
       <main
         aria-hidden="true"
-        className="flex-1 min-h-0 min-w-0 overflow-y-auto px-4 sm:px-8 xl:px-12 py-6 sm:py-8 bg-white"
+        className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-white px-4 py-6 sm:px-8 sm:py-8 xl:px-12"
       >
-        <div className="max-w-4xl 2xl:max-w-5xl mx-auto w-full">
+        <div className="mx-auto w-full max-w-4xl 2xl:max-w-5xl">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-1.5 mb-5">
+          <div className="mb-5 flex items-center gap-1.5">
             <Skeleton className="h-3 w-12" />
 
-            <span className="text-secondary/20 text-xs">/</span>
+            <span className="text-xs text-secondary/20">/</span>
 
             <Skeleton className="h-3 w-16" />
 
-            <span className="text-secondary/20 text-xs">/</span>
+            <span className="text-xs text-secondary/20">/</span>
 
             <Skeleton className="h-3 w-32 max-w-full" />
           </div>
 
           {/* Lecture heading */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
-            <div className="flex-1 min-w-0 space-y-2">
-              <Skeleton className="h-6 sm:h-8 lg:h-9 w-[90%] max-w-96" />
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div className="min-w-0 flex-1 space-y-2">
+              <Skeleton className="h-6 w-[90%] max-w-96 sm:h-8 lg:h-9" />
               <Skeleton className="h-3 w-28" />
             </div>
 
             {/* Navigation controls */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 pt-1">
-              <Skeleton className="hidden lg:block h-7 w-20 rounded-md" />
+            <div className="flex shrink-0 items-center gap-2 pt-1 sm:gap-3">
+              <Skeleton className="hidden h-7 w-20 rounded-md lg:block" />
 
               <Skeleton className="h-3 w-20" />
 
@@ -64,7 +64,7 @@ export default function CoursePlayerSkeleton({
           </div>
 
           {/* Video player */}
-          <Skeleton className="aspect-video w-full rounded-xl sm:rounded-2xl border border-zinc-200" />
+          <Skeleton className="aspect-video w-full rounded-xl border border-zinc-200 sm:rounded-2xl" />
 
           {/* Lesson information */}
           <PlayerLessonInfoSkeleton />

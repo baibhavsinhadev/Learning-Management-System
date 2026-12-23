@@ -14,7 +14,7 @@ import CategorySkeleton from "@/features/courses/components/category-skeleton";
 export default function Courses() {
   const { user } = useAuth();
 
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const [courses, setCourses] = useState<CourseData[]>([]);
   const [allCourses, setAllCourses] = useState<CourseData[]>([]);
@@ -74,9 +74,9 @@ export default function Courses() {
   }, [search, category, allCourses, categoriesLoading]);
 
   return (
-    <div className="min-h-screen bg-white mb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+    <div className="mb-20 min-h-screen bg-white">
+      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
           All Courses & Curriculams
         </h1>
 
@@ -85,7 +85,7 @@ export default function Courses() {
         </p>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
         <div className="course-toolbar">
           <div className="course-toolbar-top">
             <div className="course-categories" aria-busy={categoriesLoading}>
@@ -133,13 +133,13 @@ export default function Courses() {
 
         {/* Course grid */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }, (_, index) => (
               <CourseCardSkeleton key={index} />
             ))}
           </div>
         ) : courses.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {courses.map((course) => (
               <CourseCard
                 course={course}

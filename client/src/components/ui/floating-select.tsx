@@ -285,7 +285,7 @@ export default function FloatingSelect<T extends string>({
                       </span>
                     )}
 
-                    <div className="flex-1 min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="floating-select-option-label">
                         {option.label}
                       </p>
@@ -325,7 +325,7 @@ export default function FloatingSelect<T extends string>({
       {/* Hint */}
       {hint && !error && (
         <p id={hintId} className="floating-hint">
-          <InfoIcon className="size-3 shrink-0 mt-0.5" />
+          <InfoIcon className="mt-0.5 size-3 shrink-0" />
           <span>{hint}</span>
         </p>
       )}

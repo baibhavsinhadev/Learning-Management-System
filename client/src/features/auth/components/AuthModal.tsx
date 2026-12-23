@@ -138,23 +138,23 @@ export default function AuthModal() {
         aria-modal="true"
         aria-label={authMode === "login" ? "Sign in" : "Create account"}
       >
-        <img src="/logo.svg" alt="Logo" className="h-8 w-full mb-10 mt-6" />
+        <img src="/logo.svg" alt="Logo" className="mt-6 mb-10 h-8 w-full" />
 
         <button
           type="button"
           onClick={closeAuthModal}
           disabled={isLoading}
           aria-label="Close authentication modal"
-          className="absolute top-4 right-4 p-1.5 rounded-md"
+          className="absolute top-4 right-4 rounded-md p-1.5"
         >
           <XIcon className="size-4" />
         </button>
 
         {/* Tabs */}
-        <div className="relative grid grid-cols-2 p-1 mb-5 rounded-lg bg-zinc-100 border border-zinc-200">
+        <div className="relative mb-5 grid grid-cols-2 rounded-lg border border-zinc-200 bg-zinc-100 p-1">
           <div
             aria-hidden="true"
-            className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-md bg-white border border-zinc-200 shadow-xs transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]  motion-reduce:transition-none ${
+            className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-md border border-zinc-200 bg-white shadow-xs transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
               authMode === "register" ? "translate-x-full" : "translate-x-0"
             }`}
           />
@@ -163,7 +163,7 @@ export default function AuthModal() {
             type="button"
             onClick={() => handleModeChange("login")}
             aria-pressed={authMode === "login"}
-            className={`relative z-10 py-2 text-xs font-semibold rounded-md transition-colors duration-300 ${
+            className={`relative z-10 rounded-md py-2 text-xs font-semibold transition-colors duration-300 ${
               authMode === "login"
                 ? "text-primary"
                 : "text-secondary/65 hover:text-secondary"
@@ -176,7 +176,7 @@ export default function AuthModal() {
             type="button"
             onClick={() => handleModeChange("register")}
             aria-pressed={authMode === "register"}
-            className={`relative z-10 py-2 text-xs font-semibold rounded-md transition-colors duration-300 ${
+            className={`relative z-10 rounded-md py-2 text-xs font-semibold transition-colors duration-300 ${
               authMode === "register"
                 ? "text-primary"
                 : "text-secondary/65 hover:text-secondary"

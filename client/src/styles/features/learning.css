@@ -1,25 +1,21 @@
 /* --- Learning Empty State --- */
 
 .learning-empty-state {
-  @apply flex flex-col items-center justify-center
-    min-h-[55dvh] px-6 py-16 text-center;
+  @apply flex min-h-[55dvh] flex-col items-center justify-center px-6 py-16 text-center;
 }
 
 .learning-empty-title {
-  @apply text-lg sm:text-xl font-semibold
-    tracking-tight text-secondary mb-2;
+  @apply mb-2 text-lg font-semibold tracking-tight text-secondary sm:text-xl;
 }
 
 .learning-empty-description {
-  @apply max-w-sm text-xs sm:text-sm
-    leading-relaxed text-secondary/60 mb-6;
+  @apply mb-6 max-w-sm text-xs leading-relaxed text-secondary/60 sm:text-sm;
 }
 
 /* --- Empty State Illustration --- */
 
 .learning-empty-illustration {
-  @apply relative flex items-center justify-center
-    size-36 mb-6 select-none pointer-events-none;
+  @apply pointer-events-none relative mb-6 flex size-36 items-center justify-center select-none;
 }
 
 .learning-empty-orbit {
@@ -29,13 +25,11 @@
 .learning-empty-orbit::after {
   content: "";
 
-  @apply absolute inset-3 rounded-full
-    border border-dashed border-indigo-200;
+  @apply absolute inset-3 rounded-full border border-dashed border-indigo-200;
 }
 
 .learning-empty-paper {
-  @apply absolute w-24 h-20 rounded-xl
-    bg-white border border-indigo-200;
+  @apply absolute h-20 w-24 rounded-xl border border-indigo-200 bg-white;
 }
 
 .learning-empty-paper-left {
@@ -47,14 +41,9 @@
 }
 
 .learning-empty-book {
-  @apply relative flex items-center justify-center
-    w-24 h-20 rounded-xl bg-white
-    border border-indigo-200 text-primary shadow-sm;
+  @apply relative flex h-20 w-24 items-center justify-center rounded-xl border border-indigo-200 bg-white text-primary shadow-sm;
 }
 
 .learning-empty-plus {
-  @apply absolute bottom-5 right-4
-    flex items-center justify-center size-8
-    rounded-full bg-primary text-white
-    border-3 border-white;
+  @apply absolute right-4 bottom-5 flex size-8 items-center justify-center rounded-full border-3 border-white bg-primary text-white;
 }

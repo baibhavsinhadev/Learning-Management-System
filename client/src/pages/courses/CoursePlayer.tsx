@@ -140,7 +140,7 @@ export default function CoursePlayer() {
             : "The lecture you're looking for is unavailable or hasn't been published yet."}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => navigate("/courses")}
@@ -166,17 +166,17 @@ export default function CoursePlayer() {
   }
 
   return (
-    <div className="h-full w-full bg-white flex flex-col md:flex-row antialiased font-urbanist select-none overflow-hidden pt-5">
-      <div className="lg:hidden flex items-center justify-between px-4 py-2 border-b border-zinc-200 bg-zinc-50 shrink-0">
-        <span className="text-xs font-medium text-secondary/80 truncate max-w-40">
+    <div className="flex h-full w-full flex-col overflow-hidden bg-white pt-5 font-urbanist antialiased select-none md:flex-row">
+      <div className="flex shrink-0 items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-2 lg:hidden">
+        <span className="max-w-40 truncate text-xs font-medium text-secondary/80">
           {course.title}
         </span>
 
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="flex items-center gap-3 px-3 py-1.5 border border-zinc-200 rounded-md bg-white hover:bg-zinc-100"
+          className="flex items-center gap-3 rounded-md border border-zinc-200 bg-white px-3 py-1.5 hover:bg-zinc-100"
         >
-          <ListVideoIcon className="w-3.5 h-3.5" />
+          <ListVideoIcon className="h-3.5 w-3.5" />
 
           <span className="text-xs">
             Lessons ({currentLectureIndex + 1}/{totalLectures})
@@ -184,10 +184,10 @@ export default function CoursePlayer() {
         </button>
       </div>
 
-      <main className="flex-1 h-full min-w-0 overflow-y-auto px-4 sm:px-8 xl:px-12 py-6 sm:py-8 bg-white">
-        <div className="max-w-4xl 2xl:max-w-5xl mx-auto w-full">
-          <div className="flex items-center gap-1.5 text-xs text-secondary/65 tracking-wide mb-5">
-            <Link to="/courses" className="hover:text-secondary transition">
+      <main className="h-full min-w-0 flex-1 overflow-y-auto bg-white px-4 py-6 sm:px-8 sm:py-8 xl:px-12">
+        <div className="mx-auto w-full max-w-4xl 2xl:max-w-5xl">
+          <div className="mb-5 flex items-center gap-1.5 text-xs tracking-wide text-secondary/65">
+            <Link to="/courses" className="transition hover:text-secondary">
               Courses
             </Link>
 
@@ -195,40 +195,40 @@ export default function CoursePlayer() {
 
             <Link
               to={`/courses?category=${course.category}`}
-              className="hover:text-secondary transition"
+              className="transition hover:text-secondary"
             >
               {course.category}
             </Link>
 
             <span className="text-secondary/20">/</span>
 
-            <span className="text-secondary font-medium truncate">
+            <span className="truncate font-medium text-secondary">
               {course.title}
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-tight">
+              <h1 className="text-xl leading-tight font-medium tracking-tight sm:text-2xl lg:text-3xl">
                 {activeLecture.title}
               </h1>
 
-              <p className="text-xs sm:text-sm text-secondary/80 mt-1 truncate">
+              <p className="mt-1 truncate text-xs text-secondary/80 sm:text-sm">
                 {course.instructorName}
               </p>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 pt-1 self-start sm:self-auto">
+            <div className="flex shrink-0 items-center gap-2 self-start pt-1 sm:gap-3 sm:self-auto">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 title="Toggle curriculam playlist"
-                className={`hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition ${sidebarOpen ? "bg-indigo-50 border-indigo-100 text-primary" : "bg-white border-zinc-200 text-secondary/80 hover:bg-zinc-50"}`}
+                className={`hidden items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition lg:inline-flex ${sidebarOpen ? "border-indigo-100 bg-indigo-50 text-primary" : "border-zinc-200 bg-white text-secondary/80 hover:bg-zinc-50"}`}
               >
-                <ListVideoIcon className="w-3.5 h-3.5" />
+                <ListVideoIcon className="h-3.5 w-3.5" />
                 <span>Playlist</span>
               </button>
 
-              <span className="text-[11px] font-medium text-secondary/80 uppercase tracking-wider">
+              <span className="text-[11px] font-medium tracking-wider text-secondary/80 uppercase">
                 CHAPTER {currentLectureIndex + 1}/{totalLectures}
               </span>
 
@@ -254,30 +254,30 @@ export default function CoursePlayer() {
             </div>
           </div>
 
-          <div className="relative aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-secondary border border-zinc-200">
+          <div className="relative aspect-video overflow-hidden rounded-xl border border-zinc-200 bg-secondary sm:rounded-2xl">
             {isPlaying ? (
               <video
                 key={activeLecture.videoUrl}
                 src={activeLecture.videoUrl}
-                className="w-full h-full object-contain bg-black"
+                className="h-full w-full bg-black object-contain"
                 controls
                 autoPlay
               />
             ) : (
               <div
                 onClick={() => setIsPlaying(true)}
-                className="relative w-full h-full cursor-pointer group"
+                className="group relative h-full w-full cursor-pointer"
               >
                 <img
                   src={course.thumbnail}
                   alt={course.title}
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover"
                 />
 
-                <div className="absolute inset-0 flex items-center justify-center bg-black/15 hover:bg-black/25 transition">
-                  <div className="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center border border-white/80 group-hover:scale-105 transition">
-                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center">
-                      <PlayIcon className="size-5 fill-primary text-primary ml-0.5" />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/15 transition hover:bg-black/25">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-white/80 transition group-hover:scale-105">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
+                      <PlayIcon className="ml-0.5 size-5 fill-primary text-primary" />
                     </div>
                   </div>
                 </div>

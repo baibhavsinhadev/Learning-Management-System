@@ -33,20 +33,20 @@ export default function PlayerLessonInfo({
 }: PlayerLessonInfoProps) {
   const isCompleted = completedLectures.includes(activeLecture._id);
   return (
-    <div className="mt-6 pt-6 border-t border-zinc-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-100">
+    <div className="mt-6 border-t border-zinc-200 pt-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-zinc-100 pb-6 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-lg font-medium mt-0.5">{activeLecture.title}</h2>
+          <h2 className="mt-0.5 text-lg font-medium">{activeLecture.title}</h2>
 
           {activeLecture.duration && (
-            <p className="text-xs text-secondary/65 mt-0.5">
+            <p className="mt-0.5 text-xs text-secondary/65">
               Duration: {activeLecture.duration}
             </p>
           )}
         </div>
 
         <button
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition shrink-0 ${isCompleted ? "bg-indigo-50 text-primary border border-indigo-100" : "bg-primary text-white"}`}
+          className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition ${isCompleted ? "border border-indigo-100 bg-indigo-50 text-primary" : "bg-primary text-white"}`}
           onClick={onToggleCompletion}
         >
           {isCompleted ? (
@@ -63,12 +63,12 @@ export default function PlayerLessonInfo({
         </button>
       </div>
 
-      <div className="py-6 max-w-xl"  >
-        <h3 className="text-xs font-semibold uppercase tracking-wider">
+      <div className="max-w-xl py-6">
+        <h3 className="text-xs font-semibold tracking-wider uppercase">
           About this Course
         </h3>
 
-        <p className="text-xs sm:text-sm text-secondary/80 leading-relaxed">
+        <p className="text-xs leading-relaxed text-secondary/80 sm:text-sm">
           {course.description}
         </p>
       </div>

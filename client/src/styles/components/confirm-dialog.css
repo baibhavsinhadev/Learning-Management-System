@@ -1,16 +1,13 @@
 /* --- Confirmation Dialog --- */
 
 .confirm-dialog-backdrop {
-  @apply fixed inset-0 z-60 flex items-center justify-center
-    bg-secondary/50 backdrop-blur-[2px] p-4;
+  @apply fixed inset-0 z-60 flex items-center justify-center bg-secondary/50 p-4 backdrop-blur-[2px];
 
   animation: confirm-backdrop-in 200ms ease-out both;
 }
 
 .confirm-dialog-card {
-  @apply relative w-full max-w-md p-6
-    bg-white rounded-2xl border border-zinc-200
-    shadow-xl overflow-y-auto;
+  @apply relative w-full max-w-md overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl;
 
   max-height: calc(100dvh - 2rem);
 
@@ -20,24 +17,17 @@
 /* --- Header --- */
 
 .confirm-dialog-icon {
-  @apply flex items-center justify-center size-12
-    rounded-xl bg-red-50 border border-red-100
-    text-red-600;
+  @apply flex size-12 items-center justify-center rounded-xl border border-red-100 bg-red-50 text-red-600;
 }
 
 .confirm-dialog-close {
-  @apply flex items-center justify-center size-8
-    rounded-lg text-secondary/50
-    hover:text-secondary hover:bg-zinc-100
-    transition-colors duration-200
-    disabled:opacity-40 disabled:cursor-not-allowed;
+  @apply flex size-8 items-center justify-center rounded-lg text-secondary/50 transition-colors duration-200 hover:bg-zinc-100 hover:text-secondary disabled:cursor-not-allowed disabled:opacity-40;
 }
 
 /* --- Content --- */
 
 .confirm-dialog-title {
-  @apply text-lg font-semibold tracking-tight
-    text-secondary mb-2;
+  @apply mb-2 text-lg font-semibold tracking-tight text-secondary;
 }
 
 .confirm-dialog-description {
@@ -47,47 +37,34 @@
 /* --- Selected Item --- */
 
 .confirm-dialog-item {
-  @apply flex flex-col gap-1.5 mt-5 p-3.5
-    rounded-lg bg-zinc-50 border border-zinc-200;
+  @apply mt-5 flex flex-col gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 p-3.5;
 }
 
 .confirm-dialog-item-label {
-  @apply text-[10px] font-semibold uppercase
-    tracking-wider text-secondary/45;
+  @apply text-[10px] font-semibold tracking-wider text-secondary/45 uppercase;
 }
 
 .confirm-dialog-item-name {
-  @apply text-xs font-semibold leading-relaxed
-    text-secondary wrap-break-word;
+  @apply text-xs leading-relaxed font-semibold wrap-break-word text-secondary;
 }
 
 /* --- Actions --- */
 
 .confirm-dialog-actions {
-  @apply flex flex-wrap items-center justify-end gap-2.5
-    mt-6 pt-5 border-t border-zinc-100;
+  @apply mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-zinc-100 pt-5;
 }
 
 .btn-confirm-cancel,
 .btn-confirm-danger {
-  @apply inline-flex items-center justify-center gap-2
-    min-h-9 px-4 py-2 rounded-lg border
-    text-xs font-semibold cursor-pointer
-    transition-colors duration-200
-    disabled:opacity-50 disabled:cursor-not-allowed
-    focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-confirm-cancel {
-  @apply bg-white border-zinc-200 text-secondary
-    hover:bg-zinc-50 hover:border-zinc-300
-    focus-visible:outline-primary;
+  @apply border-zinc-200 bg-white text-secondary hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-primary;
 }
 
 .btn-confirm-danger {
-  @apply bg-red-600 border-red-600 text-white
-    hover:bg-red-700 hover:border-red-700
-    focus-visible:outline-red-600;
+  @apply border-red-600 bg-red-600 text-white hover:border-red-700 hover:bg-red-700 focus-visible:outline-red-600;
 }
 
 /* --- Entrance Animations --- */
@@ -126,8 +103,7 @@
 /* --- Hold to Confirm Button --- */
 
 .btn-hold-confirm {
-  @apply relative overflow-hidden
-    select-none touch-none min-w-40;
+  @apply relative min-w-40 touch-none overflow-hidden select-none;
 
   -webkit-touch-callout: none;
 }
@@ -135,7 +111,7 @@
 /* --- Animated Progress Fill --- */
 
 .confirm-hold-progress {
-  @apply absolute inset-0 pointer-events-none bg-red-800;
+  @apply pointer-events-none absolute inset-0 bg-red-800;
 
   transform: scaleX(0);
   transform-origin: left;
@@ -153,9 +129,7 @@
 /* --- Button Content --- */
 
 .confirm-hold-content {
-  @apply relative z-10 inline-flex
-    items-center justify-center gap-2
-    pointer-events-none whitespace-nowrap;
+  @apply pointer-events-none relative z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap;
 }
 
 .btn-hold-confirm-active {
@@ -165,8 +139,7 @@
 /* --- Hold Instruction --- */
 
 .confirm-hold-hint {
-  @apply mt-2.5 text-right text-[10px]
-    leading-relaxed text-secondary/45;
+  @apply mt-2.5 text-right text-[10px] leading-relaxed text-secondary/45;
 }
 
 /* --- Reduced Motion --- */

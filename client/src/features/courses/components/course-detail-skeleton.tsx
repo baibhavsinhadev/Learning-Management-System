@@ -10,7 +10,7 @@ export default function CourseDetailSkeleton() {
       <div aria-hidden="true">
         {/* Back navigation */}
         <div className="border-b border-zinc-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex items-center gap-1.5">
               <Skeleton className="size-3.5" />
               <Skeleton className="h-3 w-24" />
@@ -19,10 +19,10 @@ export default function CourseDetailSkeleton() {
         </div>
 
         <div className="border-b border-zinc-100 py-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
               {/* Course information */}
-              <div className="lg:col-span-2 space-y-3">
+              <div className="space-y-3 lg:col-span-2">
                 {/* Category and level */}
                 <div className="flex items-center gap-2">
                   <Skeleton className="h-6 w-24 rounded-full" />
@@ -31,8 +31,8 @@ export default function CourseDetailSkeleton() {
 
                 {/* Course title */}
                 <div className="space-y-2">
-                  <Skeleton className="h-7 sm:h-10 w-[90%]" />
-                  <Skeleton className="h-7 sm:h-10 w-[60%]" />
+                  <Skeleton className="h-7 w-[90%] sm:h-10" />
+                  <Skeleton className="h-7 w-[60%] sm:h-10" />
                 </div>
 
                 {/* Description */}
@@ -59,8 +59,8 @@ export default function CourseDetailSkeleton() {
 
                 {/* Curriculum */}
                 <div className="max-w-3xl pt-15 pb-40">
-                  <Skeleton className="h-6 w-52 mb-2" />
-                  <Skeleton className="h-3 w-16 mb-6" />
+                  <Skeleton className="mb-2 h-6 w-52" />
+                  <Skeleton className="mb-6 h-3 w-16" />
 
                   <div className="space-y-2">
                     {Array.from({ length: 5 }, (_, index) => (
@@ -68,8 +68,8 @@ export default function CourseDetailSkeleton() {
                         key={index}
                         className="lecture-row pointer-events-none"
                       >
-                        <div className="flex items-center gap-3 flex-1 min-w-0">
-                          <Skeleton className="size-6 rounded-full shrink-0" />
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
+                          <Skeleton className="size-6 shrink-0 rounded-full" />
 
                           <div className="flex-1 space-y-2">
                             <Skeleton className="h-4 w-3/4 max-w-64" />
@@ -81,7 +81,7 @@ export default function CourseDetailSkeleton() {
                           </div>
                         </div>
 
-                        <Skeleton className="h-6 w-16 rounded-full shrink-0" />
+                        <Skeleton className="h-6 w-16 shrink-0 rounded-full" />
                       </div>
                     ))}
                   </div>
@@ -89,7 +89,7 @@ export default function CourseDetailSkeleton() {
               </div>
 
               {/* Enrollment card */}
-              <div className="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+              <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
                 {/* Thumbnail */}
                 <Skeleton className="aspect-video w-full rounded-none" />
 
@@ -98,7 +98,7 @@ export default function CourseDetailSkeleton() {
                   <Skeleton className="h-7 w-20" />
 
                   {/* Enrollment button */}
-                  <Skeleton className="w-full h-9 my-4 rounded-full" />
+                  <Skeleton className="my-4 h-9 w-full rounded-full" />
 
                   {/* Course features */}
                   <div className="mt-4 space-y-3">

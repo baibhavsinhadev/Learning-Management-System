@@ -48,9 +48,9 @@ export default function PlayerRightSidebar({
 
   const renderPlaylist = () => (
     <>
-      <h2 className="text-sm font-medium leading-snug mb-6">{course.title}</h2>
+      <h2 className="mb-6 text-sm leading-snug font-medium">{course.title}</h2>
 
-      <div className="flex items-center justify-between mb-3">
+      <div className="mb-3 flex items-center justify-between">
         <span className="text-xs font-medium text-secondary/80">
           {completedCount} / {totalLectures} - completed
         </span>
@@ -59,7 +59,7 @@ export default function PlayerRightSidebar({
       </div>
 
       <div
-        className="grid gap-1.5 mb-5"
+        className="mb-5 grid gap-1.5"
         style={{
           gridTemplateColumns: `repeat(${totalLectures}, minmax(0, 1fr))`,
         }}
@@ -82,41 +82,41 @@ export default function PlayerRightSidebar({
             <button
               key={lecture._id}
               onClick={() => onSelectLecture(index)}
-              className={`w-full text-left py-2.5 px-2.5 rounded-lg flex items-center justify-between gap-3 group transition ${isActive ? "bg-indigo-50/70 font-medium" : "hover:bg-zinc-50"}`}
+              className={`group flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2.5 text-left transition ${isActive ? "bg-indigo-50/70 font-medium" : "hover:bg-zinc-50"}`}
             >
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <div
-                  className={`size-6 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0 transition ${isActive ? "border-2 border-primary text-primary bg-white" : "border border-zinc-300 text-secondary/45"}`}
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition ${isActive ? "border-2 border-primary bg-white text-primary" : "border border-zinc-300 text-secondary/45"}`}
                 >
                   {index + 1}
                 </div>
 
                 <div className="min-w-0">
                   <p
-                    className={`text-xs transition truncate ${isActive ? "text-primary font-semibold" : isCompleted ? "text-secondary" : "text-secondary/80"}`}
+                    className={`truncate text-xs transition ${isActive ? "font-semibold text-primary" : isCompleted ? "text-secondary" : "text-secondary/80"}`}
                   >
                     {lecture.title}
                   </p>
 
                   {lecture.duration && (
-                    <p className="text-[10px] text-secondary/45 mt-0.5">
+                    <p className="mt-0.5 text-[10px] text-secondary/45">
                       {lecture.duration}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="flex gap-1.5 shrink-0 items-center">
+              <div className="flex shrink-0 items-center gap-1.5">
                 {isCompleted && (
-                  <CheckIcon className="w-3.5 h-3.5 text-primary" />
+                  <CheckIcon className="h-3.5 w-3.5 text-primary" />
                 )}
 
                 {isLocked && (
-                  <LockIcon className="w-3.5 h-3.5 text-secondary/45" />
+                  <LockIcon className="h-3.5 w-3.5 text-secondary/45" />
                 )}
 
                 <ChevronRightIcon
-                  className={`w-3.5 h-3.5 transition ${isActive ? "text-primary" : "text-secondary/20 group-hover:text-secondary/65"}`}
+                  className={`h-3.5 w-3.5 transition ${isActive ? "text-primary" : "text-secondary/20 group-hover:text-secondary/65"}`}
                 />
               </div>
             </button>
@@ -151,8 +151,8 @@ export default function PlayerRightSidebar({
         <div className="player-sidebar-backdrop" onClick={onClose} />
 
         <div className="player-sidebar-mobile-overlay">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-100">
-            <span className="text-xs font-semibold uppercase tracking-wider">
+          <div className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-3">
+            <span className="text-xs font-semibold tracking-wider uppercase">
               Curriculum Playlist
             </span>
 

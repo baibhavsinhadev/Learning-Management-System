@@ -170,13 +170,13 @@ export default function InstructorPanel() {
           </div>
 
           <Link to="/instructor/editor" className="btn-create-course">
-            <PlusIcon className="w-4 h-4" />
+            <PlusIcon className="h-4 w-4" />
             Create New Course
           </Link>
         </div>
 
         <div
-          className="mb-8 flex max-md:flex-wrap gap-4"
+          className="mb-8 flex gap-4 max-md:flex-wrap"
           aria-busy={isPageLoading}
         >
           {isPageLoading

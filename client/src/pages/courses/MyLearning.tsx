@@ -55,11 +55,11 @@ export default function MyLearning() {
 
   if (!user) {
     return (
-      <div className="max-w-md mx-auto px-4 py-24 text-center">
-        <BookOpenIcon className="w-10 h-10 text-primary mx-auto mb-3" />
-        <h2 className="text-xl font-medium mb-2">My Learning</h2>
+      <div className="mx-auto max-w-md px-4 py-24 text-center">
+        <BookOpenIcon className="mx-auto mb-3 h-10 w-10 text-primary" />
+        <h2 className="mb-2 text-xl font-medium">My Learning</h2>
 
-        <p className="text-xs text-secondary/65 mb-6">
+        <p className="mb-6 text-xs text-secondary/65">
           Please sign in to access your enrolled courses and view your learning
           progress.
         </p>
@@ -72,8 +72,8 @@ export default function MyLearning() {
   }
 
   return (
-    <div className="max-w-7xl min-h-screen mx-auto px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 py-10 border-b border-zinc-100">
+    <div className="mx-auto min-h-screen max-w-7xl bg-white px-4 sm:px-6 lg:px-8">
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-zinc-100 py-10 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-medium tracking-tight text-secondary">
             My Courses & Learning
@@ -100,14 +100,14 @@ export default function MyLearning() {
         <div
           role="status"
           aria-label="Loading enrolled courses"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {Array.from({ length: 6 }, (_, index) => (
             <MyLearningCardSkeleton key={index} />
           ))}
         </div>
       ) : courses.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => {
             const isCompleted = Boolean(
               course.isCompleted ||
@@ -127,12 +127,12 @@ export default function MyLearning() {
                     <img
                       src={course.thumbnail}
                       alt={`${course.title} thumbnail`}
-                      className="w-full h-full object-cover"
+                      className="h-full w-full object-cover"
                       loading="lazy"
                     />
 
                     {isCompleted && (
-                      <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white border border-zinc-200 text-primary text-[10px] font-semibold flex items-center gap-1">
+                      <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-primary">
                         <TrophyIcon className="size-3" />
                         Completed
                       </div>
@@ -140,19 +140,19 @@ export default function MyLearning() {
                   </div>
 
                   <div className="p-5">
-                    <span className="text-[10px] font-semibold text-primary uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold tracking-wider text-primary uppercase">
                       {course.category}
                     </span>
 
-                    <h3 className="font-semibold text-sm mt-1 mb-2 line-clamp-2">
+                    <h3 className="mt-1 mb-2 line-clamp-2 text-sm font-semibold">
                       {course.title}
                     </h3>
 
-                    <p className="text-xs text-secondary/45 mb-4">
+                    <p className="mb-4 text-xs text-secondary/45">
                       {course.instructorName}
                     </p>
 
-                    <div className="space-y-1.5 mb-2">
+                    <div className="mb-2 space-y-1.5">
                       <div className="flex justify-between text-xs font-semibold">
                         <span>Progress</span>
 
@@ -161,9 +161,9 @@ export default function MyLearning() {
                         </span>
                       </div>
 
-                      <div className="w-full h-1.5 bg-secondary/5 rounded-full overflow-hidden">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary/5">
                         <div
-                          className="h-full bg-primary rounded-full transition-all duration-300"
+                          className="h-full rounded-full bg-primary transition-all duration-300"
                           style={{ width: `${course.progressPercentage}%` }}
                         />
                       </div>
@@ -176,9 +176,9 @@ export default function MyLearning() {
                   </div>
                 </div>
 
-                <div className="p-5 pt-0 mt-auto">
+                <div className="mt-auto p-5 pt-0">
                   <button
-                    className={`w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition ${isCompleted ? "bg-indigo-50 text-primary border border-indigo-200 hover:bg-indigo-100" : "bg-primary text-white"}`}
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition ${isCompleted ? "border border-indigo-200 bg-indigo-50 text-primary hover:bg-indigo-100" : "bg-primary text-white"}`}
                   >
                     {isCompleted ? (
                       <>

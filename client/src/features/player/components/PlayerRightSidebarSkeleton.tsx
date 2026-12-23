@@ -16,19 +16,19 @@ export default function PlayerRightSidebarSkeleton({
     >
       <div className="player-sidebar-desktop-content">
         {/* Course title */}
-        <div className="space-y-2 mb-6">
+        <div className="mb-6 space-y-2">
           <Skeleton className="h-3.5 w-full" />
           <Skeleton className="h-3.5 w-2/3" />
         </div>
 
         {/* Completion information */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="mb-3 flex items-center justify-between">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="size-4" />
         </div>
 
         {/* Segmented progress bar */}
-        <div className="grid grid-cols-8 gap-1.5 mb-5">
+        <div className="mb-5 grid grid-cols-8 gap-1.5">
           {Array.from({ length: 8 }, (_, index) => (
             <Skeleton key={index} className="h-1.5 rounded-full" />
           ))}
@@ -39,12 +39,12 @@ export default function PlayerRightSidebarSkeleton({
           {Array.from({ length: 8 }, (_, index) => (
             <div
               key={index}
-              className="flex items-center justify-between gap-3 py-2.5 px-2.5"
+              className="flex items-center justify-between gap-3 px-2.5 py-2.5"
             >
-              <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                <Skeleton className="size-6 rounded-full shrink-0" />
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                <Skeleton className="size-6 shrink-0 rounded-full" />
 
-                <div className="flex-1 min-w-0 space-y-1.5">
+                <div className="min-w-0 flex-1 space-y-1.5">
                   <Skeleton
                     className={`h-3 ${index % 2 === 0 ? "w-full" : "w-3/4"}`}
                   />

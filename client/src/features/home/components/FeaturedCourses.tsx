@@ -28,20 +28,20 @@ export default function FeaturedCourses() {
   if (loading || featuredCourses.length === 0) return null;
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-50">
+    <section className="mx-auto max-w-7xl px-4 py-50 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h2 className="text-xl sm:text-2xl font-medium tracking-tight">
+        <h2 className="text-xl font-medium tracking-tight sm:text-2xl">
           Featured Courses
         </h2>
 
-        <p className="text-xs sm:text-sm text-secondary/80 mt-1">
+        <p className="mt-1 text-xs text-secondary/80 sm:text-sm">
           Curated masterclasses taught by top instructors
         </p>
       </div>
 
       {featuredCourses.length > 0 && (
         <div className="space-y-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCourses.map((course) => (
               <CourseCard
                 key={course._id}
@@ -53,10 +53,10 @@ export default function FeaturedCourses() {
             ))}
           </div>
 
-          <div className="text-center pt-2">
+          <div className="pt-2 text-center">
             <Link to="/courses" className="btn-browse-all">
               Browse all courses
-              <ArrowRightIcon className="w-3.5 h-3.5" />
+              <ArrowRightIcon className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

@@ -11,10 +11,10 @@ export default function FAQ() {
 
   return (
     <>
-      <div className="bg-[#FAFAFA] flex items-center justify-center py-12 px-4">
+      <div className="flex items-center justify-center bg-[#FAFAFA] px-4 py-12">
         <div className="w-full max-w-3xl">
-          <div className="text-center mb-12">
-            <p className="text-sm font-medium tracking-wider text-slate-900 mb-2">
+          <div className="mb-12 text-center">
+            <p className="mb-2 text-sm font-medium tracking-wider text-slate-900">
               FAQ'S
             </p>
 
@@ -26,22 +26,22 @@ export default function FAQ() {
           <div className="space-y-4">
             {DUMMY_FAQS.map((faq, index) => (
               <div key={index}>
-                <div className="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+                <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full flex items-center justify-between p-4 text-left hover:bg-zinc-50 transition-colors"
+                    className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-zinc-50"
                   >
-                    <span className="text-sm text-zinc-800 pr-4">
+                    <span className="pr-4 text-sm text-zinc-800">
                       {faq.question}
                     </span>
 
                     <span className="shrink-0">
                       {openIndex === index ? (
-                        <div className="size-7 rounded-full bg-black/4 flex items-center justify-center cursor-pointer">
+                        <div className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/4">
                           <MinusIcon className="size-3.5 text-black/48" />
                         </div>
                       ) : (
-                        <div className="size-7 rounded-full bg-black/4 flex items-center justify-center cursor-pointer">
+                        <div className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/4">
                           <PlusIcon className="size-3.5 text-black/48" />
                         </div>
                       )}
@@ -53,7 +53,7 @@ export default function FAQ() {
                   className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}
                 >
                   <div className="px-5 py-4">
-                    <p className="text-sm font-light text-zinc-600 leading-relaxed">
+                    <p className="text-sm leading-relaxed font-light text-zinc-600">
                       {faq.answer}
                     </p>
                   </div>

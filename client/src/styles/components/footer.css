@@ -1,18 +1,15 @@
 /* --- Footer --- */
 
 .footer {
-  @apply w-full bg-white border-t border-zinc-200;
+  @apply w-full border-t border-zinc-200 bg-white;
 }
 
 .footer-container {
-  @apply max-w-6xl mx-auto
-    px-4 sm:px-6 lg:px-8;
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
 }
 
 .footer-main {
-  @apply flex flex-col md:flex-row
-    md:items-center md:justify-between
-    gap-6 py-10;
+  @apply flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between;
 }
 
 .footer-brand {
@@ -20,19 +17,15 @@
 }
 
 .footer-logo {
-  @apply inline-flex items-center gap-2.5
-    select-none;
+  @apply inline-flex items-center gap-2.5 select-none;
 }
 
 .footer-description {
-  @apply max-w-64 text-xs font-medium
-    leading-relaxed text-secondary/60;
+  @apply max-w-64 text-xs leading-relaxed font-medium text-secondary/60;
 }
 
 .footer-links {
-  @apply grid grid-cols-2 sm:grid-flow-col
-    sm:auto-cols-max sm:grid-cols-none
-    items-start gap-x-10 gap-y-6 lg:gap-x-16;
+  @apply grid grid-cols-2 items-start gap-x-10 gap-y-6 sm:auto-cols-max sm:grid-flow-col sm:grid-cols-none lg:gap-x-16;
 }
 
 .footer-link-group {
@@ -44,19 +37,11 @@
 }
 
 .footer-link {
-  @apply text-sm font-medium text-secondary/65
-    hover:text-primary
-    transition-colors duration-200
-    focus-visible:outline-2
-    focus-visible:outline-offset-4
-    focus-visible:outline-primary
-    motion-reduce:transition-none;
+  @apply text-sm font-medium text-secondary/65 transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none;
 }
 
 .footer-bottom {
-  @apply flex flex-col sm:flex-row
-    sm:items-center sm:justify-between
-    gap-3 py-5 border-t border-zinc-200;
+  @apply flex flex-col gap-3 border-t border-zinc-200 py-5 sm:flex-row sm:items-center sm:justify-between;
 }
 
 .footer-copyright {

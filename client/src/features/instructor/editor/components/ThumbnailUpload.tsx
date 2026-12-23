@@ -35,7 +35,7 @@ export default function ThumbnailUpload({
           <ImageIcon className="size-5" strokeWidth={1.75} />
         </div>
 
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold text-secondary">
             Course Thumbnail
           </h2>

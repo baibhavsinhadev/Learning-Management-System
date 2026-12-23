@@ -8,7 +8,7 @@ export interface AuthContextType {
   user: User | null;
 
   authMode: AuthMode;
-  
+
   isAuthLoading: boolean;
   isAuthModalOpen: boolean;
 
