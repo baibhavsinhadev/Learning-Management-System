@@ -1,3 +1,4 @@
+import ErrorBoundary from "@/components/common/error-boundary";
 import { useLocation } from "react-router-dom";
 
 import Toaster from "@/components/ui/toaster";
@@ -26,7 +27,9 @@ export default function App() {
       <main
         className={`flex-1 ${isPlayer ? "h-full min-h-0 overflow-hidden" : ""}`}
       >
-        <AppRouter />
+        <ErrorBoundary>
+          <AppRouter />
+        </ErrorBoundary>
       </main>
 
       {!isPlayer && <Footer />}

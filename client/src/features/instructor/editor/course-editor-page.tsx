@@ -1,3 +1,4 @@
+import { delay } from "@/lib/mock-request";
 import type { CourseFormValues, LectureDraft } from "@/types";
 import type { SubmitEvent } from "react";
 
@@ -6,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
-import MOCK_COURSES from "@/mocks/courses.mock";
+import { courseService } from "@/features/courses/services/course.service";
 import useAuth from "@/hooks/use-auth";
 
 import CourseBasics from "./components/course-basics";
@@ -81,45 +82,65 @@ export default function CourseEditorPage() {
       return;
     }
 
+    let isActive = true;
+
     // Edit mode
-    setLoading(true);
+    const fetchCourse = async () => {
+      setLoading(true);
 
-    const timeout = window.setTimeout(() => {
-      const course = MOCK_COURSES.find((course) => course._id === courseId);
+      try {
+        const course = await courseService.getCourseById(courseId);
 
-      // Course not found
-      if (!course) {
-        toast.error("Course not found", {
-          id: "editor-course-not-found",
-          description:
-            "The course you are trying to edit does not exist or is no longer available.",
+        if (!isActive) return;
+
+        // Course not found
+        if (!course) {
+          toast.error("Course not found", {
+            id: "editor-course-not-found",
+            description:
+              "The course you are trying to edit does not exist or is no longer available.",
+          });
+
+          navigate("/instructor", { replace: true });
+          return;
+        }
+
+        // Populate form
+        setForm({
+          title: course.title,
+          description: course.description,
+          category: course.category,
+          level: course.level,
+          price: course.price,
+          thumbnail: course.thumbnail,
+        });
+
+        // Populate lectures
+        setLectures(
+          course.lectures.map((lecture) => ({
+            ...lecture,
+          })),
+        );
+      } catch {
+        if (!isActive) return;
+
+        toast.error("Unable to load course", {
+          id: "editor-fetch-failed",
+          description: "Something went wrong. Please try again.",
         });
 
         navigate("/instructor", { replace: true });
-        return;
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
       }
+    };
 
-      // Populate form
-      setForm({
-        title: course.title,
-        description: course.description,
-        category: course.category,
-        level: course.level as CourseFormValues["level"],
-        price: course.price,
-        thumbnail: course.thumbnail,
-      });
-
-      // Populate lectures
-      setLectures(
-        (course.lectures ?? []).map((lecture) => ({
-          ...lecture,
-        })),
-      );
-
-      setLoading(false);
-    }, 500);
-
-    return () => window.clearTimeout(timeout);
+    void fetchCourse();
+    return () => {
+      isActive = false;
+    };
   }, [courseId, user, isAuthLoading, navigate]);
 
   const handleUpload = async (
@@ -133,7 +154,7 @@ export default function CourseEditorPage() {
 
     try {
       // Simulate an API upload
-      await new Promise<void>((resolve) => window.setTimeout(resolve, 2000));
+      await delay(2000);
 
       // Generate a temporary local media URL
       const url = URL.createObjectURL(file);
@@ -193,6 +214,7 @@ export default function CourseEditorPage() {
 
   const handleSubmit = (event: SubmitEvent): void => {
     event.preventDefault();
+    if (submitting || uploadingThumbnail || uploadingVideo) return;
     if (!form.title.trim()) {
       toast.error("Course title is required");
       return;

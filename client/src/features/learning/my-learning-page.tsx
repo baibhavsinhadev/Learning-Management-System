@@ -1,5 +1,3 @@
-import type { EnrolledCourse } from "@/types";
-
 import { useEffect, useState } from "react";
 
 import {
@@ -8,11 +6,15 @@ import {
   PlayCircleIcon,
   TrophyIcon,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { toast } from "sonner";
 
-import MOCK_COURSES from "@/mocks/courses.mock";
+import type { EnrolledCourse } from "@/types";
+
 import Skeleton from "@/components/ui/skeleton";
 import useAuth from "@/hooks/use-auth";
+
+import { courseService } from "@/features/courses/services/course.service";
 
 import MyLearningCardSkeleton from "./components/my-learning-card-skeleton";
 import MyLearningEmptyState from "./components/my-learning-empty-state";
@@ -23,28 +25,48 @@ export default function MyLearningPage() {
   const [courses, setCourses] = useState<EnrolledCourse[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const navigate = useNavigate();
-
   useEffect(() => {
     if (isAuthLoading) return;
 
     if (!user) {
-      setLoading(false);
       setCourses([]);
+      setLoading(false);
       return;
     }
 
-    const fetchEnrolled = async () => {
-      setTimeout(() => {
-        setCourses(MOCK_COURSES);
-        setLoading(false);
-      }, 500);
+    const userId = user._id;
+    let isActive = true;
+    const fetchEnrolledCourses = async () => {
+      setLoading(true);
+
+      try {
+        const data = await courseService.getEnrolledCourses(userId);
+        if (isActive) {
+          setCourses(data);
+        }
+      } catch {
+        if (!isActive) return;
+        setCourses([]);
+
+        toast.error("Unable to load enrolled courses", {
+          description: "Something went wrong. Please try again.",
+        });
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
     };
 
-    fetchEnrolled();
-  }, [user, isAuthLoading, navigate]);
+    void fetchEnrolledCourses();
+    return () => {
+      isActive = false;
+    };
+  }, [user, isAuthLoading]);
 
-  if (!user) {
+  const isPageLoading = loading || isAuthLoading;
+
+  if (!isAuthLoading && !user) {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <BookOpenIcon className="mx-auto mb-3 h-10 w-10 text-primary" />
@@ -76,7 +98,7 @@ export default function MyLearningPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          {loading ? (
+          {isPageLoading ? (
             <Skeleton className="h-4 w-28" />
           ) : (
             <span className="text-sm text-secondary/80">
@@ -87,7 +109,7 @@ export default function MyLearningPage() {
         </div>
       </div>
 
-      {loading ? (
+      {isPageLoading ? (
         <div
           role="status"
           aria-label="Loading enrolled courses"
@@ -168,7 +190,7 @@ export default function MyLearningPage() {
                 </div>
 
                 <div className="mt-auto p-5 pt-0">
-                  <button
+                  <span
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition ${isCompleted ? "border border-indigo-200 bg-indigo-50 text-primary hover:bg-indigo-100" : "bg-primary text-white"}`}
                   >
                     {isCompleted ? (
@@ -182,7 +204,7 @@ export default function MyLearningPage() {
                         Resume Learning
                       </>
                     )}
-                  </button>
+                  </span>
                 </div>
               </Link>
             );

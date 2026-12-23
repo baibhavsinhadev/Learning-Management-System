@@ -18,7 +18,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import MOCK_COURSES from "@/mocks/courses.mock";
+import { courseService } from "@/features/courses/services/course.service";
 import useAuth from "@/hooks/use-auth";
 
 import CoursePlayerSkeleton from "./components/course-player-skeleton";
@@ -31,7 +31,12 @@ export default function CoursePlayerPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [course, setCourse] = useState<Course | null>(null);
-  const [currentLectureIndex, setCurrentLectureIndex] = useState(0);
+  const currentLectureIndex = Math.max(
+    0,
+    course?.lectures.findIndex(
+      (lecture) => lecture._id === searchParams.get("lecture"),
+    ) ?? 0,
+  );
   const [completedLectures, setCompletedLectures] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -42,7 +47,7 @@ export default function CoursePlayerPage() {
   useEffect(() => {
     if (isAuthLoading) return;
 
-    if (!user) {
+    if (!user || !courseId) {
       setLoading(false);
       setCourse(null);
       navigate("/courses", { replace: true });
@@ -52,24 +57,25 @@ export default function CoursePlayerPage() {
     setLoading(true);
     setCourse(null);
 
-    const fetchCourse = () => {
-      const selectedCourse = MOCK_COURSES.find(
-        (course) => course._id === courseId,
-      );
-
-      if (!selectedCourse) {
-        setLoading(false);
-        return;
-      }
-
-      setCourse(selectedCourse);
-      setLoading(false);
+    let active = true;
+    void courseService
+      .getCourseById(courseId)
+      .then((data) => {
+        if (active) {
+          setCourse(data);
+          setCompletedLectures([]);
+          setIsPlaying(false);
+        }
+      })
+      .catch(() => {
+        if (active) setCourse(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
     };
-
-    // Simulate an API request
-    const timeout = window.setTimeout(fetchCourse, 500);
-
-    return () => window.clearTimeout(timeout);
   }, [courseId, user, isAuthLoading, navigate]);
 
   const activeLecture = course?.lectures?.[currentLectureIndex];
@@ -77,7 +83,7 @@ export default function CoursePlayerPage() {
 
   const handleSelectLecture = (index: number) => {
     if (!course?.lectures) return;
-    setCurrentLectureIndex(index);
+    if (!course.lectures[index]) return;
 
     const selectedId = course.lectures[index]?._id;
     if (selectedId) {
@@ -88,19 +94,22 @@ export default function CoursePlayerPage() {
   };
 
   const handlePrevLecture = () => {
-    if (course?.lectures && currentLectureIndex < course.lectures.length - 1) {
-      handleSelectLecture(currentLectureIndex + 1);
-    }
+    if (currentLectureIndex > 0) handleSelectLecture(currentLectureIndex - 1);
   };
 
   const handleNextLecture = () => {
-    if (currentLectureIndex > 0) {
-      handleSelectLecture(currentLectureIndex - 1);
-    }
+    if (currentLectureIndex < totalLectures - 1)
+      handleSelectLecture(currentLectureIndex + 1);
   };
 
   const handleToggleCompletion = async () => {
     if (!activeLecture) return;
+    const id = activeLecture._id;
+    setCompletedLectures((previous) =>
+      previous.includes(id)
+        ? previous.filter((value) => value !== id)
+        : [...previous, id],
+    );
   };
 
   if (loading || isAuthLoading) {

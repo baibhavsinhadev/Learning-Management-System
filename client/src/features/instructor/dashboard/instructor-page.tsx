@@ -6,7 +6,7 @@ import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
-import MOCK_INSTRUCTOR_COURSES from "@/mocks/instructor.mock";
+import { courseService } from "@/features/courses/services/course.service";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import useAuth from "@/hooks/use-auth";
 
@@ -30,11 +30,9 @@ export default function InstructorPanel() {
 
   useEffect(() => {
     if (isAuthLoading) return;
-
     if (!user || (user.role !== "instructor" && user.role !== "admin")) {
       setLoading(false);
       setCourses([]);
-
       navigate("/", { replace: true });
 
       if (!user) {
@@ -53,14 +51,35 @@ export default function InstructorPanel() {
       return;
     }
 
-    setLoading(true);
+    let isActive = true;
+    const fetchCourses = async () => {
+      setLoading(true);
 
-    const timeout = window.setTimeout(() => {
-      setCourses(MOCK_INSTRUCTOR_COURSES);
-      setLoading(false);
-    }, 500);
+      try {
+        const data = await courseService.getInstructorCourses();
 
-    return () => window.clearTimeout(timeout);
+        if (isActive) {
+          setCourses(data);
+        }
+      } catch {
+        if (isActive) {
+          setCourses([]);
+
+          toast.error("Unable to fetch courses", {
+            description: "Please try again.",
+          });
+        }
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void fetchCourses();
+    return () => {
+      isActive = false;
+    };
   }, [user, isAuthLoading, navigate]);
 
   const totalStudents = courses.reduce(
@@ -107,14 +126,11 @@ export default function InstructorPanel() {
 
   const handleConfirmDelete = async () => {
     if (!courseToDelete || isDeleting) return;
-
     const { _id, title } = courseToDelete;
-
     setIsDeleting(true);
 
     try {
-      // Simulate API request
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await courseService.deleteCourse(_id);
 
       setCourses((prev) => prev.filter((course) => course._id !== _id));
       setCourseToDelete(null);

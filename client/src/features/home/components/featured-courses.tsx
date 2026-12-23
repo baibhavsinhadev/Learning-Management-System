@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import MOCK_COURSES from "@/mocks/courses.mock";
+import { courseService } from "@/features/courses/services/course.service";
 import useAuth from "@/hooks/use-auth";
 
 import CourseCard from "@/features/courses/components/course-card";
@@ -17,15 +17,22 @@ export default function FeaturedCourses() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     const fetchFeaturedCourses = async () => {
       try {
-        setCourses(MOCK_COURSES);
+        const data = await courseService.getFeaturedCourses(3);
+        if (active) setCourses(data);
+      } catch {
+        if (active) setCourses([]);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
-    fetchFeaturedCourses();
+    void fetchFeaturedCourses();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const featuredCourses = courses.slice(0, 3);

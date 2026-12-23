@@ -9,8 +9,9 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { toast } from "sonner";
 
-import MOCK_COURSES from "@/mocks/courses.mock";
+import { courseService } from "./services/course.service";
 import useAuth from "@/hooks/use-auth";
 
 import CourseCurriculumList from "./components/course-curriculum-list";
@@ -34,31 +35,49 @@ export default function CourseDetailPage() {
   );
 
   useEffect(() => {
-    setLoading(true);
-    setCourse(null);
-    setPreviewVideo(null);
+    let isActive = true;
+    const fetchCourse = async () => {
+      setLoading(true);
 
-    const timeout = window.setTimeout(() => {
-      const selectedCourse = MOCK_COURSES.find(
-        (course) => course._id === courseId,
-      );
+      try {
+        const data = courseId
+          ? await courseService.getCourseById(courseId)
+          : null;
 
-      setCourse(selectedCourse ?? null);
-      setLoading(false);
-    }, 500);
+        if (isActive) {
+          setCourse(data);
+        }
+      } catch (error) {
+        if (isActive) {
+          console.error("Failed to fetch course:", error);
+          setCourse(null);
+        }
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
+    };
 
-    return () => window.clearTimeout(timeout);
+    void fetchCourse();
+    return () => {
+      isActive = false;
+    };
   }, [courseId]);
 
   const handleEnroll = async () => {
-    if (!user) return;
+    if (!user || !course || enrolling) return;
     if (isEnrolled) return navigate(`/learn/${courseId}`);
 
     setEnrolling(true);
-    setTimeout(() => {
-      setEnrolling(false);
+    try {
+      await courseService.enroll(course._id, user._id);
       navigate(`/learn/${courseId}`);
-    }, 1000);
+    } catch {
+      toast.error("Unable to enroll in course");
+    } finally {
+      setEnrolling(false);
+    }
   };
 
   if (loading) return <CourseDetailSkeleton />;

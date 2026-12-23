@@ -10,7 +10,8 @@ import {
 
 import type { AuthErrors, AuthFields } from "@/types";
 
-import MOCK_USER from "@/mocks/user.mock";
+import { authService } from "../services/auth.service";
+import { toast } from "sonner";
 
 import FloatingInput from "@/components/ui/floating-input";
 import ROLE_OPTIONS from "@/data/auth";
@@ -95,17 +96,13 @@ export default function AuthModal() {
     setIsLoading(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      login(
+      const authenticatedUser =
         authMode === "register"
-          ? {
-              ...MOCK_USER,
-              name: name.trim(),
-              email: email.trim(),
-              role,
-            }
-          : MOCK_USER,
-      );
+          ? await authService.register({ name, email, password, role })
+          : await authService.login({ email, password });
+      login(authenticatedUser);
+    } catch {
+      toast.error("Unable to authenticate");
     } finally {
       setIsLoading(false);
     }

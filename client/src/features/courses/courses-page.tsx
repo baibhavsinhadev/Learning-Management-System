@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SearchXIcon } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
-import MOCK_COURSES from "@/mocks/courses.mock";
+import { courseService } from "./services/course.service";
 import ExpandableSearch from "@/components/ui/expandable-search";
 import useAuth from "@/hooks/use-auth";
 
@@ -30,12 +30,30 @@ export default function CoursesPage() {
   );
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      setAllCourses(MOCK_COURSES);
-      setCategoriesLoading(false);
-    }, 500);
+    let isActive = true;
+    const fetchCourses = async () => {
+      try {
+        const data = await courseService.getCourses();
 
-    return () => window.clearTimeout(timeout);
+        if (isActive) {
+          setAllCourses(data);
+        }
+      } catch (error) {
+        if (isActive) {
+          console.error("Failed to fetch courses:", error);
+          setAllCourses([]);
+        }
+      } finally {
+        if (isActive) {
+          setCategoriesLoading(false);
+        }
+      }
+    };
+
+    void fetchCourses();
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   const categories = useMemo(() => {
