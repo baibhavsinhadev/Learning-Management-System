@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SearchXIcon } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_COURSES from "@/mocks/courses.mock";
 import ExpandableSearch from "@/components/ui/expandable-search";
 import useAuth from "@/hooks/use-auth";
 
@@ -31,7 +31,7 @@ export default function CoursesPage() {
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      setAllCourses(DUMMY_COURSES as Course[]);
+      setAllCourses(MOCK_COURSES);
       setCategoriesLoading(false);
     }, 500);
 

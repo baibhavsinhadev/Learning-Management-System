@@ -6,7 +6,7 @@ import { BookOpenIcon, PlusIcon, UsersIcon, VideoIcon } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_INSTRUCTOR_COURSES from "@/mocks/instructor.mock";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import useAuth from "@/hooks/use-auth";
 
@@ -27,13 +27,6 @@ export default function InstructorPanel() {
   const isPageLoading = loading || isAuthLoading;
 
   const navigate = useNavigate();
-
-  const fetchInstructorCourses = async () => {
-    setTimeout(() => {
-      setCourses(DUMMY_COURSES);
-      setLoading(false);
-    }, 500);
-  };
 
   useEffect(() => {
     if (isAuthLoading) return;
@@ -63,7 +56,7 @@ export default function InstructorPanel() {
     setLoading(true);
 
     const timeout = window.setTimeout(() => {
-      setCourses(DUMMY_COURSES);
+      setCourses(MOCK_INSTRUCTOR_COURSES);
       setLoading(false);
     }, 500);
 

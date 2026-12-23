@@ -18,7 +18,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_COURSES from "@/mocks/courses.mock";
 import useAuth from "@/hooks/use-auth";
 
 import CoursePlayerSkeleton from "./components/course-player-skeleton";
@@ -53,7 +53,7 @@ export default function CoursePlayerPage() {
     setCourse(null);
 
     const fetchCourse = () => {
-      const selectedCourse = DUMMY_COURSES.find(
+      const selectedCourse = MOCK_COURSES.find(
         (course) => course._id === courseId,
       );
 

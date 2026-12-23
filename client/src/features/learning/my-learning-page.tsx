@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_COURSES from "@/mocks/courses.mock";
 import Skeleton from "@/components/ui/skeleton";
 import useAuth from "@/hooks/use-auth";
 
@@ -36,7 +36,7 @@ export default function MyLearningPage() {
 
     const fetchEnrolled = async () => {
       setTimeout(() => {
-        setCourses(DUMMY_COURSES);
+        setCourses(MOCK_COURSES);
         setLoading(false);
       }, 500);
     };

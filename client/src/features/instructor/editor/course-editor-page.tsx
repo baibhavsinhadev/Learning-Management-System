@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_COURSES from "@/mocks/courses.mock";
 import useAuth from "@/hooks/use-auth";
 
 import CourseBasics from "./components/course-basics";
@@ -85,7 +85,7 @@ export default function CourseEditorPage() {
     setLoading(true);
 
     const timeout = window.setTimeout(() => {
-      const course = DUMMY_COURSES.find((course) => course._id === courseId);
+      const course = MOCK_COURSES.find((course) => course._id === courseId);
 
       // Course not found
       if (!course) {

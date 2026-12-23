@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_COURSES from "@/mocks/courses.mock";
 import useAuth from "@/hooks/use-auth";
 
 import CourseCard from "@/features/courses/components/course-card";
@@ -19,7 +19,7 @@ export default function FeaturedCourses() {
   useEffect(() => {
     const fetchFeaturedCourses = async () => {
       try {
-        setCourses(DUMMY_COURSES);
+        setCourses(MOCK_COURSES);
       } finally {
         setLoading(false);
       }

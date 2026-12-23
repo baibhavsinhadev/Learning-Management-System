@@ -10,7 +10,8 @@ import {
 
 import type { AuthErrors, AuthFields } from "@/types";
 
-import { DUMMY_USER } from "@/assets/assets";
+import MOCK_USER from "@/mocks/user.mock";
+
 import FloatingInput from "@/components/ui/floating-input";
 import ROLE_OPTIONS from "@/data/auth";
 import useAuth from "@/hooks/use-auth";
@@ -98,12 +99,12 @@ export default function AuthModal() {
       login(
         authMode === "register"
           ? {
-              ...DUMMY_USER,
+              ...MOCK_USER,
               name: name.trim(),
               email: email.trim(),
               role,
             }
-          : DUMMY_USER,
+          : MOCK_USER,
       );
     } finally {
       setIsLoading(false);

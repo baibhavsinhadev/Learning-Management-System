@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { DUMMY_COURSES } from "@/assets/assets";
+import MOCK_COURSES from "@/mocks/courses.mock";
 import useAuth from "@/hooks/use-auth";
 
 import CourseCurriculumList from "./components/course-curriculum-list";
@@ -39,7 +39,7 @@ export default function CourseDetailPage() {
     setPreviewVideo(null);
 
     const timeout = window.setTimeout(() => {
-      const selectedCourse = DUMMY_COURSES.find(
+      const selectedCourse = MOCK_COURSES.find(
         (course) => course._id === courseId,
       );
 

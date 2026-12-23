@@ -2,7 +2,7 @@ import type { Course } from "@/types";
 
 import { CheckIcon, PlayIcon } from "lucide-react";
 
-import { DUMMY_FEATURES } from "@/assets/assets";
+import COURSE_FEATURES from "../constants/course.constants";
 
 interface CourseEnrollCardProps {
   course: Course;
@@ -74,7 +74,7 @@ export default function CourseEnrollCard({
         </button>
 
         <ul className="mt-4 space-y-2 text-xs text-secondary/80">
-          {DUMMY_FEATURES.map((text, index) => (
+          {COURSE_FEATURES.map((text, index) => (
             <li key={index} className="flex items-center gap-2">
               <CheckIcon className="h-3.5 w-3.5 text-primary" />
               {text}

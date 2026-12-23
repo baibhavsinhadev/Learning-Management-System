@@ -1,7 +1,7 @@
 import { useState, type SetStateAction } from "react";
 import { MinusIcon, PlusIcon } from "lucide-react";
 
-import { DUMMY_FAQS } from "@/assets/assets";
+import FAQ_ITEMS from "../constants/faq.constants";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(-1);
@@ -25,7 +25,7 @@ export default function FAQ() {
           </div>
 
           <div className="space-y-4">
-            {DUMMY_FAQS.map((faq, index) => (
+            {FAQ_ITEMS.map((faq, index) => (
               <div key={index}>
                 <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
                   <button

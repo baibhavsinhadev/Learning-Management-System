@@ -1,7 +1,7 @@
 import type { AuthMode, User } from "@/types";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { DUMMY_USER } from "@/assets/assets";
+import MOCK_USER from "@/mocks/user.mock";
 
 import { AuthContext } from "./auth-context";
 
@@ -18,7 +18,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const checkUser = () => {
       // TODO: Replace with authenticated user API
-      setUser(DUMMY_USER);
+      setUser(MOCK_USER);
       setIsAuthLoading(false);
     };
 
