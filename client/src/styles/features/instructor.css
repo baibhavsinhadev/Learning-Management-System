@@ -94,3 +94,410 @@
     sm:items-center gap-4 sm:gap-5
     px-5 py-5;
 }
+
+/* ========================================
+   Course Editor — Lecture Row
+======================================== */
+
+.editor-lecture-row {
+  @apply relative min-w-0 rounded-xl
+    border border-zinc-200 bg-white
+    transition-colors duration-200
+    hover:border-zinc-300;
+}
+
+.editor-lecture-row:focus-within {
+  @apply border-primary/30;
+}
+
+/* --- Main Content --- */
+
+.editor-lecture-main {
+  @apply flex items-center gap-3 p-3.5;
+}
+
+/* --- Reorder Controls --- */
+
+.editor-lecture-reorder {
+  @apply flex flex-col items-center
+    gap-0.5 shrink-0;
+}
+
+.editor-lecture-move {
+  @apply flex items-center justify-center
+    size-5 rounded-md
+    text-secondary/45 cursor-pointer
+    hover:bg-indigo-50 hover:text-primary
+    transition-colors duration-200
+    disabled:opacity-25
+    disabled:cursor-not-allowed
+    disabled:hover:bg-transparent
+    disabled:hover:text-secondary/45
+    focus-visible:outline-2
+    focus-visible:outline-primary;
+}
+
+/* --- Lecture Number --- */
+
+.editor-lecture-number {
+  @apply flex items-center justify-center
+    size-10 shrink-0 rounded-lg
+    bg-indigo-50 border border-indigo-100
+    text-xs font-semibold text-primary
+    tabular-nums;
+}
+
+/* --- Lecture Fields --- */
+
+.editor-lecture-fields {
+  @apply grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_100px]
+    gap-3 flex-1 min-w-0;
+}
+
+.editor-lecture-input {
+  @apply h-10 text-xs;
+}
+
+/* --- Delete Action --- */
+
+.editor-lecture-delete {
+  @apply inline-flex items-center justify-center
+    size-9 shrink-0 rounded-lg
+    text-secondary/40 cursor-pointer
+    hover:bg-rose-50 hover:text-rose-600
+    active:scale-95
+    transition-[color,background-color,scale]
+    duration-200
+    focus-visible:outline-2
+    focus-visible:outline-rose-500;
+}
+
+/* --- Footer --- */
+
+.editor-lecture-footer {
+  @apply flex flex-wrap items-center
+    justify-between gap-3
+    px-3.5 py-3
+    border-t border-zinc-100;
+}
+
+.editor-lecture-meta {
+  @apply flex flex-wrap items-center gap-1.5
+    text-[11px] text-secondary/50;
+}
+
+.editor-lecture-meta-dot {
+  @apply size-1 rounded-full bg-zinc-300;
+}
+
+.editor-lecture-access {
+  @apply inline-flex items-center gap-1;
+}
+
+.editor-lecture-access.is-free {
+  @apply text-primary;
+}
+
+/* ========================================
+   Free Preview Switch
+======================================== */
+
+.editor-lecture-preview {
+  @apply relative inline-flex items-center gap-2
+    text-[11px] font-medium text-secondary/65
+    cursor-pointer select-none;
+}
+
+.editor-lecture-switch-input {
+  @apply sr-only;
+}
+
+.editor-lecture-switch {
+  @apply relative inline-flex items-center
+    w-8 h-4.5 shrink-0 rounded-full
+    bg-zinc-200 border border-transparent
+    transition-colors duration-250;
+}
+
+.editor-lecture-switch-thumb {
+  @apply absolute left-0.5
+    size-3.5 rounded-full bg-white shadow-sm
+    transition-transform duration-300
+    ease-[cubic-bezier(0.22,1,0.36,1)];
+
+  translate: 0 0;
+
+  transition-property: translate;
+}
+
+.editor-lecture-switch-input:checked + .editor-lecture-switch {
+  @apply bg-primary;
+}
+
+.editor-lecture-switch-input:checked
+  + .editor-lecture-switch
+  .editor-lecture-switch-thumb {
+  translate: 14px 0;
+}
+
+.editor-lecture-switch-input:focus-visible + .editor-lecture-switch {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* --- Mobile Layout --- */
+
+@media (max-width: 639px) {
+  .editor-lecture-main {
+    @apply flex-wrap gap-2.5;
+  }
+
+  .editor-lecture-fields {
+    @apply order-last basis-full
+      grid-cols-[minmax(0,1fr)_90px];
+  }
+
+  .editor-lecture-delete {
+    @apply ml-auto;
+  }
+}
+
+/* --- Reduced Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-lecture-row,
+  .editor-lecture-move,
+  .editor-lecture-delete,
+  .editor-lecture-switch,
+  .editor-lecture-switch-thumb {
+    transition: none;
+  }
+}
+
+.editor-lecture-empty {
+  @apply flex flex-col items-center justify-center
+    min-h-48 px-6 py-8 text-center
+    rounded-xl border border-dashed border-zinc-200
+    bg-zinc-50/50;
+}
+
+.editor-lecture-empty-icon {
+  @apply flex items-center justify-center
+    size-14 mb-3 rounded-xl
+    bg-indigo-50 border border-indigo-100
+    text-primary;
+}
+
+/* ========================================
+   Course Editor — Add New Lesson
+======================================== */
+
+.editor-add-lesson {
+  @apply rounded-xl border border-zinc-200
+    bg-white overflow-hidden;
+}
+
+/* --- Header --- */
+
+.editor-add-lesson-header {
+  @apply flex flex-wrap items-center gap-3
+    px-5 py-4 border-b border-zinc-100;
+}
+
+.editor-add-lesson-icon {
+  @apply flex items-center justify-center
+    size-10 shrink-0 rounded-lg
+    bg-indigo-50 border border-indigo-100
+    text-primary;
+}
+
+.editor-add-lesson-badge {
+  @apply inline-flex items-center justify-center
+    shrink-0 px-2.5 py-1.5 rounded-md
+    bg-zinc-50 border border-zinc-200
+    text-[10px] font-semibold
+    text-secondary/55 tabular-nums;
+}
+
+/* --- Body --- */
+
+.editor-add-lesson-body {
+  @apply flex flex-col gap-5 p-5;
+}
+
+.editor-add-lesson-fields {
+  @apply grid grid-cols-1
+    sm:grid-cols-[minmax(0,1fr)_120px]
+    items-start gap-4;
+}
+
+/* --- Free Preview Setting --- */
+
+.editor-add-lesson-preview {
+  @apply relative flex items-center gap-3
+    p-3.5 rounded-lg
+    bg-zinc-50/70 border border-zinc-200
+    cursor-pointer select-none
+    transition-colors duration-200
+    hover:border-indigo-200;
+}
+
+.editor-add-lesson-preview:has(input:checked) {
+  @apply bg-indigo-50/50 border-indigo-200;
+}
+
+.editor-add-lesson-preview-icon {
+  @apply flex items-center justify-center
+    size-9 shrink-0 rounded-lg
+    bg-white border border-zinc-200
+    text-secondary/50
+    transition-colors duration-200;
+}
+
+.editor-add-lesson-preview-icon.is-active {
+  @apply text-primary border-indigo-200;
+}
+
+/* --- Footer --- */
+
+.editor-add-lesson-footer {
+  @apply flex flex-wrap items-center
+    justify-between gap-3
+    px-5 py-4 border-t border-zinc-100;
+}
+
+/* --- Shared Buttons --- */
+
+.btn-reset-lesson,
+.btn-add-lesson {
+  @apply inline-flex items-center justify-center
+    gap-2 min-h-9 px-3.5 py-2 rounded-lg
+    text-xs font-semibold cursor-pointer
+    border transition-[color,background-color,border-color,scale]
+    duration-200 active:scale-[0.98]
+    disabled:opacity-40
+    disabled:cursor-not-allowed
+    disabled:active:scale-100
+    focus-visible:outline-2
+    focus-visible:outline-offset-2
+    focus-visible:outline-primary;
+}
+
+/* --- Reset Button --- */
+
+.btn-reset-lesson {
+  @apply bg-white border-zinc-200
+    text-secondary/65
+    hover:bg-zinc-50 hover:text-secondary
+    hover:border-zinc-300;
+}
+
+/* --- Add Lesson Button --- */
+
+.btn-add-lesson {
+  @apply bg-primary border-primary text-white
+    hover:bg-primary/90;
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 639px) {
+  .editor-add-lesson-header,
+  .editor-add-lesson-body,
+  .editor-add-lesson-footer {
+    @apply px-4;
+  }
+
+  .editor-add-lesson-footer {
+    @apply flex-col items-stretch;
+  }
+
+  .editor-add-lesson-footer > div {
+    @apply w-full;
+  }
+
+  .btn-reset-lesson,
+  .btn-add-lesson {
+    @apply flex-1;
+  }
+}
+
+/* --- Reduced Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-add-lesson-preview,
+  .editor-add-lesson-preview-icon,
+  .btn-reset-lesson,
+  .btn-add-lesson {
+    transition: none;
+  }
+}
+
+/* ========================================
+   Course Editor — Thumbnail Upload
+======================================== */
+
+.editor-thumbnail-card {
+  @apply min-w-0 overflow-hidden rounded-xl
+    border border-zinc-200 bg-white;
+}
+
+/* --- Header --- */
+
+.editor-thumbnail-header {
+  @apply flex items-center gap-3
+    px-5 py-4 border-b border-zinc-100;
+}
+
+.editor-thumbnail-icon {
+  @apply flex items-center justify-center
+    size-10 shrink-0 rounded-lg
+    bg-indigo-50 border border-indigo-100
+    text-primary;
+}
+
+/* --- Body --- */
+
+.editor-thumbnail-body {
+  @apply flex flex-col gap-5 p-5;
+}
+
+/* --- Guidelines --- */
+
+.editor-thumbnail-guidelines {
+  @apply flex flex-col gap-3.5
+    p-3.5 rounded-lg
+    bg-zinc-50/70 border border-zinc-200;
+}
+
+.editor-thumbnail-guideline {
+  @apply flex items-start gap-2
+    text-[11px] leading-relaxed
+    text-secondary/65;
+}
+
+/* --- Footer --- */
+
+.editor-thumbnail-footer {
+  @apply flex items-start gap-2.5
+    px-5 py-3.5
+    border-t border-zinc-100
+    text-[11px] leading-relaxed
+    text-secondary/50;
+}
+
+/* --- Editor Sidebar --- */
+
+.editor-sidebar {
+  @apply flex flex-col gap-6 min-w-0
+    lg:sticky lg:top-24 self-start;
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 639px) {
+  .editor-thumbnail-header,
+  .editor-thumbnail-body,
+  .editor-thumbnail-footer {
+    @apply px-4;
+  }
+}

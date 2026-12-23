@@ -94,6 +94,220 @@
   @apply pt-1.5;
 }
 
+/* ========================================
+   Floating Field Shared Styles
+======================================== */
+
+.floating-field-wrapper {
+  @apply w-full min-w-0;
+}
+
+.floating-required {
+  @apply ml-0.5 text-primary;
+}
+
+.floating-hint {
+  @apply flex items-start gap-1.5 mt-1.5 px-0.5
+    text-[11px] leading-relaxed text-secondary/50;
+}
+
+.floating-field-footer {
+  @apply flex items-start justify-between gap-3;
+}
+
+.floating-character-count {
+  @apply ml-auto mt-1.5 shrink-0
+    text-[10px] text-secondary/45 tabular-nums;
+}
+
+/* --- Floating Textarea --- */
+.floating-textarea {
+  @apply block w-full min-h-32 h-auto
+    resize-none py-3.5 leading-relaxed;
+}
+
+.floating-textarea-label {
+  @apply top-5 -translate-y-1/2;
+}
+
+.floating-textarea:focus + .floating-textarea-label,
+.floating-textarea:not(:placeholder-shown) + .floating-textarea-label {
+  @apply top-0 text-[11px];
+}
+
+/* ========================================
+   Floating Select
+======================================== */
+
+.floating-select {
+  @apply relative w-full min-w-0;
+}
+
+/* --- Trigger --- */
+
+.floating-select-trigger {
+  @apply relative flex items-center justify-between
+    gap-3 w-full h-11 px-3.5
+    rounded-lg bg-white border border-zinc-200
+    text-sm text-secondary text-left
+    cursor-pointer outline-none
+    transition-colors duration-200
+    hover:border-zinc-300
+    focus:border-primary
+    disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.floating-select-trigger.is-open {
+  @apply border-primary;
+}
+
+.floating-select-value {
+  @apply flex items-center gap-2 flex-1 min-w-0;
+}
+
+.floating-select-value > svg {
+  @apply size-4 shrink-0 text-secondary/60;
+}
+
+/* --- Floating Label --- */
+
+.floating-select-label {
+  @apply z-10;
+}
+
+.floating-select-label.is-floating,
+.floating-select-trigger:focus + .floating-select-label {
+  @apply top-0 text-[11px];
+}
+
+.floating-select-label.is-active,
+.floating-select-trigger:focus + .floating-select-label {
+  @apply text-primary;
+}
+
+/* --- Chevron --- */
+
+.floating-select-chevron {
+  @apply size-4 shrink-0 text-secondary/45
+    transition-[rotate,color] duration-300
+    ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+
+.floating-select-chevron.is-open {
+  @apply rotate-180 text-primary;
+}
+
+/* --- Animated Dropdown --- */
+
+.floating-select-dropdown {
+  @apply absolute top-full left-0 right-0 z-30 mt-2
+    grid opacity-0 invisible pointer-events-none
+    origin-top;
+
+  grid-template-rows: 0fr;
+  translate: 0 -6px;
+  scale: 0.98;
+
+  transition:
+    grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 250ms;
+}
+
+.floating-select-dropdown.is-open {
+  @apply visible opacity-100 pointer-events-auto;
+
+  grid-template-rows: 1fr;
+  translate: 0 0;
+  scale: 1;
+
+  transition:
+    grid-template-rows 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    translate 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0ms;
+}
+
+.floating-select-dropdown-inner {
+  @apply min-h-0 overflow-hidden rounded-xl
+    bg-white border border-zinc-200
+    shadow-lg shadow-secondary/5;
+}
+
+/* --- Options --- */
+
+.floating-select-options {
+  @apply flex flex-col gap-0.5 p-1.5
+    max-h-64 overflow-y-auto overscroll-contain;
+}
+
+.floating-select-option {
+  @apply flex items-center gap-2.5
+    min-h-9 px-3 py-2.5 rounded-lg
+    text-xs text-secondary/75
+    cursor-pointer select-none
+    transition-colors duration-150;
+}
+
+.floating-select-option.is-active {
+  @apply bg-zinc-50 text-secondary;
+}
+
+.floating-select-option.is-selected {
+  @apply bg-indigo-50 text-primary;
+}
+
+.floating-select-option.is-disabled {
+  @apply opacity-40 cursor-not-allowed;
+}
+
+.floating-select-option-icon {
+  @apply flex items-center justify-center shrink-0;
+}
+
+.floating-select-option-icon svg {
+  @apply size-4;
+}
+
+.floating-select-option-label {
+  @apply font-medium leading-snug;
+}
+
+.floating-select-option-description {
+  @apply mt-1 text-[10px] leading-relaxed
+    text-secondary/50;
+}
+
+.floating-select-empty {
+  @apply px-3 py-5 text-center
+    text-xs text-secondary/45;
+}
+
+/* --- Validation --- */
+
+.floating-select-trigger.floating-select-error {
+  @apply border-rose-500 focus:border-rose-500;
+}
+
+.floating-select-label.is-error,
+.floating-select-trigger:focus + .floating-select-label.is-error {
+  @apply text-rose-600;
+}
+
+/* --- Reduced Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-select-dropdown,
+  .floating-select-chevron,
+  .floating-select-option,
+  .floating-select-trigger {
+    transition: none;
+  }
+}
+
 /* --- Expandable Search --- */
 .expandable-search {
   @apply relative flex items-center

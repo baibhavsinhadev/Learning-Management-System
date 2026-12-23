@@ -1,31 +1,42 @@
 import { useId, type ComponentProps } from "react";
-import { CircleAlertIcon } from "lucide-react";
+import { CircleAlertIcon, InfoIcon } from "lucide-react";
 
 interface FloatingInputProps extends ComponentProps<"input"> {
   label: string;
   error?: string;
+  hint?: string;
 }
 
-const FloatingInput = ({
+export default function FloatingInput({
   label,
   error,
+  hint,
   id,
   className = "",
   ...props
-}: FloatingInputProps) => {
+}: FloatingInputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
+
   const errorId = `${inputId}-error`;
+  const hintId = `${inputId}-hint`;
+
+  const describedBy = [
+    props["aria-describedby"],
+    error ? errorId : hint ? hintId : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div>
+    <div className="floating-field-wrapper">
       <div className="floating-field">
         <input
           {...props}
           id={inputId}
           placeholder=" "
-          aria-invalid={!!error}
-          aria-describedby={error ? errorId : props["aria-describedby"]}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy || undefined}
           className={`floating-input ${
             error ? "floating-input-error" : ""
           } ${className}`}
@@ -33,6 +44,8 @@ const FloatingInput = ({
 
         <label htmlFor={inputId} className="floating-label">
           {label}
+
+          {props.required && <span className="floating-required">*</span>}
         </label>
       </div>
 
@@ -48,8 +61,13 @@ const FloatingInput = ({
           </p>
         </div>
       </div>
+
+      {hint && !error && (
+        <p id={hintId} className="floating-hint">
+          <InfoIcon className="size-3 shrink-0 mt-0.5" />
+          <span>{hint}</span>
+        </p>
+      )}
     </div>
   );
-};
-
-export default FloatingInput;
+}
