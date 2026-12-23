@@ -13,6 +13,12 @@
     "moduleDetection": "force",
     "noEmit": true,
 
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+
     /* Linting */
     "noUnusedLocals": false,
     "noUnusedParameters": false,

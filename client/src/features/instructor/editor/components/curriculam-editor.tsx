@@ -51,27 +51,35 @@ export default function CurriculamEditor({
     setDraft({ ...INITIAL_DRAFT });
   };
 
-  const handleAddLecture = () => {
+  const handleAddLecture = (): void => {
     if (uploadingVideo) {
-      return toast.warning("Upload in progress", {
+      toast.warning("Upload in progress", {
         description: "Please wait for the video upload to finish.",
       });
+
+      return;
     }
 
     if (!draft.title.trim()) {
-      return toast.error("Lecture title is required", {
+      toast.error("Lecture title is required", {
         description: "Enter a descriptive title for your lesson.",
       });
+
+      return;
     }
 
     if (!draft.duration.trim()) {
-      return toast.error("Lecture duration is required");
+      toast.error("Lecture duration is required");
+
+      return;
     }
 
     if (!draft.videoUrl) {
-      return toast.error("Lecture video is required", {
+      toast.error("Lecture video is required", {
         description: "Upload a video before adding this lesson.",
       });
+
+      return;
     }
 
     const newLecture: LectureDraft = {
@@ -114,12 +122,22 @@ export default function CurriculamEditor({
     onChange(lectures.filter((_, idx) => idx !== index));
   };
 
-  const moveLecture = (index: number, direction: "up" | "down") => {
+  const handleMoveLecture = (index: number, direction: "up" | "down"): void => {
     const target = direction === "up" ? index - 1 : index + 1;
-    if (target < 0 || target >= lectures.length) return;
+    if (target < 0 || target >= lectures.length) {
+      return;
+    }
 
     const next = [...lectures];
-    [next[index], next[target]] = [next[target], next[index]];
+    const currentLecture = next[index];
+    const targetLecture = next[target];
+
+    if (!currentLecture || !targetLecture) {
+      return;
+    }
+
+    next[index] = targetLecture;
+    next[target] = currentLecture;
 
     onChange(next);
   };
@@ -161,7 +179,7 @@ export default function CurriculamEditor({
               index={index}
               totalLectures={lectures.length}
               onChange={(updates) => updateLecture(index, updates)}
-              onMove={(direction) => moveLecture(index, direction)}
+              onMove={(direction) => handleMoveLecture(index, direction)}
               onRemove={() => removeLecture(index)}
             />
           ))

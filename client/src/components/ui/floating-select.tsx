@@ -111,7 +111,8 @@ export default function FloatingSelect<T extends string>({
     for (let i = 0; i < options.length; i++) {
       nextIndex = (nextIndex + direction + options.length) % options.length;
 
-      if (!options[nextIndex].disabled) {
+      const option = options[nextIndex];
+      if (option && !option.disabled) {
         setActiveIndex(nextIndex);
         return;
       }
@@ -167,7 +168,8 @@ export default function FloatingSelect<T extends string>({
         event.preventDefault();
 
         for (let i = options.length - 1; i >= 0; i--) {
-          if (!options[i].disabled) {
+          const option = options[i];
+          if (option && !option.disabled) {
             setActiveIndex(i);
             break;
           }

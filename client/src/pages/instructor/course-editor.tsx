@@ -188,21 +188,32 @@ export default function CourseEditor() {
     handleChange("thumbnail", "");
   };
 
-  const handleSubmit = (event: SubmitEvent) => {
+  const handleSubmit = (event: SubmitEvent): void => {
     event.preventDefault();
-    if (!form.title.trim()) return toast.error("Course title is required");
+    if (!form.title.trim()) {
+      toast.error("Course title is required");
+      return;
+    }
 
-    if (!form.description.trim())
-      return toast.error("Course description is required");
+    if (!form.description.trim()) {
+      toast.error("Course description is required");
+      return;
+    }
 
-    if (!form.category.trim())
-      return toast.error("Course category is required");
+    if (!form.category.trim()) {
+      toast.error("Course category is required");
+      return;
+    }
 
-    if (!form.thumbnail)
-      return toast.error("Please provide a course thumbnail");
+    if (!form.thumbnail) {
+      toast.error("Please provide a course thumbnail");
+      return;
+    }
 
-    if (lectures.length === 0)
-      return toast.error("Atleast one lecture is required");
+    if (lectures.length === 0) {
+      toast.error("Atleast one lecture is required");
+      return;
+    }
 
     setSubmitting(false);
   };
