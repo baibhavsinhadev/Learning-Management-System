@@ -11,7 +11,7 @@ import CourseCard from "@/features/courses/components/course-card";
 import CourseCardSkeleton from "@/features/courses/components/course-card-skeleton";
 import CategorySkeleton from "@/features/courses/components/category-skeleton";
 
-export default function Courses() {
+export default function CoursesPage() {
   const { user } = useAuth();
 
   const [searchParams] = useSearchParams();

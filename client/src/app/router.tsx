@@ -1,27 +1,31 @@
 import { Route, Routes } from "react-router-dom";
 import {
-  CourseDetail,
-  CourseEditor,
-  CoursePlayer,
-  Courses,
-  Home,
+  CourseDetailPage,
+  CourseEditorPage,
+  CoursePlayerPage,
+  CoursesPage,
+  HomePage,
   InstructorPanel,
-  MyLearning,
-} from "@/pages/page";
+  MyLearningPage,
+} from "@/features/page";
 
 export default function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<HomePage />} />
 
-      <Route path="/courses" element={<Courses />} />
-      <Route path="/courses/:courseId" element={<CourseDetail />} />
-      <Route path="/learn/:courseId" element={<CoursePlayer />} />
-      <Route path="/my-learning" element={<MyLearning />} />
+      <Route path="/courses" element={<CoursesPage />} />
+      <Route path="/courses/:courseId" element={<CourseDetailPage />} />
+      <Route path="/learn/:courseId" element={<CoursePlayerPage />} />
+      <Route path="/my-learning" element={<MyLearningPage />} />
 
       <Route path="/instructor" element={<InstructorPanel />} />
-      <Route path="/instructor/editor" element={<CourseEditor />} />
-      <Route path="/instructor/editor/:courseId" element={<CourseEditor />} />
+      <Route path="/instructor/editor" element={<CourseEditorPage />} />
+
+      <Route
+        path="/instructor/editor/:courseId"
+        element={<CourseEditorPage />}
+      />
     </Routes>
   );
 }

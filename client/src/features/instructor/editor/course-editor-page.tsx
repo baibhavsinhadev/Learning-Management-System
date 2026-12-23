@@ -8,7 +8,7 @@ import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
 import EditorHeader from "@/features/instructor/editor/components/editor-header";
 import CourseBasics from "@/features/instructor/editor/components/course-basics";
-import CurriculamEditor from "@/features/instructor/editor/components/curriculam-editor";
+import CurriculamEditor from "@/features/instructor/editor/components/curriculum-editor";
 import ThumbnailUpload from "@/features/instructor/editor/components/thumbnail-upload";
 
 const INITIAL_FORM: CourseFormValues = {
@@ -20,7 +20,7 @@ const INITIAL_FORM: CourseFormValues = {
   thumbnail: "",
 };
 
-export default function CourseEditor() {
+export default function CourseEditorPage() {
   const { courseId } = useParams<{ courseId: string }>();
   const { user, isAuthLoading } = useAuth();
 

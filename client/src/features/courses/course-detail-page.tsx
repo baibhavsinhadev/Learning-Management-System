@@ -10,12 +10,12 @@ import {
 } from "lucide-react";
 import { DUMMY_COURSES } from "@/assets/assets";
 import useAuth from "@/hooks/use-auth";
-import CourseCurriculamList from "@/features/courses/components/course-curriculam-list";
+import CourseCurriculamList from "@/features/courses/components/course-curriculum-list";
 import CourseEnrollCard from "@/features/courses/components/course-enroll-card";
 import CoursePreviewModal from "@/features/courses/components/course-preview-modal";
 import CourseDetailSkeleton from "@/features/courses/components/course-detail-skeleton";
 
-export default function CourseDetail() {
+export default function CourseDetailPage() {
   const { courseId } = useParams<{ courseId: string }>();
   const { user } = useAuth();
   const navigate = useNavigate();
