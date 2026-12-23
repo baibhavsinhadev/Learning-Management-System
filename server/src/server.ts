@@ -1,7 +1,6 @@
-import app from "#app/app";
+import app from "./app.js";
+import { env } from "#app/config/env";
 
-const PORT = 5000;
-
-app.listen(PORT, () => {
-  console.log(`GreatSkills API is running at http://localhost:${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(`GreatSkills API is running at http://localhost:${env.PORT}`);
 });
