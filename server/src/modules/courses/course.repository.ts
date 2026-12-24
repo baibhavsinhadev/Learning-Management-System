@@ -363,3 +363,18 @@ export async function updateOwnedCourseThumbnail(
     .lean<CourseSummarySource>()
     .exec();
 }
+
+export async function isCourseMediaReferenced(
+  publicId: string,
+): Promise<boolean> {
+  const reference = await Course.exists({
+    $or: [
+      { "thumbnail.publicId": publicId },
+      { "lectures.video.publicId": publicId },
+    ],
+  })
+    .read("primary")
+    .exec();
+
+  return reference !== null;
+}

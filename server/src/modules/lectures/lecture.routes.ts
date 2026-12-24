@@ -1,7 +1,5 @@
 import { Router } from "express";
 
-import { AppError } from "#app/lib/app-error";
-
 import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
 import { requireAuth } from "#app/middlewares/auth.middleware";
 import { requireInstructor } from "#app/middlewares/role.middleware";
@@ -22,6 +20,7 @@ import {
   createLectureController,
   updateLectureController,
   replaceVideoController,
+  deleteLectureController,
 } from "./controllers/index.js";
 
 import {
@@ -77,11 +76,7 @@ router.delete(
   requireInstructor,
   validate({ params: lectureParamsSchema }),
   requireCourseOwnership,
-  () => {
-    throw AppError.serviceUnavailable(
-      "Lecture media deletion is not available yet.",
-    );
-  },
+  deleteLectureController,
 );
 
 export default router;

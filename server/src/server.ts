@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import app from "#app/app";
 
 import { env } from "#app/config/env";
+import { isCloudinaryConfigured } from "#app/config/cloudinary";
 
 import {
   connectDatabase,
@@ -17,6 +18,13 @@ import { initializePasswordUtilities } from "#app/modules/auth/utils/password";
 import { User } from "#app/modules/users/user.model";
 import { Session } from "./modules/sessions/session.model.js";
 import { Course } from "./modules/courses/course.model.js";
+
+import {
+  startMediaCleanupWorker,
+  stopMediaCleanupWorker,
+} from "./modules/media/media-cleanup.worker.js";
+
+import MediaCleanup from "./modules/media/media-cleanup.model.js";
 
 const server = createServer(
   {
@@ -39,20 +47,14 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
   isShuttingDown = true;
 
   const startedAt = performance.now();
-
   logger.info(
-    {
-      event: "application.shutdown.started",
-      reason,
-    },
+    { event: "application.shutdown.started", reason },
     "Application shutdown initiated.",
   );
 
   const forceShutdown = setTimeout(() => {
     logger.fatal(
-      {
-        event: "application.shutdown.timeout",
-      },
+      { event: "application.shutdown.timeout" },
       "Graceful shutdown timed out.",
     );
 
@@ -62,7 +64,6 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
 
   try {
     await startupPromise.catch(() => undefined);
-
     if (server.listening) {
       await new Promise<void>((resolve, reject) => {
         server.close((error) => {
@@ -76,15 +77,13 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
       });
 
       logger.info(
-        {
-          event: "http.server.closed",
-        },
+        { event: "http.server.closed" },
         "HTTP server closed successfully.",
       );
     }
 
+    await stopMediaCleanupWorker();
     await disconnectDatabase();
-
     logger.info(
       {
         event: "application.shutdown.completed",
@@ -95,12 +94,8 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
     );
   } catch (error) {
     requestedExitCode = 1;
-
     logger.error(
-      {
-        event: "application.shutdown.failed",
-        ...getErrorDiagnostics(error),
-      },
+      { event: "application.shutdown.failed", ...getErrorDiagnostics(error) },
       "Application shutdown failed.",
     );
   } finally {
@@ -108,7 +103,6 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
       await closeLogger();
     } catch {
       requestedExitCode = 1;
-
       process.stderr.write("Failed to close logging transport.\n");
     }
 
@@ -130,33 +124,30 @@ async function startServer(): Promise<void> {
   );
 
   registerDatabaseEvents();
-
   await connectDatabase();
   logger.debug(
-    {
-      event: "database.models.initializing",
-    },
+    { event: "database.models.initializing" },
     "Initializing database models.",
   );
 
   await Promise.all([User.init(), Session.init(), Course.init()]);
   logger.debug(
-    {
-      event: "database.models.initialized",
-    },
+    { event: "database.models.initialized" },
     "Database models initialized successfully.",
   );
 
+  await MediaCleanup.init();
+  if (isCloudinaryConfigured) {
+    startMediaCleanupWorker();
+  }
+
   await initializePasswordUtilities();
   logger.debug(
-    {
-      event: "auth.password.initialized",
-    },
+    { event: "auth.password.initialized" },
     "Password utilities initialized successfully.",
   );
 
   if (isShuttingDown) return;
-
   await new Promise<void>((resolve, reject) => {
     const onError = (error: Error): void => {
       reject(error);
@@ -171,19 +162,14 @@ async function startServer(): Promise<void> {
 
   server.on("error", (error) => {
     logger.error(
-      {
-        event: "http.server.error",
-        ...getErrorDiagnostics(error),
-      },
+      { event: "http.server.error", ...getErrorDiagnostics(error) },
       "HTTP server error.",
     );
 
     void shutdown("HTTP_SERVER_ERROR", 1);
   });
 
-  if (isShuttingDown) {
-    return;
-  }
+  if (isShuttingDown) return;
 
   logger.info(
     {
@@ -236,12 +222,8 @@ void startupPromise.catch((error: unknown) => {
     {
       event: "application.startup.failed",
       ...getErrorDiagnostics(error),
-
       ...(env.NODE_ENV === "development" && error instanceof Error
-        ? {
-            errorMessage: error.message,
-            stack: error.stack,
-          }
+        ? { errorMessage: error.message, stack: error.stack }
         : {}),
     },
     "Application startup failed.",

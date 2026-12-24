@@ -69,3 +69,29 @@ export const MEDIA_UPLOAD_LIMITS = {
 } as const;
 
 export const MEDIA_TEMP_DIRECTORY_PREFIX = "greatskills-upload-";
+export const MEDIA_CLEANUP_MODEL_NAME = "MediaCleanup";
+export const MEDIA_CLEANUP_COLLECTION = "media_cleanup_jobs";
+
+export const MEDIA_CLEANUP_STATUSES = {
+  PENDING: "pending",
+  PROCESSING: "processing",
+  COMPLETED: "completed",
+  FAILED: "failed",
+} as const;
+
+export const MEDIA_CLEANUP_STATUS_VALUES = [
+  MEDIA_CLEANUP_STATUSES.PENDING,
+  MEDIA_CLEANUP_STATUSES.PROCESSING,
+  MEDIA_CLEANUP_STATUSES.COMPLETED,
+  MEDIA_CLEANUP_STATUSES.FAILED,
+] as const;
+
+export const MEDIA_CLEANUP_CONFIG = {
+  MAX_ATTEMPTS: 10,
+  POLL_INTERVAL_MS: 30_000,
+  INITIAL_RETRY_DELAY_MS: 60_000,
+  MAX_RETRY_DELAY_MS: 24 * 60 * 60 * 1000,
+  PROCESSING_TIMEOUT_MS: 10 * 60 * 1000,
+  BATCH_SIZE: 10,
+  COMPLETED_RETENTION_SECONDS: 7 * 24 * 60 * 60,
+} as const;
