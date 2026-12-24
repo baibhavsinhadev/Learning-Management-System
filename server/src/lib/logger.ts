@@ -19,12 +19,15 @@ const loggerOptions: LoggerOptions = {
     paths: [
       "password",
       "passwordHash",
+
       "accessToken",
       "refreshToken",
       "token",
+
       "secret",
       "authorization",
       "cookie",
+
       "apiKey",
       "apiSecret",
 
@@ -33,28 +36,36 @@ const loggerOptions: LoggerOptions = {
       "*.hashedPassword",
       "req.body.hashedPassword",
       "user.hashedPassword",
+
       "*.accessToken",
       "*.refreshToken",
       "*.token",
+
       "*.secret",
       "*.apiKey",
       "*.apiSecret",
 
+      "refreshTokenHash",
+      "*.refreshTokenHash",
+      "session.refreshTokenHash",
+
+      "req.cookies",
+      "req.headers.cookie",
+      "req.headers.authorization",
+      'res.headers["set-cookie"]',
       "headers.authorization",
       "headers.cookie",
-      "headers['set-cookie']",
-
-      "req.headers.authorization",
-      "req.headers.cookie",
-      "res.headers['set-cookie']",
+      'headers["set-cookie"]',
 
       "req.body.password",
       "req.body.accessToken",
       "req.body.refreshToken",
 
       "config.MONGODB_URI",
+
       "config.JWT_ACCESS_SECRET",
       "config.JWT_REFRESH_SECRET",
+
       "config.CLOUDINARY_API_KEY",
       "config.CLOUDINARY_API_SECRET",
     ],

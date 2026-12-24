@@ -131,3 +131,19 @@ export async function recordSuccessfulLogin(
     .lean<UserAccountSource>()
     .exec();
 }
+
+export async function findActiveUserById(
+  userId: string,
+): Promise<UserAccountSource | null> {
+  if (!isObjectIdOrHexString(userId)) {
+    return null;
+  }
+
+  return User.findOne({
+    _id: userId,
+    isActive: true,
+  })
+    .select(USER_ACCOUNT_FIELDS)
+    .lean<UserAccountSource>()
+    .exec();
+}
