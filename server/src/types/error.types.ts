@@ -10,11 +10,3 @@ export interface AppErrorOptions {
   isOperational?: boolean;
   cause?: unknown;
 }
-
-export interface ApiErrorResponse {
-  success: false;
-  message: string;
-  code: ErrorCode;
-  requestId: string;
-  errors?: ErrorDetails;
-}

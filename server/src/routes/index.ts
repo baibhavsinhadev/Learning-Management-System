@@ -1,17 +1,18 @@
 import { Router } from "express";
 
-import { z } from "zod";
-
-import { AppError } from "#app/lib/app-error";
-import { isDevelopment } from "#app/config/env";
+import { ERROR_CODES } from "#app/constants/error.constants";
+import { HTTP_STATUS } from "#app/constants/http.constants";
 
 import { isDatabaseConnected } from "#app/config/database";
+
+import { AppError } from "#app/lib/app-error";
+
+import { sendSuccess } from "#app/utils/api-response";
 
 const router = Router();
 
 router.get("/", (_req, res) => {
-  res.status(200).json({
-    success: true,
+  sendSuccess(res, {
     message: "Welcome to the GreatSkills API.",
     data: {
       name: "GreatSkills API",
@@ -23,8 +24,7 @@ router.get("/", (_req, res) => {
 router.get("/health", (_req, res) => {
   res.setHeader("Cache-Control", "no-store");
 
-  res.status(200).json({
-    success: true,
+  sendSuccess(res, {
     message: "GreatSkills API is healthy.",
     data: {
       status: "ok",
@@ -35,55 +35,24 @@ router.get("/health", (_req, res) => {
 });
 
 router.get("/ready", (_req, res) => {
-  const ready = isDatabaseConnected();
   res.setHeader("Cache-Control", "no-store");
 
-  res.status(ready ? 200 : 503).json({
-    success: ready,
-    message: ready
-      ? "GreatSkills API is ready."
-      : "GreatSkills API is not ready.",
+  if (!isDatabaseConnected()) {
+    throw new AppError({
+      statusCode: HTTP_STATUS.SERVICE_UNAVAILABLE,
+      code: ERROR_CODES.DATABASE_UNAVAILABLE,
+      message: "Database temporarily unavailable.",
+    });
+  }
+
+  sendSuccess(res, {
+    message: "GreatSkills API is ready.",
     data: {
-      status: ready ? "ready" : "unavailable",
-      database: ready ? "connected" : "disconnected",
+      status: "ready",
+      database: "connected",
       timestamp: new Date().toISOString(),
     },
   });
 });
-
-if (isDevelopment) {
-  router.get("/test/error/not-found", () => {
-    throw AppError.notFound("Test resource not found.");
-  });
-
-  router.get("/test/error/forbidden", () => {
-    throw AppError.forbidden();
-  });
-
-  router.get("/test/error/conflict", () => {
-    throw AppError.conflict();
-  });
-
-  router.get("/test/error/validation", () => {
-    const schema = z.object({
-      email: z.email(),
-      password: z.string().min(8),
-    });
-
-    schema.parse({
-      email: "invalid-email",
-      password: "123",
-    });
-  });
-
-  router.get("/test/error/internal", () => {
-    throw new Error("Private internal diagnostic.");
-  });
-
-  router.get("/test/error/async", async () => {
-    await Promise.resolve();
-    throw AppError.badRequest("Async error handled.");
-  });
-}
 
 export default router;

@@ -16,6 +16,8 @@ import { requestIdMiddleware } from "#app/middlewares/request-id.middleware";
 import { requestLoggerMiddleware } from "#app/middlewares/request-logger.middleware";
 import { securityMiddleware } from "#app/middlewares/security.middleware";
 
+import { sendSuccess } from "#app/utils/api-response";
+
 import apiRouter from "#app/routes/index";
 
 const app = express();
@@ -44,8 +46,7 @@ app.use(cookieMiddleware);
 
 // Application routes
 app.get("/", (_req, res) => {
-  res.status(200).json({
-    success: true,
+  sendSuccess(res, {
     message: "GreatSkills API is running.",
     data: {
       api: env.API_PREFIX,

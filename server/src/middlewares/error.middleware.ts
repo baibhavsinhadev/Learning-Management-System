@@ -1,10 +1,12 @@
 import type { ErrorRequestHandler } from "express";
 
 import { ERROR_CODES } from "#app/constants/error.constants";
-import { logger } from "#app/lib/logger";
-import { normalizeError } from "#app/utils/normalize-error";
+import { HTTP_STATUS } from "#app/constants/http.constants";
 
-import type { ApiErrorResponse } from "#app/types/error.types";
+import { logger } from "#app/lib/logger";
+
+import { getRequestId, sendError } from "#app/utils/api-response";
+import { normalizeError } from "#app/utils/normalize-error";
 
 export const errorMiddleware: ErrorRequestHandler = (
   error: unknown,
@@ -18,12 +20,13 @@ export const errorMiddleware: ErrorRequestHandler = (
   }
 
   const appError = normalizeError(error);
-
-  const requestId =
-    typeof res.locals.requestId === "string" ? res.locals.requestId : "unknown";
-
+  const requestId = getRequestId(res);
   const isUnexpected = !appError.isOperational;
-  const statusCode = isUnexpected ? 500 : appError.statusCode;
+
+  const statusCode = isUnexpected
+    ? HTTP_STATUS.INTERNAL_SERVER_ERROR
+    : appError.statusCode;
+
   const code = isUnexpected ? ERROR_CODES.INTERNAL_SERVER_ERROR : appError.code;
   const message = isUnexpected ? "Internal server error." : appError.message;
 
@@ -41,16 +44,12 @@ export const errorMiddleware: ErrorRequestHandler = (
     logger.debug(logContext, "Request rejected.");
   }
 
-  const response: ApiErrorResponse = {
-    success: false,
-    message,
+  res.setHeader("Cache-Control", "no-store");
+
+  sendError(res, {
+    statusCode,
     code,
-    requestId,
-  };
-
-  if (!isUnexpected && statusCode < 500 && appError.details) {
-    response.errors = appError.details;
-  }
-
-  res.status(statusCode).json(response);
+    message,
+    errors: !isUnexpected && statusCode < 500 ? appError.details : undefined,
+  });
 };
