@@ -89,7 +89,7 @@ const destination =
 export const logger = pino(loggerOptions, destination);
 
 export function flushLogger(): Promise<void> {
-  return new Promise((resolve, reject) => {
+  return new Promise<void>((resolve, reject) => {
     logger.flush((error) => {
       if (error) {
         reject(error);
@@ -101,23 +101,51 @@ export function flushLogger(): Promise<void> {
   });
 }
 
-export async function closeLogger(): Promise<void> {
-  await flushLogger();
+let loggerClosePromise: Promise<void> | undefined;
 
+export function closeLogger(): Promise<void> {
+  loggerClosePromise ??= shutdownLogger();
+  return loggerClosePromise;
+}
+
+async function shutdownLogger(): Promise<void> {
   if (!transport) {
+    await flushLogger();
     return;
   }
 
-  const writableEnded = (transport as unknown as { writableEnded?: boolean })
-    .writableEnded;
+  const transportState = transport as unknown as { closed?: boolean };
+  if (transportState.closed) return;
 
-  if (writableEnded) {
-    return;
+  // Keep the worker alive until shutdown completes.
+  (transport as unknown as { ref(): void }).ref();
+
+  try {
+    await flushLogger();
+    if (transportState.closed) return;
+
+    await new Promise<void>((resolve, reject) => {
+      const cleanup = (): void => {
+        transport.off("close", onClose);
+        transport.off("error", onError);
+      };
+
+      const onClose = (): void => {
+        cleanup();
+        resolve();
+      };
+
+      const onError = (error: Error): void => {
+        cleanup();
+        reject(error);
+      };
+
+      transport.once("close", onClose);
+      transport.once("error", onError);
+
+      transport.end();
+    });
+  } finally {
+    (transport as unknown as { unref(): void }).unref();
   }
-
-  await new Promise<void>((resolve, reject) => {
-    transport.once("close", resolve);
-    transport.once("error", reject);
-    transport.end();
-  });
 }
