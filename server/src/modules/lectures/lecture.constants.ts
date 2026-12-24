@@ -32,4 +32,12 @@ export const LECTURE_MESSAGES = {
 
   CREATION_CONFLICT:
     "Unable to add the lecture because the curriculum has changed.",
+
+  PUBLISHED_DELETE_FORBIDDEN:
+    "Lectures cannot be deleted from published courses.",
+
+  DELETION_CONFLICT:
+    "Unable to delete the lecture because the curriculum has changed.",
+
+  INVALID_UPDATE: "Invalid lecture update metadata.",
 } as const;

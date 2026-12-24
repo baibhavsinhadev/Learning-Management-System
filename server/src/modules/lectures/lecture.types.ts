@@ -46,3 +46,27 @@ export interface LectureCurriculumSource {
   _id: Types.ObjectId;
   lectures: ICourseLecture[];
 }
+
+export interface OwnedLectureOptions {
+  courseId: string;
+  instructorId: string;
+  lectureId: string;
+}
+
+export interface UpdateOwnedLectureOptions extends OwnedLectureOptions {
+  input: UpdateLectureBody;
+}
+
+export interface DeleteLectureResult extends LectureMutationResult {
+  deletedLectureId: string;
+}
+
+export interface DeletedLectureSource {
+  curriculum: LectureCurriculumSource;
+  removedLecture: ICourseLecture;
+}
+
+export interface InternalDeleteLectureResult {
+  result: DeleteLectureResult;
+  removedMedia: CourseMedia;
+}

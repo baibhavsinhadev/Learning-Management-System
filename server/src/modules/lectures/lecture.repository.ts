@@ -2,6 +2,7 @@ import { isObjectIdOrHexString } from "mongoose";
 
 import mongoose from "#app/config/mongoose";
 
+import { COURSE_STATUSES } from "#app/modules/courses/course.constants";
 import { Course } from "#app/modules/courses/course.model";
 
 import { LECTURE_LIMITS } from "./lecture.constants.js";
@@ -9,6 +10,9 @@ import { LECTURE_LIMITS } from "./lecture.constants.js";
 import type {
   AppendLectureOptions,
   LectureCurriculumSource,
+  OwnedLectureOptions,
+  UpdateOwnedLectureOptions,
+  DeletedLectureSource,
 } from "./lecture.types.js";
 
 export async function appendOwnedCourseLecture(
@@ -38,4 +42,93 @@ export async function appendOwnedCourseLecture(
     .select("_id lectures")
     .lean<LectureCurriculumSource>()
     .exec();
+}
+
+export async function updateOwnedCourseLecture(
+  options: UpdateOwnedLectureOptions,
+): Promise<LectureCurriculumSource | null> {
+  const { courseId, instructorId, lectureId, input } = options;
+
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId) ||
+    !isObjectIdOrHexString(lectureId)
+  ) {
+    return null;
+  }
+
+  const updates: Record<string, string | boolean> = {};
+  if (input.title !== undefined) {
+    updates["lectures.$.title"] = input.title;
+  }
+
+  if (input.freePreview !== undefined) {
+    updates["lectures.$.freePreview"] = input.freePreview;
+  }
+
+  if (Object.keys(updates).length === 0) {
+    return null;
+  }
+
+  return Course.findOneAndUpdate(
+    { _id: courseId, instructor: instructorId, "lectures._id": lectureId },
+    { $set: updates },
+    { new: true, runValidators: true },
+  )
+    .select("_id lectures")
+    .lean<LectureCurriculumSource>()
+    .exec();
+}
+
+export async function deleteOwnedCourseLecture(
+  options: OwnedLectureOptions,
+): Promise<DeletedLectureSource | null> {
+  const { courseId, instructorId, lectureId } = options;
+
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId) ||
+    !isObjectIdOrHexString(lectureId)
+  ) {
+    return null;
+  }
+
+  const previousCourse = await Course.findOneAndUpdate(
+    {
+      _id: courseId,
+      instructor: instructorId,
+      status: COURSE_STATUSES.DRAFT,
+      "lectures._id": lectureId,
+    },
+
+    { $pull: { lectures: { _id: lectureId } } },
+    { new: false, runValidators: true },
+  )
+    .select("_id lectures")
+    .lean<LectureCurriculumSource>()
+    .exec();
+
+  if (!previousCourse) {
+    return null;
+  }
+
+  const removedLecture = previousCourse.lectures.find(
+    (lecture) => lecture._id.toString() === lectureId,
+  );
+
+  if (!removedLecture) {
+    return null;
+  }
+
+  return {
+    removedLecture,
+
+    curriculum: {
+      _id: previousCourse._id,
+
+      lectures: previousCourse.lectures.filter(
+        (lecture) => lecture._id.toString() !== lectureId,
+      ),
+    },
+  };
 }
