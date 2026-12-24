@@ -40,4 +40,14 @@ export const LECTURE_MESSAGES = {
     "Unable to delete the lecture because the curriculum has changed.",
 
   INVALID_UPDATE: "Invalid lecture update metadata.",
+
+  VIDEO_REPLACEMENT_SUCCESS: "Lecture video replaced successfully.",
+
+  VIDEO_REPLACEMENT_CONFLICT:
+    "The lecture video has changed. Please try again.",
+
+  VIDEO_UPLOAD_FAILED: "Unable to upload the lecture video.",
+
+  UNEXPECTED_VIDEO_FIELDS:
+    "Video replacement does not accept additional fields.",
 } as const;

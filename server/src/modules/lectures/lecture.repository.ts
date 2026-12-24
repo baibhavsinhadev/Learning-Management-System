@@ -13,6 +13,7 @@ import type {
   OwnedLectureOptions,
   UpdateOwnedLectureOptions,
   DeletedLectureSource,
+  ReplaceOwnedLectureVideoOptions,
 } from "./lecture.types.js";
 
 export async function appendOwnedCourseLecture(
@@ -131,4 +132,40 @@ export async function deleteOwnedCourseLecture(
       ),
     },
   };
+}
+
+export async function replaceOwnedLectureVideo(
+  options: ReplaceOwnedLectureVideoOptions,
+): Promise<LectureCurriculumSource | null> {
+  const { courseId, instructorId, lectureId, expectedPublicId, media } =
+    options;
+
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId) ||
+    !isObjectIdOrHexString(lectureId)
+  ) {
+    return null;
+  }
+
+  return Course.findOneAndUpdate(
+    {
+      _id: courseId,
+      instructor: instructorId,
+
+      lectures: mongoose.trusted({
+        $elemMatch: { _id: lectureId, "video.publicId": expectedPublicId },
+      }),
+    },
+    {
+      $set: {
+        "lectures.$.video": media.video,
+        "lectures.$.durationSeconds": media.durationSeconds,
+      },
+    },
+    { new: true, runValidators: true },
+  )
+    .select("_id lectures")
+    .lean<LectureCurriculumSource>()
+    .exec();
 }

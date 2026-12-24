@@ -6,17 +6,29 @@ import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
 import { requireAuth } from "#app/middlewares/auth.middleware";
 import { requireInstructor } from "#app/middlewares/role.middleware";
 import { requireCourseOwnership } from "#app/middlewares/course-ownership.middleware";
-import { requireJsonContentType } from "#app/middlewares/content-type.middleware";
+
+import {
+  requireJsonContentType,
+  requireMultipartContentType,
+} from "#app/middlewares/content-type.middleware";
+
+import { uploadLectureVideo } from "#app/middlewares/upload.middleware";
+import { normalizeLectureMultipartBody } from "#app/middlewares/multipart.middleware";
 import { validate } from "#app/middlewares/validate.middleware";
 
 import { courseParamsSchema } from "#app/modules/courses/validation/index";
 
-import { updateLectureController } from "#app/modules/lectures/controllers/index";
+import {
+  createLectureController,
+  updateLectureController,
+  replaceVideoController,
+} from "./controllers/index.js";
 
 import {
+  createLectureSchema,
   lectureParamsSchema,
   updateLectureSchema,
-} from "#app/modules/lectures/validation/index";
+} from "./validation/index.js";
 
 const router = Router();
 
@@ -29,14 +41,14 @@ router.post(
   requireInstructor,
   validate({ params: courseParamsSchema }),
   requireCourseOwnership,
-  () => {
-    throw AppError.serviceUnavailable(
-      "Lecture video upload is not available yet.",
-    );
-  },
+  requireMultipartContentType,
+  uploadLectureVideo,
+  normalizeLectureMultipartBody,
+  validate({ body: createLectureSchema }),
+  createLectureController,
 );
 
-// Update lecture
+// Update lecture metadata
 router.patch(
   "/:courseId/lectures/:lectureId",
   requireAuth,
@@ -44,6 +56,18 @@ router.patch(
   requireJsonContentType,
   validate({ params: lectureParamsSchema, body: updateLectureSchema }),
   updateLectureController,
+);
+
+// Replace lecture video
+router.put(
+  "/:courseId/lectures/:lectureId/video",
+  requireAuth,
+  requireInstructor,
+  validate({ params: lectureParamsSchema }),
+  requireCourseOwnership,
+  requireMultipartContentType,
+  uploadLectureVideo,
+  replaceVideoController,
 );
 
 // Delete lecture

@@ -70,3 +70,20 @@ export interface InternalDeleteLectureResult {
   result: DeleteLectureResult;
   removedMedia: CourseMedia;
 }
+
+export interface UploadLectureInput {
+  courseId: string;
+  filePath: string;
+  metadata: CreateLectureBody;
+}
+
+export interface ReplaceLectureVideoInput {
+  courseId: string;
+  lectureId: string;
+  filePath: string;
+}
+
+export interface ReplaceOwnedLectureVideoOptions extends OwnedLectureOptions {
+  expectedPublicId: string;
+  media: VerifiedLectureMedia;
+}
