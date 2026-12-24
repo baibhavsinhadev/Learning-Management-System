@@ -77,12 +77,12 @@ export const COURSE_MESSAGES = {
   NOT_FOUND: "Course not found.",
 
   PUBLISHED_DELETE_FORBIDDEN: "Published courses cannot be deleted.",
-
   MEDIA_DELETE_FORBIDDEN: "Courses containing media cannot be deleted yet.",
 
   DELETION_CONFLICT: "The course has changed. Please try again.",
 
   DETAIL_SUCCESS: "Course details retrieved successfully.",
+  CATALOG_SUCCESS: "Courses retrieved successfully.",
 } as const;
 
 export const COURSE_PUBLIC_LECTURE_FIELDS = [

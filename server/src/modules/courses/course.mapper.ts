@@ -4,6 +4,8 @@ import type {
   CourseDetailSource,
   CourseDetailDTO,
   CourseInstructorDTO,
+  CourseCatalogSource,
+  CourseCatalogDTO,
   PublicLectureSource,
   PublicLectureDTO,
 } from "./course.types.js";
@@ -58,5 +60,17 @@ export function toCourseDetailDTO(
     lectures,
     lectureCount: lectures.length,
     totalDurationSeconds,
+  };
+}
+
+export function toCourseCatalogDTO(
+  course: CourseCatalogSource,
+): CourseCatalogDTO {
+  return {
+    ...toCourseSummaryDTO(course),
+
+    instructorName: course.instructorName,
+    lectureCount: course.lectureCount,
+    totalDurationSeconds: course.totalDurationSeconds,
   };
 }

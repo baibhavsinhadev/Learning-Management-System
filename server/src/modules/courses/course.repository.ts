@@ -1,6 +1,8 @@
-import { isObjectIdOrHexString } from "mongoose";
+import { isObjectIdOrHexString, type PipelineStage } from "mongoose";
 
 import { USER_ROLES } from "#app/constants/roles.constants";
+
+import { USER_COLLECTION } from "#app/modules/users/user.constants";
 
 import {
   COURSE_STATUSES,
@@ -18,6 +20,9 @@ import type {
   CourseSummarySource,
   CreateCourseInput,
   UpdateCourseBody,
+  CourseCatalogOptions,
+  CourseCatalogResult,
+  CourseCatalogSource,
 } from "./course.types.js";
 
 import type { IUser } from "#app/modules/users/user.types";
@@ -168,4 +173,112 @@ export async function findPublishedCourseDetailsById(
     .select(`${COURSE_SUMMARY_FIELDS} ${COURSE_PUBLIC_LECTURE_FIELDS}`)
     .lean<CourseDetailSource>()
     .exec();
+}
+
+export async function findPublishedCourses(
+  options: CourseCatalogOptions,
+): Promise<CourseCatalogResult> {
+  const { skip, limit } = options;
+
+  const pipeline: PipelineStage[] = [
+    {
+      $match: {
+        status: COURSE_STATUSES.PUBLISHED,
+      },
+    },
+
+    {
+      $sort: {
+        publishedAt: -1,
+        _id: -1,
+      },
+    },
+
+    {
+      $lookup: {
+        from: USER_COLLECTION,
+        localField: "instructor",
+        foreignField: "_id",
+
+        pipeline: [
+          {
+            $match: {
+              role: USER_ROLES.INSTRUCTOR,
+              isActive: true,
+            },
+          },
+          {
+            $project: {
+              _id: 0,
+              name: 1,
+            },
+          },
+        ],
+
+        as: "instructorDetails",
+      },
+    },
+
+    {
+      $unwind: "$instructorDetails",
+    },
+
+    {
+      $facet: {
+        courses: [
+          {
+            $skip: skip,
+          },
+          {
+            $limit: limit,
+          },
+          {
+            $project: {
+              _id: 1,
+              title: 1,
+              description: 1,
+              category: 1,
+              level: 1,
+              price: 1,
+              currency: 1,
+              thumbnail: 1,
+              instructor: 1,
+              status: 1,
+              publishedAt: 1,
+              created_at: 1,
+              updated_at: 1,
+
+              instructorName: "$instructorDetails.name",
+
+              lectureCount: {
+                $size: {
+                  $ifNull: ["$lectures", []],
+                },
+              },
+
+              totalDurationSeconds: {
+                $sum: "$lectures.durationSeconds",
+              },
+            },
+          },
+        ],
+
+        metadata: [
+          {
+            $count: "total",
+          },
+        ],
+      },
+    },
+  ];
+
+  const [result] = await Course.aggregate<{
+    courses: CourseCatalogSource[];
+    metadata: Array<{ total: number }>;
+  }>(pipeline).exec();
+
+  return {
+    courses: result?.courses ?? [],
+    total: result?.metadata[0]?.total ?? 0,
+  };
 }

@@ -10,18 +10,25 @@ import {
   createCourseController,
   deleteCourseController,
   getCourseController,
+  getCoursesController,
   updateCourseController,
 } from "#app/modules/courses/controllers/index";
 
 import {
+  coursePaginationSchema,
   courseParamsSchema,
   createCourseSchema,
   updateCourseSchema,
 } from "#app/modules/courses/validation/index";
 
 const router = Router();
-
 router.use(noCacheMiddleware);
+
+router.get(
+  "/",
+  validate({ query: coursePaginationSchema }),
+  getCoursesController,
+);
 
 router.post(
   "/",
