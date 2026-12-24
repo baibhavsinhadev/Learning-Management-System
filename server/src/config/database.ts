@@ -7,6 +7,8 @@ import { logger } from "#app/lib/logger";
 import { getErrorDiagnostics } from "#app/utils/error-diagnostics";
 
 mongoose.set("bufferCommands", false);
+mongoose.set("sanitizeFilter", true);
+mongoose.set("strictQuery", "throw");
 
 let eventsRegistered = false;
 let intentionalDisconnect = false;

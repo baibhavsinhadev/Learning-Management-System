@@ -17,6 +17,7 @@ const envSchema = z
     CLIENT_URL: z
       .url()
       .refine((value) => {
+        if (!URL.canParse(value)) return false;
         const url = new URL(value);
 
         return (
@@ -52,6 +53,32 @@ const envSchema = z
 
     BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(10).max(14).default(12),
 
+    AUTH_RATE_LIMIT_WINDOW_MS: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(900000),
+
+    AUTH_RATE_LIMIT_MAX_REQUESTS: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .default(10),
+
+    REFRESH_RATE_LIMIT_WINDOW_MS: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(900000),
+
+    REFRESH_RATE_LIMIT_MAX_REQUESTS: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(300)
+      .default(30),
+
     CLOUDINARY_CLOUD_NAME: z.string().trim().default(""),
     CLOUDINARY_API_KEY: z.string().trim().default(""),
     CLOUDINARY_API_SECRET: z.string().trim().default(""),
@@ -74,6 +101,9 @@ const envSchema = z
       .min(100)
       .max(60000)
       .default(1000),
+
+    MAX_QUERY_PARAMETERS: z.coerce.number().int().min(1).max(100).default(30),
+    MAX_QUERY_LENGTH: z.coerce.number().int().min(256).max(16384).default(4096),
   })
   .superRefine((data, context) => {
     if (data.JWT_ACCESS_SECRET === data.JWT_REFRESH_SECRET) {

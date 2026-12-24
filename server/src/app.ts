@@ -11,39 +11,45 @@ import { cookieMiddleware } from "#app/middlewares/cookie.middleware";
 import { corsMiddleware } from "#app/middlewares/cors.middleware";
 import { errorMiddleware } from "#app/middlewares/error.middleware";
 import { notFoundMiddleware } from "#app/middlewares/not-found.middleware";
+import { originMiddleware } from "#app/middlewares/origin.middleware";
+import { queryGuardMiddleware } from "#app/middlewares/query-guard.middleware";
 import { globalRateLimiter } from "#app/middlewares/rate-limit.middleware";
-import { requestIdMiddleware } from "#app/middlewares/request-id.middleware";
-import { securityMiddleware } from "#app/middlewares/security.middleware";
 import { requestContextMiddleware } from "#app/middlewares/request-context.middleware";
+import { requestIdMiddleware } from "#app/middlewares/request-id.middleware";
+
 import {
   requestLoggerMiddleware,
   requestCompletionMiddleware,
 } from "#app/middlewares/request-logger.middleware";
 
-import { sendSuccess } from "#app/utils/api-response";
+import { securityMiddleware } from "#app/middlewares/security.middleware";
 
 import apiRouter from "#app/routes/index";
+
+import { sendSuccess } from "#app/utils/api-response";
 
 const app = express();
 
 // Application settings
 app.disable("x-powered-by");
-
+app.set("query parser", "simple");
 app.set(
   "trust proxy",
   env.TRUST_PROXY_HOPS === 0 ? false : env.TRUST_PROXY_HOPS,
 );
 
-// Request identification and logging
+// Request identification and observability
 app.use(requestIdMiddleware);
+app.use(requestLoggerMiddleware);
 app.use(requestContextMiddleware);
 app.use(requestCompletionMiddleware);
-app.use(requestLoggerMiddleware);
 
-// HTTP security
+// Global security
 app.use(securityMiddleware);
 app.use(corsMiddleware);
 app.use(globalRateLimiter);
+app.use(originMiddleware);
+app.use(queryGuardMiddleware);
 
 // Request parsing
 app.use(jsonBodyParser);
