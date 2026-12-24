@@ -133,7 +133,6 @@ const courseSchema = new Schema<ICourse>(
     currency: {
       type: String,
       enum: [COURSE_CURRENCY],
-      default: COURSE_CURRENCY,
       required: true,
       immutable: true,
     },

@@ -5,6 +5,7 @@ import mongoose from "#app/config/mongoose";
 import { Course } from "#app/modules/courses/course.model";
 
 import {
+  COURSE_CURRENCY,
   COURSE_LEVELS,
   COURSE_STATUSES,
 } from "#app/modules/courses/course.constants";
@@ -112,8 +113,18 @@ async function verifyCourseModel(): Promise<void> {
 
   assert.ok(publishedCourse.lectures[0]?._id);
 
+  const hydratedCourse = Course.hydrate(course.toObject());
+  hydratedCourse.price = 2999;
+
+  await hydratedCourse.validate();
+
+  assert.equal(hydratedCourse.currency, COURSE_CURRENCY);
+  assert.equal(hydratedCourse.price, 2999);
+
+  console.log("PASS: Existing course update validation");
+
   console.log("PASS: Valid published course");
-  console.log("\nAll 8 course model checks passed.");
+  console.log("\nAll 9 course model checks passed.");
 }
 
 void verifyCourseModel().catch((error: unknown) => {

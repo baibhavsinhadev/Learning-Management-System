@@ -71,5 +71,6 @@ export const COURSE_QUERY_LIMITS = {
 
 export const COURSE_MESSAGES = {
   CREATION_SUCCESS: "Course created successfully.",
+  UPDATE_SUCCESS: "Course updated successfully.",
   NOT_FOUND: "Course not found.",
 } as const;

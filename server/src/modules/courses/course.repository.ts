@@ -1,13 +1,18 @@
 import { isObjectIdOrHexString } from "mongoose";
 
-import { COURSE_STATUSES } from "./course.constants.js";
+import { COURSE_STATUSES, COURSE_CURRENCY } from "./course.constants.js";
 import { Course } from "./course.model.js";
+
+import { getLogger } from "#app/lib/request-context";
 
 import type {
   CourseDocument,
   CourseSummarySource,
   CreateCourseInput,
+  UpdateCourseBody,
 } from "./course.types.js";
+
+import mongoose from "#app/config/mongoose";
 
 const COURSE_SUMMARY_FIELDS = [
   "_id",
@@ -38,10 +43,24 @@ export async function createCourse(
     category: input.category,
     level: input.level,
     price: input.price,
+    currency: COURSE_CURRENCY,
     instructor: input.instructor,
     thumbnail: input.thumbnail ?? null,
     status: COURSE_STATUSES.DRAFT,
   });
+}
+
+export async function updateCourse(
+  course: CourseDocument,
+  input: UpdateCourseBody,
+): Promise<CourseDocument> {
+  if (input.title !== undefined) course.title = input.title;
+  if (input.description !== undefined) course.description = input.description;
+  if (input.category !== undefined) course.category = input.category;
+  if (input.level !== undefined) course.level = input.level;
+  if (input.price !== undefined) course.price = input.price;
+
+  return course.save();
 }
 
 export async function findCourseById(

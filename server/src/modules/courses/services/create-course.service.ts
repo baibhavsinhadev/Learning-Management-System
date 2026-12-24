@@ -6,12 +6,12 @@ import { getLogger } from "#app/lib/request-context";
 import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 
 import { createCourse } from "#app/modules/courses/course.repository";
-import { toCourseSummaryDTO } from "#app/modules/courses/course.mapper.js";
+import { toCourseSummaryDTO } from "#app/modules/courses/course.mapper";
 
 import type {
   CreateCourseBody,
   CourseSummaryDTO,
-} from "#app/modules/courses/course.types.js";
+} from "#app/modules/courses/course.types";
 
 async function createInstructorCourse(
   input: CreateCourseBody,
