@@ -1,5 +1,10 @@
 import { Router } from "express";
 
+import { z } from "zod";
+
+import { AppError } from "#app/lib/app-error";
+import { isDevelopment } from "#app/config/env";
+
 import { isDatabaseConnected } from "#app/config/database";
 
 const router = Router();
@@ -45,5 +50,40 @@ router.get("/ready", (_req, res) => {
     },
   });
 });
+
+if (isDevelopment) {
+  router.get("/test/error/not-found", () => {
+    throw AppError.notFound("Test resource not found.");
+  });
+
+  router.get("/test/error/forbidden", () => {
+    throw AppError.forbidden();
+  });
+
+  router.get("/test/error/conflict", () => {
+    throw AppError.conflict();
+  });
+
+  router.get("/test/error/validation", () => {
+    const schema = z.object({
+      email: z.email(),
+      password: z.string().min(8),
+    });
+
+    schema.parse({
+      email: "invalid-email",
+      password: "123",
+    });
+  });
+
+  router.get("/test/error/internal", () => {
+    throw new Error("Private internal diagnostic.");
+  });
+
+  router.get("/test/error/async", async () => {
+    await Promise.resolve();
+    throw AppError.badRequest("Async error handled.");
+  });
+}
 
 export default router;

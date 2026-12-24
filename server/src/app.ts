@@ -13,6 +13,7 @@ import { errorMiddleware } from "#app/middlewares/error.middleware";
 import { notFoundMiddleware } from "#app/middlewares/not-found.middleware";
 import { globalRateLimiter } from "#app/middlewares/rate-limit.middleware";
 import { requestIdMiddleware } from "#app/middlewares/request-id.middleware";
+import { requestLoggerMiddleware } from "#app/middlewares/request-logger.middleware";
 import { securityMiddleware } from "#app/middlewares/security.middleware";
 
 import apiRouter from "#app/routes/index";
@@ -21,18 +22,22 @@ const app = express();
 
 // Application settings
 app.disable("x-powered-by");
+
 app.set(
   "trust proxy",
   env.TRUST_PROXY_HOPS === 0 ? false : env.TRUST_PROXY_HOPS,
 );
 
-// Global middleware
+// Request identification and logging
 app.use(requestIdMiddleware);
+app.use(requestLoggerMiddleware);
+
+// HTTP security
 app.use(securityMiddleware);
 app.use(corsMiddleware);
-
 app.use(globalRateLimiter);
 
+// Request parsing
 app.use(jsonBodyParser);
 app.use(urlEncodedBodyParser);
 app.use(cookieMiddleware);
@@ -52,7 +57,7 @@ app.get("/", (_req, res) => {
 
 app.use(env.API_PREFIX, apiRouter);
 
-// Error handling
+// Centralized error handling
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 

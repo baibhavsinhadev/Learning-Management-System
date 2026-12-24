@@ -1,32 +1,14 @@
 import type { ErrorRequestHandler } from "express";
 
-function getErrorStatus(error: unknown): number {
-  if (typeof error !== "object" || error === null) {
-    return 500;
-  }
+import { ERROR_CODES } from "#app/constants/error.constants";
+import { logger } from "#app/lib/logger";
+import { normalizeError } from "#app/utils/normalize-error";
 
-  const status =
-    "statusCode" in error
-      ? error.statusCode
-      : "status" in error
-        ? error.status
-        : undefined;
-
-  if (
-    typeof status === "number" &&
-    Number.isInteger(status) &&
-    status >= 400 &&
-    status <= 599
-  ) {
-    return status;
-  }
-
-  return 500;
-}
+import type { ApiErrorResponse } from "#app/types/error.types";
 
 export const errorMiddleware: ErrorRequestHandler = (
   error: unknown,
-  _req,
+  req,
   res,
   next,
 ) => {
@@ -35,31 +17,40 @@ export const errorMiddleware: ErrorRequestHandler = (
     return;
   }
 
-  const status = getErrorStatus(error);
-  const messages: Record<number, string> = {
-    400: "Invalid request.",
-    401: "Authentication required.",
-    403: "Access denied.",
-    404: "Resource not found.",
-    413: "Request payload is too large.",
-    415: "Unsupported media type.",
-    429: "Too many requests.",
-    500: "Internal server error.",
-    503: "Service temporarily unavailable.",
+  const appError = normalizeError(error);
+
+  const requestId =
+    typeof res.locals.requestId === "string" ? res.locals.requestId : "unknown";
+
+  const isUnexpected = !appError.isOperational;
+  const statusCode = isUnexpected ? 500 : appError.statusCode;
+  const code = isUnexpected ? ERROR_CODES.INTERNAL_SERVER_ERROR : appError.code;
+  const message = isUnexpected ? "Internal server error." : appError.message;
+
+  const logContext = {
+    requestId,
+    method: req.method,
+    statusCode,
+    code,
+    errorType: error instanceof Error ? error.name : "UnknownError",
   };
 
-  if (status >= 500) {
-    console.error("Request failed:", {
-      requestId: res.locals.requestId,
-      errorName: error instanceof Error ? error.name : "UnknownError",
-    });
+  if (statusCode >= 500) {
+    logger.error(logContext, "Application request failed.");
+  } else {
+    logger.debug(logContext, "Request rejected.");
   }
 
-  res.status(status).json({
+  const response: ApiErrorResponse = {
     success: false,
-    message:
-      messages[status] ??
-      (status >= 500 ? "Internal server error." : "Request failed."),
-    requestId: res.locals.requestId,
-  });
+    message,
+    code,
+    requestId,
+  };
+
+  if (!isUnexpected && statusCode < 500 && appError.details) {
+    response.errors = appError.details;
+  }
+
+  res.status(statusCode).json(response);
 };
