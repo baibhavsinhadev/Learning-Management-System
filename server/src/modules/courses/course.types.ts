@@ -147,7 +147,20 @@ export interface CourseCatalogResult {
   total: number;
 }
 
-export interface CourseCatalogOptions {
+export interface CourseCatalogOptions extends Omit<
+  CourseQuery,
+  "page" | "limit"
+> {
   skip: number;
   limit: number;
+}
+
+export interface CourseCategoryDTO {
+  category: string;
+  count: number;
+}
+
+export interface CourseCategoriesDTO {
+  categories: CourseCategoryDTO[];
+  total: number;
 }

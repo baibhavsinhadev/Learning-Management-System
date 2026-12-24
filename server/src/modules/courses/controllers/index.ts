@@ -3,6 +3,7 @@ import updateCourseController from "#app/modules/courses/controllers/update-cour
 import deleteCourseController from "#app/modules/courses/controllers/delete-course.controller";
 import getCourseController from "#app/modules/courses/controllers/get-course.controller";
 import getCoursesController from "#app/modules/courses/controllers/get-courses.controller";
+import getCategoriesController from "#app/modules/courses/controllers/get-categories.controller";
 
 export {
   createCourseController,
@@ -10,4 +11,5 @@ export {
   deleteCourseController,
   getCourseController,
   getCoursesController,
+  getCategoriesController,
 };

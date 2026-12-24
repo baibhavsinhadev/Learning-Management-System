@@ -210,52 +210,38 @@ courseSchema.pre("validate", function () {
 
 // Instructor dashboard.
 courseSchema.index(
-  {
-    instructor: 1,
-    updated_at: -1,
-    _id: -1,
-  },
-  {
-    name: "courses_instructor_updated",
-  },
+  { instructor: 1, updated_at: -1, _id: -1 },
+  { name: "courses_instructor_updated" },
 );
 
 // Public course catalog.
 courseSchema.index(
-  {
-    status: 1,
-    publishedAt: -1,
-    _id: -1,
-  },
-  {
-    name: "courses_status_published",
-  },
+  { status: 1, publishedAt: -1, _id: -1 },
+  { name: "courses_status_published" },
 );
 
 // Category filtering.
 courseSchema.index(
-  {
-    status: 1,
-    category: 1,
-    publishedAt: -1,
-    _id: -1,
-  },
-  {
-    name: "courses_status_category",
-  },
+  { status: 1, category: 1, publishedAt: -1, _id: -1 },
+  { name: "courses_status_category" },
 );
 
 // Difficulty filtering.
 courseSchema.index(
-  {
-    status: 1,
-    level: 1,
-    publishedAt: -1,
-    _id: -1,
-  },
-  {
-    name: "courses_status_level",
-  },
+  { status: 1, level: 1, publishedAt: -1, _id: -1 },
+  { name: "courses_status_level" },
+);
+
+// Price filtering.
+courseSchema.index(
+  { status: 1, price: 1, _id: 1 },
+  { name: "courses_status_price" },
+);
+
+// Title Sorting
+courseSchema.index(
+  { status: 1, title: 1, _id: 1 },
+  { name: "courses_status_title" },
 );
 
 export const Course = model<ICourse>(COURSE_MODEL_NAME, courseSchema);

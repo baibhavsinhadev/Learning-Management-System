@@ -9,14 +9,15 @@ import { validate } from "#app/middlewares/validate.middleware";
 import {
   createCourseController,
   deleteCourseController,
+  getCategoriesController,
   getCourseController,
   getCoursesController,
   updateCourseController,
 } from "#app/modules/courses/controllers/index";
 
 import {
-  coursePaginationSchema,
   courseParamsSchema,
+  courseQuerySchema,
   createCourseSchema,
   updateCourseSchema,
 } from "#app/modules/courses/validation/index";
@@ -26,9 +27,11 @@ router.use(noCacheMiddleware);
 
 router.get(
   "/",
-  validate({ query: coursePaginationSchema }),
+  validate({ query: courseQuerySchema }),
   getCoursesController,
 );
+
+router.get("/categories", getCategoriesController);
 
 router.post(
   "/",

@@ -1,15 +1,22 @@
+import type { CourseQuery } from "#app/modules/courses/course.types";
 import { findPublishedCourses } from "#app/modules/courses/course.repository";
 import { toCourseCatalogDTO } from "#app/modules/courses/course.mapper";
-import type { CoursePaginationQuery } from "#app/modules/courses/course.types";
 
-async function getPublishedCourses(query: CoursePaginationQuery) {
-  const { page, limit } = query;
-  const skip = (page - 1) * limit;
-  const result = await findPublishedCourses({ skip, limit });
-  const courses = result.courses.map(toCourseCatalogDTO);
+async function getPublishedCourses(query: CourseQuery) {
+  const { page, limit, search, category, level, free, sort } = query;
+
+  const result = await findPublishedCourses({
+    skip: (page - 1) * limit,
+    limit,
+    search,
+    category,
+    level,
+    free,
+    sort,
+  });
 
   return {
-    courses,
+    courses: result.courses.map(toCourseCatalogDTO),
     total: result.total,
   };
 }

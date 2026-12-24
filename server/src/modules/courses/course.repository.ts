@@ -1,5 +1,7 @@
 import { isObjectIdOrHexString, type PipelineStage } from "mongoose";
 
+import { escapeRegex } from "#app/utils/escape-regex";
+
 import { USER_ROLES } from "#app/constants/roles.constants";
 
 import { USER_COLLECTION } from "#app/modules/users/user.constants";
@@ -8,9 +10,13 @@ import {
   COURSE_STATUSES,
   COURSE_CURRENCY,
   COURSE_PUBLIC_LECTURE_FIELDS,
+  COURSE_SORT_OPTIONS,
 } from "./course.constants.js";
 
 import { Course } from "./course.model.js";
+
+import type { IUser } from "#app/modules/users/user.types";
+import { User } from "#app/modules/users/user.model";
 
 import mongoose from "#app/config/mongoose";
 
@@ -19,15 +25,20 @@ import type {
   CourseDocument,
   CourseSummarySource,
   CreateCourseInput,
-  UpdateCourseBody,
   CourseCatalogOptions,
   CourseCatalogResult,
   CourseCatalogSource,
+  UpdateCourseBody,
+  CourseCategoryDTO,
+  CourseCategoriesDTO,
 } from "./course.types.js";
 
-import type { IUser } from "#app/modules/users/user.types";
-
-import { User } from "../users/user.model.js";
+import {
+  getCourseCatalogMatch,
+  getCourseSearchStages,
+  getCourseSort,
+  getPublicInstructorStages,
+} from "#app/helpers/courses";
 
 const COURSE_SUMMARY_FIELDS = [
   "_id",
@@ -178,60 +189,20 @@ export async function findPublishedCourseDetailsById(
 export async function findPublishedCourses(
   options: CourseCatalogOptions,
 ): Promise<CourseCatalogResult> {
-  const { skip, limit } = options;
+  const { skip, limit, search, sort } = options;
 
   const pipeline: PipelineStage[] = [
-    {
-      $match: {
-        status: COURSE_STATUSES.PUBLISHED,
-      },
-    },
+    { $match: getCourseCatalogMatch(options) },
+    { $sort: getCourseSort(sort) },
 
-    {
-      $sort: {
-        publishedAt: -1,
-        _id: -1,
-      },
-    },
-
-    {
-      $lookup: {
-        from: USER_COLLECTION,
-        localField: "instructor",
-        foreignField: "_id",
-
-        pipeline: [
-          {
-            $match: {
-              role: USER_ROLES.INSTRUCTOR,
-              isActive: true,
-            },
-          },
-          {
-            $project: {
-              _id: 0,
-              name: 1,
-            },
-          },
-        ],
-
-        as: "instructorDetails",
-      },
-    },
-
-    {
-      $unwind: "$instructorDetails",
-    },
+    ...getPublicInstructorStages(),
+    ...getCourseSearchStages(search),
 
     {
       $facet: {
         courses: [
-          {
-            $skip: skip,
-          },
-          {
-            $limit: limit,
-          },
+          { $skip: skip },
+          { $limit: limit },
           {
             $project: {
               _id: 1,
@@ -247,27 +218,14 @@ export async function findPublishedCourses(
               publishedAt: 1,
               created_at: 1,
               updated_at: 1,
-
               instructorName: "$instructorDetails.name",
-
-              lectureCount: {
-                $size: {
-                  $ifNull: ["$lectures", []],
-                },
-              },
-
-              totalDurationSeconds: {
-                $sum: "$lectures.durationSeconds",
-              },
+              lectureCount: { $size: { $ifNull: ["$lectures", []] } },
+              totalDurationSeconds: { $sum: "$lectures.durationSeconds" },
             },
           },
         ],
 
-        metadata: [
-          {
-            $count: "total",
-          },
-        ],
+        metadata: [{ $count: "total" }],
       },
     },
   ];
@@ -281,4 +239,20 @@ export async function findPublishedCourses(
     courses: result?.courses ?? [],
     total: result?.metadata[0]?.total ?? 0,
   };
+}
+
+export async function findPublishedCourseCategories(): Promise<CourseCategoriesDTO> {
+  const pipeline: PipelineStage[] = [
+    { $match: { status: COURSE_STATUSES.PUBLISHED } },
+    ...getPublicInstructorStages(),
+
+    { $group: { _id: "$category", count: { $sum: 1 } } },
+    { $sort: { _id: 1 } },
+    { $project: { _id: 0, category: "$_id", count: 1 } },
+  ];
+
+  const categories = await Course.aggregate<CourseCategoryDTO>(pipeline).exec();
+  const total = categories.reduce((sum, category) => sum + category.count, 0);
+
+  return { categories, total };
 }
