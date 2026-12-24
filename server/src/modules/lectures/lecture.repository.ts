@@ -94,32 +94,30 @@ export async function deleteOwnedCourseLecture(
     return null;
   }
 
+  const lectureObjectId = new mongoose.Types.ObjectId(lectureId);
+
   const previousCourse = await Course.findOneAndUpdate(
     {
       _id: courseId,
       instructor: instructorId,
       status: COURSE_STATUSES.DRAFT,
-      "lectures._id": lectureId,
+      "lectures._id": lectureObjectId,
     },
-
-    { $pull: { lectures: { _id: lectureId } } },
+    
+    { $pull: { lectures: { _id: lectureObjectId } } },
     { new: false, runValidators: true },
   )
     .select("_id lectures")
     .lean<LectureCurriculumSource>()
     .exec();
 
-  if (!previousCourse) {
-    return null;
-  }
+  if (!previousCourse) return null;
 
-  const removedLecture = previousCourse.lectures.find(
-    (lecture) => lecture._id.toString() === lectureId,
+  const removedLecture = previousCourse.lectures.find((lecture) =>
+    lectureObjectId.equals(lecture._id),
   );
 
-  if (!removedLecture) {
-    return null;
-  }
+  if (!removedLecture) return null;
 
   return {
     removedLecture,
@@ -128,7 +126,7 @@ export async function deleteOwnedCourseLecture(
       _id: previousCourse._id,
 
       lectures: previousCourse.lectures.filter(
-        (lecture) => lecture._id.toString() !== lectureId,
+        (lecture) => !lectureObjectId.equals(lecture._id),
       ),
     },
   };
