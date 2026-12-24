@@ -72,5 +72,13 @@ export const COURSE_QUERY_LIMITS = {
 export const COURSE_MESSAGES = {
   CREATION_SUCCESS: "Course created successfully.",
   UPDATE_SUCCESS: "Course updated successfully.",
+  DELETION_SUCCESS: "Course deleted successfully.",
+
   NOT_FOUND: "Course not found.",
+
+  PUBLISHED_DELETE_FORBIDDEN: "Published courses cannot be deleted.",
+
+  MEDIA_DELETE_FORBIDDEN: "Courses containing media cannot be deleted yet.",
+
+  DELETION_CONFLICT: "The course has changed. Please try again.",
 } as const;

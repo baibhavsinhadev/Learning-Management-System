@@ -8,6 +8,7 @@ import { validate } from "#app/middlewares/validate.middleware";
 
 import {
   createCourseController,
+  deleteCourseController,
   updateCourseController,
 } from "#app/modules/courses/controllers/index";
 
@@ -37,6 +38,15 @@ router.patch(
   requireJsonContentType,
   validate({ params: courseParamsSchema, body: updateCourseSchema }),
   updateCourseController,
+);
+
+router.delete(
+  "/:courseId",
+  noCacheMiddleware,
+  requireAuth,
+  requireInstructor,
+  validate({ params: courseParamsSchema }),
+  deleteCourseController,
 );
 
 export default router;

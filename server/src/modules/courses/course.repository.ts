@@ -3,8 +3,6 @@ import { isObjectIdOrHexString } from "mongoose";
 import { COURSE_STATUSES, COURSE_CURRENCY } from "./course.constants.js";
 import { Course } from "./course.model.js";
 
-import { getLogger } from "#app/lib/request-context";
-
 import type {
   CourseDocument,
   CourseSummarySource,
@@ -61,6 +59,28 @@ export async function updateCourse(
   if (input.price !== undefined) course.price = input.price;
 
   return course.save();
+}
+
+export async function deleteOwnedDraftCourse(
+  courseId: string,
+  instructorId: string,
+): Promise<boolean> {
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId)
+  ) {
+    return false;
+  }
+
+  const result = await Course.deleteOne({
+    _id: courseId,
+    instructor: instructorId,
+    status: COURSE_STATUSES.DRAFT,
+    thumbnail: null,
+    "lectures.0": mongoose.trusted({ $exists: false }),
+  }).exec();
+
+  return result.deletedCount === 1;
 }
 
 export async function findCourseById(
