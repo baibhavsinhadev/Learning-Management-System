@@ -201,3 +201,15 @@ export interface InstructorCourseDetailDTO extends CourseSummaryDTO {
   lectureCount: number;
   totalDurationSeconds: number;
 }
+
+export interface UploadCourseThumbnailInput {
+  courseId: string;
+  filePath: string;
+}
+
+export interface UpdateCourseThumbnailOptions {
+  courseId: string;
+  instructorId: string;
+  expectedPublicId: string | null;
+  thumbnail: CourseMedia | null;
+}

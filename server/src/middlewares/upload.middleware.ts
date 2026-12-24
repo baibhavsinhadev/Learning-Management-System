@@ -84,16 +84,46 @@ function createUploadMiddleware(kind: MediaUploadKind): RequestHandler {
       return cleanupPromise;
     };
 
+    let activeConsumers = 0;
+    let cleanupRequested = false;
+
+    const requestCleanup = async (): Promise<void> => {
+      cleanupRequested = true;
+
+      if (!processing && activeConsumers === 0) {
+        uploadLifecycles.delete(req);
+
+        await cleanup();
+      }
+    };
+
+    uploadLifecycles.set(req, {
+      acquire: () => {
+        if (cleanupRequested) {
+          throw AppError.badRequest("The upload is no longer available.");
+        }
+
+        activeConsumers += 1;
+        let released = false;
+
+        return async () => {
+          if (released) return;
+
+          released = true;
+          activeConsumers -= 1;
+
+          await requestCleanup();
+        };
+      },
+    });
+
     const onFinish = () => {
-      void cleanup();
+      void requestCleanup();
     };
 
     const onClose = () => {
       disconnected = true;
-
-      if (!processing) {
-        void cleanup();
-      }
+      void requestCleanup();
     };
 
     res.once("finish", onFinish);
@@ -101,7 +131,8 @@ function createUploadMiddleware(kind: MediaUploadKind): RequestHandler {
 
     try {
       if (disconnected) {
-        await cleanup();
+        processing = false;
+        await requestCleanup();
         return;
       }
 
@@ -117,16 +148,15 @@ function createUploadMiddleware(kind: MediaUploadKind): RequestHandler {
 
       await validateFileContent(req.file, kind);
       processing = false;
-
-      if (disconnected) {
-        await cleanup();
+      if (disconnected || cleanupRequested) {
+        await requestCleanup();
         return;
       }
 
       next();
     } catch (error) {
       processing = false;
-      await cleanup();
+      await requestCleanup();
 
       if (!disconnected) {
         next(normalizeUploadError(error));
@@ -135,5 +165,20 @@ function createUploadMiddleware(kind: MediaUploadKind): RequestHandler {
   };
 }
 
+interface UploadLifecycle {
+  acquire: () => () => Promise<void>;
+}
+
+const uploadLifecycles = new WeakMap<Request, UploadLifecycle>();
+
 export const uploadThumbnail = createUploadMiddleware("image");
 export const uploadLectureVideo = createUploadMiddleware("video");
+
+export function acquireUploadFile(req: Request): () => Promise<void> {
+  const lifecycle = uploadLifecycles.get(req);
+  if (!lifecycle) {
+    throw AppError.internal(new Error("Upload lifecycle is unavailable."));
+  }
+
+  return lifecycle.acquire();
+}

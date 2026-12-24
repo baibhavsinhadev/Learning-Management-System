@@ -88,6 +88,16 @@ export const COURSE_MESSAGES = {
 
   INSTRUCTOR_DETAIL_SUCCESS:
     "Instructor course details retrieved successfully.",
+
+  THUMBNAIL_UPLOAD_SUCCESS: "Course thumbnail uploaded successfully.",
+  THUMBNAIL_DELETE_SUCCESS: "Course thumbnail removed successfully.",
+  THUMBNAIL_NOT_FOUND: "Course thumbnail not found.",
+
+  THUMBNAIL_UPDATE_CONFLICT:
+    "The course thumbnail has changed. Please try again.",
+
+  PUBLISHED_THUMBNAIL_DELETE_FORBIDDEN:
+    "Published courses must have a thumbnail.",
 } as const;
 
 export const COURSE_PUBLIC_LECTURE_FIELDS = [

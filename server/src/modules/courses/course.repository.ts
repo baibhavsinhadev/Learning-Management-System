@@ -1,4 +1,9 @@
-import { isObjectIdOrHexString, Types, type PipelineStage } from "mongoose";
+import {
+  isObjectIdOrHexString,
+  Types,
+  type PipelineStage,
+  type QueryFilter,
+} from "mongoose";
 
 import { USER_ROLES } from "#app/constants/roles.constants";
 
@@ -29,6 +34,8 @@ import type {
   UpdateCourseBody,
   CourseCategoryDTO,
   CourseCategoriesDTO,
+  ICourse,
+  UpdateCourseThumbnailOptions,
 } from "./course.types.js";
 
 import {
@@ -317,4 +324,42 @@ export async function findInstructorCourses(
     courses: result?.courses ?? [],
     total: result?.metadata[0]?.total ?? 0,
   };
+}
+
+export async function updateOwnedCourseThumbnail(
+  options: UpdateCourseThumbnailOptions,
+): Promise<CourseSummarySource | null> {
+  const { courseId, instructorId, expectedPublicId, thumbnail } = options;
+
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId)
+  ) {
+    return null;
+  }
+
+  const filter: QueryFilter<ICourse> = {
+    _id: courseId,
+    instructor: instructorId,
+  };
+
+  if (expectedPublicId === null) {
+    filter.thumbnail = null;
+  } else {
+    filter["thumbnail.publicId"] = expectedPublicId;
+  }
+
+  // Published courses must retain a thumbnail.
+  if (thumbnail === null) {
+    filter.status = COURSE_STATUSES.DRAFT;
+  }
+
+  return Course.findOneAndUpdate(
+    filter,
+    { $set: { thumbnail } },
+    { new: true, runValidators: true },
+  )
+    .select(COURSE_SUMMARY_FIELDS)
+    .lean<CourseSummarySource>()
+    .exec();
 }

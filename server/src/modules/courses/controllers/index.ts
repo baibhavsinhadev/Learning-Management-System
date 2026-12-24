@@ -9,6 +9,10 @@ import getInstructorCoursesController from "#app/modules/courses/controllers/get
 
 import getInstructorCourseController from "#app/modules/courses/controllers/get-instructor-course.controller";
 
+import uploadThumbnailController from "#app/modules/courses/controllers/upload-thumbnail.controller";
+
+import deleteThumbnailController from "#app/modules/courses/controllers/delete-thumbnail.controller";
+
 export {
   createCourseController,
   updateCourseController,
@@ -18,4 +22,6 @@ export {
   getCategoriesController,
   getInstructorCoursesController,
   getInstructorCourseController,
+  uploadThumbnailController,
+  deleteThumbnailController,
 };

@@ -3,6 +3,9 @@ import { Router } from "express";
 import { requireAuth } from "#app/middlewares/auth.middleware";
 import { requireInstructor } from "#app/middlewares/role.middleware";
 import { requireJsonContentType } from "#app/middlewares/content-type.middleware";
+import { requireCourseOwnership } from "#app/middlewares/course-ownership.middleware";
+import { requireMultipartContentType } from "#app/middlewares/content-type.middleware";
+import { uploadThumbnail } from "#app/middlewares/upload.middleware";
 import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
 import { validate } from "#app/middlewares/validate.middleware";
 
@@ -15,6 +18,8 @@ import {
   getCategoriesController,
   getInstructorCoursesController,
   getInstructorCourseController,
+  uploadThumbnailController,
+  deleteThumbnailController,
 } from "#app/modules/courses/controllers/index";
 
 import {
@@ -77,6 +82,25 @@ router.delete(
   requireInstructor,
   validate({ params: courseParamsSchema }),
   deleteCourseController,
+);
+
+router.put(
+  "/:courseId/thumbnail",
+  requireAuth,
+  requireInstructor,
+  validate({ params: courseParamsSchema }),
+  requireCourseOwnership,
+  requireMultipartContentType,
+  uploadThumbnail,
+  uploadThumbnailController,
+);
+
+router.delete(
+  "/:courseId/thumbnail",
+  requireAuth,
+  requireInstructor,
+  validate({ params: courseParamsSchema }),
+  deleteThumbnailController,
 );
 
 export default router;

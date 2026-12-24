@@ -9,6 +9,9 @@ import getPublishedCourseCategories from "#app/modules/courses/services/get-cate
 import getInstructorCourses from "#app/modules/courses/services/get-instructor-courses.service";
 import getInstructorCourse from "#app/modules/courses/services/get-instructor-course.service";
 
+import uploadCourseThumbnail from "./upload-thumbnail.service.js";
+import deleteCourseThumbnail from "./delete-thumbnail.service.js";
+
 export {
   createInstructorCourse,
   updateInstructorCourse,
@@ -18,4 +21,6 @@ export {
   getPublishedCourseCategories,
   getInstructorCourses,
   getInstructorCourse,
+  uploadCourseThumbnail,
+  deleteCourseThumbnail,
 };
