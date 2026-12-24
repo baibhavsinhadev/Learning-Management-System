@@ -1,8 +1,12 @@
 import type { z } from "zod";
 
 import type { UserDTO } from "#app/modules/users/user.types";
-import type registerSchema from "#app/modules/auth/validation/register.validation";
-import type loginSchema from "#app/modules/auth/validation/login.validation";
+
+import {
+  loginSchema,
+  registerSchema,
+  sessionParamsSchema,
+} from "#app/modules/auth/validation/index";
 
 export type RegisterInput = z.output<typeof registerSchema>;
 export type RegisterResponse = UserDTO;
@@ -52,3 +56,5 @@ export interface AuthenticationContext {
   readonly sessionId: string;
   readonly user: Readonly<UserDTO>;
 }
+
+export type SessionParams = z.output<typeof sessionParamsSchema>;

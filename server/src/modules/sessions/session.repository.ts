@@ -6,6 +6,7 @@ import type {
   CreateSessionInput,
   ISession,
   SessionAuthenticationSource,
+  SessionListSource,
 } from "#app/modules/sessions/session.types";
 
 import type { SessionRevocationReason } from "#app/modules/sessions/session.constants";
@@ -89,3 +90,89 @@ export async function findSessionForAuthentication(
     .lean<SessionAuthenticationSource>()
     .exec();
 }
+
+export async function findActiveSessionsByUserId(
+  userId: string,
+): Promise<SessionListSource[]> {
+  if (!mongoose.isObjectIdOrHexString(userId)) {
+    return [];
+  }
+
+  return Session.find({
+    userId,
+    revokedAt: null,
+    expiresAt: mongoose.trusted({
+      $gt: new Date(),
+    }),
+  })
+    .select("_id created_at lastUsedAt expiresAt")
+    .sort({
+      lastUsedAt: -1,
+      created_at: -1,
+      _id: -1,
+    })
+    .lean<SessionListSource[]>()
+    .exec();
+}
+
+export async function revokeOwnedSession(
+  sessionId: string,
+  userId: string,
+): Promise<boolean> {
+  if (
+    !mongoose.isObjectIdOrHexString(sessionId) ||
+    !mongoose.isObjectIdOrHexString(userId)
+  ) {
+    return false;
+  }
+
+  const result = await Session.updateOne(
+    {
+      _id: sessionId,
+      userId,
+      revokedAt: null,
+      expiresAt: mongoose.trusted({
+        $gt: new Date(),
+      }),
+    },
+    {
+      $set: {
+        revokedAt: new Date(),
+        revocationReason: "logout",
+      },
+    },
+    {
+      runValidators: true,
+    },
+  ).exec();
+
+  return result.modifiedCount === 1;
+}
+
+export async function revokeAllUserSessions(userId: string): Promise<number> {
+  if (!mongoose.isObjectIdOrHexString(userId)) {
+    return 0;
+  }
+
+  const result = await Session.updateMany(
+    {
+      userId,
+      revokedAt: null,
+      expiresAt: mongoose.trusted({
+        $gt: new Date(),
+      }),
+    },
+    {
+      $set: {
+        revokedAt: new Date(),
+        revocationReason: "logout",
+      },
+    },
+    {
+      runValidators: true,
+    },
+  ).exec();
+
+  return result.modifiedCount;
+}
+

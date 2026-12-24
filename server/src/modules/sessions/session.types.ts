@@ -31,3 +31,20 @@ export type SessionAuthenticationSource = Pick<
   ISession,
   "_id" | "userId" | "expiresAt" | "revokedAt"
 >;
+
+export type SessionListSource = Pick<
+  ISession,
+  "_id" | "created_at" | "lastUsedAt" | "expiresAt"
+>;
+
+export interface SessionDTO {
+  _id: string;
+  created_at: string;
+  lastUsedAt: string | null;
+  expiresAt: string;
+  isCurrent: boolean;
+}
+
+export interface LogoutAllResponse {
+  revokedCount: number;
+}

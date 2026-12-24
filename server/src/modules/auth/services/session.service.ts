@@ -1,10 +1,16 @@
 import mongoose from "#app/config/mongoose";
 
 import { env } from "#app/config/env";
+
+import { AppError } from "#app/lib/app-error";
 import { getLogger } from "#app/lib/request-context";
 
 import type { UserDTO } from "#app/modules/users/user.types";
+
 import type { AuthenticationResult } from "#app/modules/auth/auth.types";
+
+import type { SessionDTO } from "#app/modules/sessions/session.types";
+import { toSessionDTO } from "#app/modules/sessions/session.mapper";
 
 import {
   signAccessToken,
@@ -12,9 +18,13 @@ import {
   hashToken,
 } from "#app/modules/auth/utils/token";
 
-import { createSession } from "#app/modules/sessions/session.repository";
+import {
+  createSession,
+  findActiveSessionsByUserId,
+  revokeOwnedSession,
+} from "#app/modules/sessions/session.repository";
 
-async function createAuthenticationSession(
+export async function createAuthenticationSession(
   user: UserDTO,
 ): Promise<AuthenticationResult> {
   const sessionId = new mongoose.Types.ObjectId();
@@ -60,4 +70,31 @@ async function createAuthenticationSession(
   };
 }
 
-export default createAuthenticationSession;
+export async function getSessions(
+  userId: string,
+  currentSessionId: string,
+): Promise<SessionDTO[]> {
+  const sessions = await findActiveSessionsByUserId(userId);
+
+  return sessions.map((session) => toSessionDTO(session, currentSessionId));
+}
+
+export async function revokeUserSession(
+  userId: string,
+  sessionId: string,
+): Promise<void> {
+  const revoked = await revokeOwnedSession(sessionId, userId);
+
+  if (!revoked) {
+    throw AppError.notFound("Active authentication session not found.");
+  }
+
+  getLogger().info(
+    {
+      event: "auth.session.revoked",
+      userId,
+      sessionId,
+    },
+    "Authentication session revoked.",
+  );
+}
