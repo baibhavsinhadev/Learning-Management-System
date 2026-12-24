@@ -27,4 +27,9 @@ export const LECTURE_MESSAGES = {
   MEDIA_NOT_AVAILABLE: "Lecture media is not available.",
 
   UPDATE_CONFLICT: "The curriculum has changed. Please try again.",
+
+  INVALID_MEDIA: "Invalid lecture media metadata.",
+
+  CREATION_CONFLICT:
+    "Unable to add the lecture because the curriculum has changed.",
 } as const;

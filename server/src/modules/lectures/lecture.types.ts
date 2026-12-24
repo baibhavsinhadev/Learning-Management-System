@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { Types } from "mongoose";
 
 import type {
   CourseMedia,
@@ -33,4 +34,15 @@ export interface LectureMutationResult {
   lectures: InstructorLectureDTO[];
   lectureCount: number;
   totalDurationSeconds: number;
+}
+
+export interface AppendLectureOptions {
+  courseId: string;
+  instructorId: string;
+  lecture: ICourseLecture;
+}
+
+export interface LectureCurriculumSource {
+  _id: Types.ObjectId;
+  lectures: ICourseLecture[];
 }
