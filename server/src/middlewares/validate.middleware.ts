@@ -7,7 +7,9 @@ import type {
 
 export function validate(schemas: RequestValidationSchema): RequestHandler {
   return async (req, res, next) => {
-    const validated: ValidatedRequestData = {};
+    const validated: ValidatedRequestData = {
+      ...res.locals.validated,
+    };
 
     if (schemas.body) {
       validated.body = await schemas.body.parseAsync(req.body);

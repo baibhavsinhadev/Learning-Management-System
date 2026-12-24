@@ -35,11 +35,37 @@ export const MEDIA_VIDEO_MIME_TYPES = [
 export const MEDIA_MESSAGES = {
   IMAGE_UPLOAD_SUCCESS: "Image uploaded successfully.",
   VIDEO_UPLOAD_SUCCESS: "Video uploaded successfully.",
+
   UPLOAD_FAILED: "Unable to upload media.",
   DELETE_FAILED: "Unable to delete media.",
+
   INVALID_IMAGE: "Unsupported image file.",
   INVALID_VIDEO: "Unsupported video file.",
   INVALID_DURATION: "Invalid video duration.",
+
   FILE_REQUIRED: "A media file is required.",
   FILE_TOO_LARGE: "The uploaded file exceeds the allowed size.",
+
+  INVALID_FILE_CONTENT: "The uploaded file content is invalid.",
+  UNEXPECTED_FILE: "An unexpected file was provided.",
+
+  INVALID_MULTIPART: "Invalid multipart form data.",
+  INVALID_BOOLEAN: "Free preview must be true or false.",
+
+  TEMP_STORAGE_FAILED: "Unable to prepare temporary upload storage.",
 } as const;
+
+export const MEDIA_UPLOAD_FIELDS = {
+  THUMBNAIL: "thumbnail",
+  VIDEO: "video",
+} as const;
+
+export const MEDIA_UPLOAD_LIMITS = {
+  MAX_FILES: 1,
+  MAX_FIELDS: 5,
+  MAX_FIELD_SIZE: 16 * 1024,
+  MAX_FIELD_NAME_SIZE: 100,
+  MAX_PARTS: 6,
+} as const;
+
+export const MEDIA_TEMP_DIRECTORY_PREFIX = "greatskills-upload-";

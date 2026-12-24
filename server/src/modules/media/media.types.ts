@@ -34,3 +34,12 @@ export interface DeleteMediaInput {
   resourceType: MediaResourceType;
   deliveryType: MediaDeliveryType;
 }
+
+export type MediaUploadKind = "image" | "video";
+
+export interface MediaUploadOptions {
+  fieldName: string;
+  kind: MediaUploadKind;
+  maxFileSize: number;
+  allowedMimeTypes: readonly string[];
+}

@@ -21,3 +21,23 @@ export const requireJsonContentType: RequestHandler = (req, _res, next) => {
 
   next();
 };
+
+export const requireMultipartContentType: RequestHandler = (
+  req,
+  _res,
+  next,
+) => {
+  if (!req.is("multipart/form-data")) {
+    next(
+      new AppError({
+        statusCode: HTTP_STATUS.UNSUPPORTED_MEDIA_TYPE,
+        code: ERROR_CODES.UNSUPPORTED_MEDIA_TYPE,
+        message: "Content-Type must be multipart/form-data.",
+      }),
+    );
+
+    return;
+  }
+
+  next();
+};
