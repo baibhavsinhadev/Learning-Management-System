@@ -13,6 +13,7 @@ import {
 import { logger, closeLogger } from "#app/lib/logger";
 import { getErrorDiagnostics } from "#app/utils/error-diagnostics";
 import { User } from "#app/modules/users/user.model";
+import { initializePasswordUtilities } from "#app/modules/auth/utils/password";
 
 const server = createServer(
   {
@@ -126,8 +127,8 @@ async function startServer(): Promise<void> {
   );
 
   registerDatabaseEvents();
-  await connectDatabase();
 
+  await connectDatabase();
   logger.debug(
     {
       event: "database.models.initializing",
@@ -136,12 +137,19 @@ async function startServer(): Promise<void> {
   );
 
   await User.init();
-
   logger.debug(
     {
       event: "database.models.initialized",
     },
     "Database models initialized successfully.",
+  );
+
+  await initializePasswordUtilities();
+  logger.debug(
+    {
+      event: "auth.password.initialized",
+    },
+    "Password utilities initialized successfully.",
   );
 
   if (isShuttingDown) return;

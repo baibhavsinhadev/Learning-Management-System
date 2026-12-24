@@ -1,11 +1,23 @@
 import { Router } from "express";
 
-import { registerController } from "#app/modules/auth/controllers/index";
-import { registerSchema } from "./auth.validation.js";
+import {
+  loginController,
+  registerController,
+} from "#app/modules/auth/controllers/index";
+
 import { requireJsonContentType } from "#app/middlewares/content-type.middleware";
-import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
-import { registrationRateLimiter } from "#app/middlewares/rate-limit.middleware";
 import { validate } from "#app/middlewares/validate.middleware";
+import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
+
+import {
+  loginRateLimiter,
+  registrationRateLimiter,
+} from "#app/middlewares/rate-limit.middleware";
+
+import {
+  loginSchema,
+  registerSchema,
+} from "#app/modules/auth/validation/index";
 
 const router = Router();
 
@@ -15,10 +27,18 @@ router.post(
   "/register",
   registrationRateLimiter,
   requireJsonContentType,
-  validate({
-    body: registerSchema,
-  }),
+  validate({ body: registerSchema }),
   registerController,
+);
+
+router.post(
+  "/login",
+  loginRateLimiter,
+  requireJsonContentType,
+  validate({
+    body: loginSchema,
+  }),
+  loginController,
 );
 
 export default router;

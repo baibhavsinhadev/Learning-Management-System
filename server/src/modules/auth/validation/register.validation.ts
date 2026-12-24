@@ -5,7 +5,7 @@ import { REGISTRATION_ROLES } from "#app/constants/roles.constants";
 import { USER_LIMITS } from "#app/modules/users/user.constants";
 import { normalizeEmail } from "#app/modules/users/user.repository";
 
-export const registerSchema = z.strictObject({
+const registerSchema = z.strictObject({
   name: z
     .string()
     .trim()
@@ -45,3 +45,5 @@ export const registerSchema = z.strictObject({
     error: "Role must be student or instructor.",
   }),
 });
+
+export default registerSchema;

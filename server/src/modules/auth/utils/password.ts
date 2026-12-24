@@ -1,5 +1,7 @@
 import bcrypt from "bcrypt";
 
+import { randomBytes } from "node:crypto";
+
 import { env } from "#app/config/env";
 
 import { ERROR_CODES } from "#app/constants/error.constants";
@@ -46,4 +48,26 @@ export async function verifyPassword(
 
 export function needsPasswordRehash(hashedPassword: string): boolean {
   return bcrypt.getRounds(hashedPassword) < env.BCRYPT_SALT_ROUNDS;
+}
+
+let dummyPasswordHashPromise: Promise<string> | undefined;
+function getDummyPasswordHash(): Promise<string> {
+  dummyPasswordHashPromise ??= bcrypt
+    .hash(randomBytes(32).toString("hex"), env.BCRYPT_SALT_ROUNDS)
+    .catch((error: unknown) => {
+      dummyPasswordHashPromise = undefined;
+      throw error;
+    });
+
+  return dummyPasswordHashPromise;
+}
+
+export async function initializePasswordUtilities(): Promise<void> {
+  await getDummyPasswordHash();
+}
+
+export async function verifyDummyPassword(password: string): Promise<void> {
+  const dummyPasswordHash = await getDummyPasswordHash();
+
+  await verifyPassword(password, dummyPasswordHash);
 }

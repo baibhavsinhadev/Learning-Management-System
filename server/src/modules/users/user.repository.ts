@@ -92,3 +92,42 @@ export async function updateLastLogin(userId: string): Promise<void> {
     },
   ).exec();
 }
+
+export async function recordSuccessfulLogin(
+  userId: string,
+  currentPasswordHash: string,
+  upgradedPasswordHash?: string,
+): Promise<UserAccountSource | null> {
+  if (!isObjectIdOrHexString(userId)) {
+    return null;
+  }
+
+  const updates: {
+    lastLoginAt: Date;
+    hashedPassword?: string;
+  } = {
+    lastLoginAt: new Date(),
+  };
+
+  if (upgradedPasswordHash !== undefined) {
+    updates.hashedPassword = upgradedPasswordHash;
+  }
+
+  return User.findOneAndUpdate(
+    {
+      _id: userId,
+      isActive: true,
+      hashedPassword: currentPasswordHash,
+    },
+    {
+      $set: updates,
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  )
+    .select(USER_ACCOUNT_FIELDS)
+    .lean<UserAccountSource>()
+    .exec();
+}
