@@ -11,8 +11,8 @@ import {
 } from "#app/config/database";
 
 import { logger, closeLogger } from "#app/lib/logger";
-
 import { getErrorDiagnostics } from "#app/utils/error-diagnostics";
+import { User } from "#app/modules/users/user.model";
 
 const server = createServer(
   {
@@ -128,6 +128,22 @@ async function startServer(): Promise<void> {
   registerDatabaseEvents();
   await connectDatabase();
 
+  logger.debug(
+    {
+      event: "database.models.initializing",
+    },
+    "Initializing database models.",
+  );
+
+  await User.init();
+
+  logger.debug(
+    {
+      event: "database.models.initialized",
+    },
+    "Database models initialized successfully.",
+  );
+
   if (isShuttingDown) return;
 
   await new Promise<void>((resolve, reject) => {
@@ -209,6 +225,13 @@ void startupPromise.catch((error: unknown) => {
     {
       event: "application.startup.failed",
       ...getErrorDiagnostics(error),
+
+      ...(env.NODE_ENV === "development" && error instanceof Error
+        ? {
+            errorMessage: error.message,
+            stack: error.stack,
+          }
+        : {}),
     },
     "Application startup failed.",
   );

@@ -9,6 +9,8 @@ import { AppError } from "#app/lib/app-error";
 
 import { sendSuccess } from "#app/utils/api-response";
 
+import authRouter from "#app/modules/auth/auth.routes";
+
 const router = Router();
 
 router.get("/", (_req, res) => {
@@ -54,5 +56,7 @@ router.get("/ready", (_req, res) => {
     },
   });
 });
+
+router.use("/auth", authRouter);
 
 export default router;

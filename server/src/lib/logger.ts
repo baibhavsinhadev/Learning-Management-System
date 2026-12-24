@@ -29,7 +29,10 @@ const loggerOptions: LoggerOptions = {
       "apiSecret",
 
       "*.password",
-      "*.passwordHash",
+      "hashedPassword",
+      "*.hashedPassword",
+      "req.body.hashedPassword",
+      "user.hashedPassword",
       "*.accessToken",
       "*.refreshToken",
       "*.token",

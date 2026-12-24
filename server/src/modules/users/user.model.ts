@@ -1,4 +1,4 @@
-import { Schema, model } from "mongoose";
+import mongoose from "#app/config/mongoose";
 
 import { USER_ROLES, USER_ROLE_VALUES } from "#app/constants/roles.constants";
 
@@ -9,6 +9,8 @@ import {
 } from "#app/modules/users/user.constants";
 
 import type { IUser } from "#app/modules/users/user.types";
+
+const { Schema, model } = mongoose;
 
 const userSchema = new Schema<IUser>(
   {
