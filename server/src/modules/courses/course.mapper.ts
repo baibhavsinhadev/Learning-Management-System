@@ -1,4 +1,12 @@
-import type { CourseSummaryDTO, CourseSummarySource } from "./course.types.js";
+import type {
+  CourseSummarySource,
+  CourseSummaryDTO,
+  CourseDetailSource,
+  CourseDetailDTO,
+  CourseInstructorDTO,
+  PublicLectureSource,
+  PublicLectureDTO,
+} from "./course.types.js";
 
 export function toCourseSummaryDTO(
   course: CourseSummarySource,
@@ -17,5 +25,38 @@ export function toCourseSummaryDTO(
     publishedAt: course.publishedAt?.toISOString() ?? null,
     created_at: course.created_at.toISOString(),
     updated_at: course.updated_at.toISOString(),
+  };
+}
+
+export function toPublicLectureDTO(
+  lecture: PublicLectureSource,
+): PublicLectureDTO {
+  return {
+    _id: lecture._id.toString(),
+    title: lecture.title,
+    durationSeconds: lecture.durationSeconds,
+    freePreview: lecture.freePreview,
+  };
+}
+
+export function toCourseDetailDTO(
+  course: CourseDetailSource,
+  instructor: CourseInstructorDTO,
+): CourseDetailDTO {
+  const lectures = course.lectures.map(toPublicLectureDTO);
+
+  const totalDurationSeconds = lectures.reduce(
+    (total, lecture) => total + lecture.durationSeconds,
+    0,
+  );
+
+  return {
+    ...toCourseSummaryDTO(course),
+
+    instructorName: instructor.name,
+
+    lectures,
+    lectureCount: lectures.length,
+    totalDurationSeconds,
   };
 }

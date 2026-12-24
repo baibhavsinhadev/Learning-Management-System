@@ -1,16 +1,28 @@
 import { isObjectIdOrHexString } from "mongoose";
 
-import { COURSE_STATUSES, COURSE_CURRENCY } from "./course.constants.js";
+import { USER_ROLES } from "#app/constants/roles.constants";
+
+import {
+  COURSE_STATUSES,
+  COURSE_CURRENCY,
+  COURSE_PUBLIC_LECTURE_FIELDS,
+} from "./course.constants.js";
+
 import { Course } from "./course.model.js";
 
+import mongoose from "#app/config/mongoose";
+
 import type {
+  CourseDetailSource,
   CourseDocument,
   CourseSummarySource,
   CreateCourseInput,
   UpdateCourseBody,
 } from "./course.types.js";
 
-import mongoose from "#app/config/mongoose";
+import type { IUser } from "#app/modules/users/user.types";
+
+import { User } from "../users/user.model.js";
 
 const COURSE_SUMMARY_FIELDS = [
   "_id",
@@ -132,4 +144,28 @@ export async function courseExistsById(courseId: string): Promise<boolean> {
 
   const course = await Course.exists({ _id: courseId });
   return course !== null;
+}
+
+export async function findPublicInstructorById(instructorId: string) {
+  if (!isObjectIdOrHexString(instructorId)) return null;
+
+  return User.findOne({
+    _id: instructorId,
+    role: USER_ROLES.INSTRUCTOR,
+    isActive: true,
+  })
+    .select("_id name")
+    .lean<Pick<IUser, "_id" | "name">>()
+    .exec();
+}
+
+export async function findPublishedCourseDetailsById(
+  courseId: string,
+): Promise<CourseDetailSource | null> {
+  if (!isObjectIdOrHexString(courseId)) return null;
+
+  return Course.findOne({ _id: courseId, status: COURSE_STATUSES.PUBLISHED })
+    .select(`${COURSE_SUMMARY_FIELDS} ${COURSE_PUBLIC_LECTURE_FIELDS}`)
+    .lean<CourseDetailSource>()
+    .exec();
 }

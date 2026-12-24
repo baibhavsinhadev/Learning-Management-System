@@ -81,4 +81,13 @@ export const COURSE_MESSAGES = {
   MEDIA_DELETE_FORBIDDEN: "Courses containing media cannot be deleted yet.",
 
   DELETION_CONFLICT: "The course has changed. Please try again.",
+
+  DETAIL_SUCCESS: "Course details retrieved successfully.",
 } as const;
+
+export const COURSE_PUBLIC_LECTURE_FIELDS = [
+  "lectures._id",
+  "lectures.title",
+  "lectures.durationSeconds",
+  "lectures.freePreview",
+].join(" ");

@@ -98,3 +98,31 @@ export type CreateCourseBody = z.output<typeof createCourseSchema>;
 export type UpdateCourseBody = z.output<typeof updateCourseSchema>;
 export type CourseParams = z.output<typeof courseParamsSchema>;
 export type CourseQuery = z.output<typeof courseQuerySchema>;
+
+export type PublicLectureSource = Pick<
+  ICourseLecture,
+  "_id" | "title" | "durationSeconds" | "freePreview"
+>;
+
+export interface PublicLectureDTO {
+  _id: string;
+  title: string;
+  durationSeconds: number;
+  freePreview: boolean;
+}
+
+export interface CourseInstructorDTO {
+  _id: string;
+  name: string;
+}
+
+export interface CourseDetailSource extends CourseSummarySource {
+  lectures: PublicLectureSource[];
+}
+
+export interface CourseDetailDTO extends CourseSummaryDTO {
+  instructorName: string;
+  lectures: PublicLectureDTO[];
+  lectureCount: number;
+  totalDurationSeconds: number;
+}
