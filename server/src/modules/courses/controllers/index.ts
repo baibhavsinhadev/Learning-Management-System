@@ -5,6 +5,10 @@ import getCourseController from "#app/modules/courses/controllers/get-course.con
 import getCoursesController from "#app/modules/courses/controllers/get-courses.controller";
 import getCategoriesController from "#app/modules/courses/controllers/get-categories.controller";
 
+import getInstructorCoursesController from "#app/modules/courses/controllers/get-instructor-courses.controller";
+
+import getInstructorCourseController from "#app/modules/courses/controllers/get-instructor-course.controller";
+
 export {
   createCourseController,
   updateCourseController,
@@ -12,4 +16,6 @@ export {
   getCourseController,
   getCoursesController,
   getCategoriesController,
+  getInstructorCoursesController,
+  getInstructorCourseController,
 };

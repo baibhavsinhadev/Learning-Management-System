@@ -84,6 +84,10 @@ export const COURSE_MESSAGES = {
   DETAIL_SUCCESS: "Course details retrieved successfully.",
   CATALOG_SUCCESS: "Courses retrieved successfully.",
   CATEGORIES_SUCCESS: "Course categories retrieved successfully.",
+  INSTRUCTOR_CATALOG_SUCCESS: "Instructor courses retrieved successfully.",
+
+  INSTRUCTOR_DETAIL_SUCCESS:
+    "Instructor course details retrieved successfully.",
 } as const;
 
 export const COURSE_PUBLIC_LECTURE_FIELDS = [

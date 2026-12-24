@@ -1,16 +1,11 @@
-import { isObjectIdOrHexString, type PipelineStage } from "mongoose";
-
-import { escapeRegex } from "#app/utils/escape-regex";
+import { isObjectIdOrHexString, Types, type PipelineStage } from "mongoose";
 
 import { USER_ROLES } from "#app/constants/roles.constants";
-
-import { USER_COLLECTION } from "#app/modules/users/user.constants";
 
 import {
   COURSE_STATUSES,
   COURSE_CURRENCY,
   COURSE_PUBLIC_LECTURE_FIELDS,
-  COURSE_SORT_OPTIONS,
 } from "./course.constants.js";
 
 import { Course } from "./course.model.js";
@@ -27,6 +22,9 @@ import type {
   CreateCourseInput,
   CourseCatalogOptions,
   CourseCatalogResult,
+  InstructorCourseListOptions,
+  InstructorCourseListResult,
+  InstructorCourseListSource,
   CourseCatalogSource,
   UpdateCourseBody,
   CourseCategoryDTO,
@@ -255,4 +253,68 @@ export async function findPublishedCourseCategories(): Promise<CourseCategoriesD
   const total = categories.reduce((sum, category) => sum + category.count, 0);
 
   return { categories, total };
+}
+
+export async function findInstructorCourses(
+  options: InstructorCourseListOptions,
+): Promise<InstructorCourseListResult> {
+  const { instructorId, skip, limit, status } = options;
+
+  if (!isObjectIdOrHexString(instructorId)) {
+    return { courses: [], total: 0 };
+  }
+
+  const match: PipelineStage.Match["$match"] = {
+    instructor: new Types.ObjectId(instructorId),
+  };
+
+  if (status !== undefined) {
+    match.status = status;
+  }
+
+  const pipeline: PipelineStage[] = [
+    { $match: match },
+    { $sort: { updated_at: -1, _id: -1 } },
+
+    {
+      $facet: {
+        courses: [
+          { $skip: skip },
+          { $limit: limit },
+
+          {
+            $project: {
+              _id: 1,
+              title: 1,
+              description: 1,
+              category: 1,
+              level: 1,
+              price: 1,
+              currency: 1,
+              thumbnail: 1,
+              instructor: 1,
+              status: 1,
+              publishedAt: 1,
+              created_at: 1,
+              updated_at: 1,
+              lectureCount: { $size: { $ifNull: ["$lectures", []] } },
+              totalDurationSeconds: { $sum: "$lectures.durationSeconds" },
+            },
+          },
+        ],
+
+        metadata: [{ $count: "total" }],
+      },
+    },
+  ];
+
+  const [result] = await Course.aggregate<{
+    courses: InstructorCourseListSource[];
+    metadata: Array<{ total: number }>;
+  }>(pipeline).exec();
+
+  return {
+    courses: result?.courses ?? [],
+    total: result?.metadata[0]?.total ?? 0,
+  };
 }

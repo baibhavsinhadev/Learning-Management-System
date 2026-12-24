@@ -14,6 +14,7 @@ import {
   courseParamsSchema,
   courseQuerySchema,
   coursePaginationSchema,
+  instructorCourseQuerySchema,
 } from "#app/modules/courses/validation/index";
 
 export type CourseLevel = (typeof COURSE_LEVEL_VALUES)[number];
@@ -163,4 +164,40 @@ export interface CourseCategoryDTO {
 export interface CourseCategoriesDTO {
   categories: CourseCategoryDTO[];
   total: number;
+}
+
+export type InstructorCourseQuery = z.output<
+  typeof instructorCourseQuerySchema
+>;
+
+export interface InstructorCourseListOptions {
+  instructorId: string;
+  skip: number;
+  limit: number;
+  status?: CourseStatus;
+}
+
+export interface InstructorCourseListSource extends CourseSummarySource {
+  lectureCount: number;
+  totalDurationSeconds: number;
+}
+
+export interface InstructorCourseListDTO extends CourseSummaryDTO {
+  lectureCount: number;
+  totalDurationSeconds: number;
+}
+
+export interface InstructorCourseListResult {
+  courses: InstructorCourseListSource[];
+  total: number;
+}
+
+export interface InstructorLectureDTO extends PublicLectureDTO {
+  videoUrl: string | null;
+}
+
+export interface InstructorCourseDetailDTO extends CourseSummaryDTO {
+  lectures: InstructorLectureDTO[];
+  lectureCount: number;
+  totalDurationSeconds: number;
 }

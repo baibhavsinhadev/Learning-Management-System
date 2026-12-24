@@ -244,4 +244,10 @@ courseSchema.index(
   { name: "courses_status_title" },
 );
 
+// Status filtering
+courseSchema.index(
+  { instructor: 1, status: 1, updated_at: -1, _id: -1 },
+  { name: "courses_instructor_status_updated" },
+);
+
 export const Course = model<ICourse>(COURSE_MODEL_NAME, courseSchema);

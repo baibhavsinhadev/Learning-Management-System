@@ -1,9 +1,13 @@
 import createInstructorCourse from "#app/modules/courses/services/create-course.service";
 import updateInstructorCourse from "#app/modules/courses/services/update-course.service";
 import deleteInstructorCourse from "#app/modules/courses/services/delete-course.service";
+
 import getPublishedCourseDetails from "#app/modules/courses/services/get-course.service";
 import getPublishedCourses from "#app/modules/courses/services/get-courses.service";
 import getPublishedCourseCategories from "#app/modules/courses/services/get-categories.service";
+
+import getInstructorCourses from "#app/modules/courses/services/get-instructor-courses.service";
+import getInstructorCourse from "#app/modules/courses/services/get-instructor-course.service";
 
 export {
   createInstructorCourse,
@@ -12,4 +16,6 @@ export {
   getPublishedCourseDetails,
   getPublishedCourses,
   getPublishedCourseCategories,
+  getInstructorCourses,
+  getInstructorCourse,
 };

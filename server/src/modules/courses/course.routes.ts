@@ -8,30 +8,50 @@ import { validate } from "#app/middlewares/validate.middleware";
 
 import {
   createCourseController,
+  updateCourseController,
   deleteCourseController,
-  getCategoriesController,
   getCourseController,
   getCoursesController,
-  updateCourseController,
+  getCategoriesController,
+  getInstructorCoursesController,
+  getInstructorCourseController,
 } from "#app/modules/courses/controllers/index";
 
 import {
-  courseParamsSchema,
-  courseQuerySchema,
   createCourseSchema,
   updateCourseSchema,
+  courseParamsSchema,
+  courseQuerySchema,
+  instructorCourseQuerySchema,
 } from "#app/modules/courses/validation/index";
 
 const router = Router();
 router.use(noCacheMiddleware);
 
+router.get("/", validate({ query: courseQuerySchema }), getCoursesController);
+router.get("/categories", getCategoriesController);
+
 router.get(
-  "/",
-  validate({ query: courseQuerySchema }),
-  getCoursesController,
+  "/instructor",
+  requireAuth,
+  requireInstructor,
+  validate({ query: instructorCourseQuerySchema }),
+  getInstructorCoursesController,
 );
 
-router.get("/categories", getCategoriesController);
+router.get(
+  "/instructor/:courseId",
+  requireAuth,
+  requireInstructor,
+  validate({ params: courseParamsSchema }),
+  getInstructorCourseController,
+);
+
+router.get(
+  "/:courseId",
+  validate({ params: courseParamsSchema }),
+  getCourseController,
+);
 
 router.post(
   "/",
@@ -57,12 +77,6 @@ router.delete(
   requireInstructor,
   validate({ params: courseParamsSchema }),
   deleteCourseController,
-);
-
-router.get(
-  "/:courseId",
-  validate({ params: courseParamsSchema }),
-  getCourseController,
 );
 
 export default router;
