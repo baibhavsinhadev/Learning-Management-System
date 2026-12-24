@@ -15,7 +15,7 @@ export interface AuthContextType {
   closeAuthModal: () => void;
 
   login: (user: User) => void;
-  logout: () => Promise<void>;
+  logout: (scope?: "current" | "all") => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);

@@ -14,6 +14,7 @@ import CourseBasics from "./components/course-basics";
 import CurriculumEditor from "./components/curriculum-editor";
 import EditorHeader from "./components/editor-header";
 import ThumbnailUpload from "./components/thumbnail-upload";
+import CourseEditorSkeleton from "./components/course-editor-skeleton.tsx";
 
 const INITIAL_FORM: CourseFormValues = {
   title: "",
@@ -244,7 +245,7 @@ export default function CourseEditorPage() {
   };
 
   if (isAuthLoading || loading) {
-    return <div>Loading course editor...</div>;
+    return <CourseEditorSkeleton />;
   }
 
   if (!user || (user.role !== "instructor" && user.role !== "admin")) {

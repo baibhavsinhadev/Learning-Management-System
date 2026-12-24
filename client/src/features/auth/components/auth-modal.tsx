@@ -12,6 +12,7 @@ import type { AuthErrors, AuthFields } from "@/types";
 
 import { authService } from "../services/auth.service";
 import { toast } from "sonner";
+import { ApiError } from "@/lib/api-client";
 
 import FloatingInput from "@/components/ui/floating-input";
 import ROLE_OPTIONS from "@/data/auth";
@@ -100,9 +101,25 @@ export default function AuthModal() {
         authMode === "register"
           ? await authService.register({ name, email, password, role })
           : await authService.login({ email, password });
+      setPassword("");
       login(authenticatedUser);
-    } catch {
-      toast.error("Unable to authenticate");
+      toast.success(
+        authMode === "register"
+          ? "Account created successfully."
+          : "Signed in successfully.",
+      );
+    } catch (error) {
+      if (error instanceof ApiError) {
+        const fields: AuthErrors = {};
+        for (const field of ["name", "email", "password"] as const) {
+          const message = error.errors?.[field]?.[0];
+          if (message) fields[field] = message;
+        }
+        setErrors(fields);
+      }
+      toast.error(
+        error instanceof Error ? error.message : "Unable to authenticate",
+      );
     } finally {
       setIsLoading(false);
     }

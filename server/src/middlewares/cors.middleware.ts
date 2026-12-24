@@ -13,9 +13,10 @@ export const corsMiddleware = cors({
   },
 
   credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token"],
 
-  allowedHeaders: [
+  exposedHeaders: [
     "X-Request-ID",
     "RateLimit",
     "RateLimit-Policy",

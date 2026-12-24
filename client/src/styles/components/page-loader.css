@@ -1,0 +1,64 @@
+/* --- Universal Page Loader --- */
+
+.page-loader {
+  @apply relative flex min-h-dvh w-full items-center justify-center bg-white px-4;
+}
+
+.page-loader-fullscreen {
+  @apply fixed inset-0 z-9999 h-dvh w-full overflow-hidden overscroll-none bg-white;
+}
+
+.page-loader-content {
+  @apply flex flex-col items-center justify-center gap-2.5 text-center;
+}
+
+/* --- Spinner --- */
+
+.page-loader-spinner {
+  @apply relative mb-2 flex size-16 items-center justify-center;
+}
+
+.page-loader-ring {
+  @apply absolute inset-0 rounded-full border-[3px] border-indigo-100 border-t-primary;
+
+  animation: page-loader-spin 0.85s linear infinite;
+}
+
+.page-loader-logo {
+  @apply flex size-11 items-center justify-center rounded-full bg-indigo-50;
+}
+
+/* --- Typography --- */
+
+.page-loader-brand {
+  @apply text-xl font-semibold tracking-tight text-secondary;
+}
+
+.page-loader-message {
+  @apply text-xs font-medium text-zinc-500;
+
+  animation: page-loader-pulse 1.5s ease-in-out infinite;
+}
+
+/* --- Animations --- */
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes page-loader-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* --- Accessibility --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader-ring,
+  .page-loader-message {
+    animation: none;
+  }
+}

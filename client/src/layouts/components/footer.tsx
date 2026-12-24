@@ -35,7 +35,11 @@ export default function Footer() {
                 <h3 className="footer-link-heading">{type}</h3>
 
                 {links.map(({ label, href }) => (
-                  <Link key={href} to={href} className="footer-link">
+                  <Link
+                    key={`${label}-${href}`}
+                    to={href}
+                    className="footer-link"
+                  >
                     {label}
                   </Link>
                 ))}
@@ -52,7 +56,7 @@ export default function Footer() {
 
           <nav aria-label="Legal navigation" className="footer-legal-links">
             {LEGAL_LINKS.map(({ label, href }) => (
-              <Link key={href} to={href} className="footer-link">
+              <Link key={`${label}-${href}`} to={href} className="footer-link">
                 {label}
               </Link>
             ))}

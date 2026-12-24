@@ -3,6 +3,9 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { authService } from "@/features/auth/services/auth.service";
 
+import { subscribeAuth } from "@/lib/api-client";
+import { toast } from "sonner";
+
 import { AuthContext } from "./auth-context";
 
 interface AuthProviderProps {
@@ -17,23 +20,33 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
   useEffect(() => {
     let active = true;
+    const unsubscribe = subscribeAuth(setUser);
     void authService
       .getCurrentUser()
       .then((currentUser) => {
         if (active) setUser(currentUser);
       })
-      .catch(() => {
-        if (active) setUser(null);
+      .catch((error: unknown) => {
+        if (active) {
+          setUser(null);
+          toast.error(
+            error instanceof Error
+              ? error.message
+              : "Unable to restore session.",
+          );
+        }
       })
       .finally(() => {
         if (active) setIsAuthLoading(false);
       });
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
 
   const openAuthModal = (mode: AuthMode = "login") => {
+    if (isAuthLoading) return;
     setAuthMode(mode);
     setIsAuthModalOpen(true);
   };
@@ -47,10 +60,18 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     closeAuthModal();
   };
 
-  const logout = async () => {
-    await authService.logout();
+  const logout = async (
+    scope: "current" | "all" = "current",
+  ): Promise<void> => {
+    await authService.logout(scope);
+
     setUser(null);
-    closeAuthModal();
+
+    toast.success(
+      scope === "all"
+        ? "Signed out of all devices successfully."
+        : "Signed out successfully.",
+    );
   };
 
   const value = {
