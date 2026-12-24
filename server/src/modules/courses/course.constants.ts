@@ -68,3 +68,8 @@ export const COURSE_QUERY_LIMITS = {
   MAX_PAGE: 10_000,
   MAX_LIMIT: 100,
 } as const;
+
+export const COURSE_MESSAGES = {
+  CREATION_SUCCESS: "Course created successfully.",
+  NOT_FOUND: "Course not found.",
+} as const;

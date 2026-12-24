@@ -10,6 +10,7 @@ import { AppError } from "#app/lib/app-error";
 import { sendSuccess } from "#app/utils/api-response";
 
 import authRouter from "#app/modules/auth/auth.routes";
+import courseRouter from "#app/modules/courses/course.routes";
 
 const router = Router();
 
@@ -58,5 +59,6 @@ router.get("/ready", (_req, res) => {
 });
 
 router.use("/auth", authRouter);
+router.use("/courses", courseRouter);
 
 export default router;
