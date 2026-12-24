@@ -25,7 +25,7 @@ async function verifyCourseModel(): Promise<void> {
   await course.validate();
 
   assert.equal(course.status, COURSE_STATUSES.DRAFT);
-  assert.equal(course.currency, "USD");
+  assert.equal(course.currency, COURSE_CURRENCY);
   assert.equal(course.thumbnail, null);
   assert.equal(course.lectures.length, 0);
 

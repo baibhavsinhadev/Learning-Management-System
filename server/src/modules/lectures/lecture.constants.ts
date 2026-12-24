@@ -1,0 +1,30 @@
+import { COURSE_LIMITS } from "../courses/course.constants.js";
+
+export const LECTURE_LIMITS = {
+  TITLE_MIN_LENGTH: 3,
+  TITLE_MAX_LENGTH: COURSE_LIMITS.LECTURE_TITLE_MAX_LENGTH,
+
+  DURATION_MIN_SECONDS: 1,
+  DURATION_MAX_SECONDS: 86400,
+
+  MAX_PER_COURSE: COURSE_LIMITS.MAX_LECTURES,
+} as const;
+
+export const LECTURE_MESSAGES = {
+  NOT_FOUND: "Lecture not found.",
+
+  CREATION_SUCCESS: "Lecture created successfully.",
+  UPDATE_SUCCESS: "Lecture updated successfully.",
+  DELETION_SUCCESS: "Lecture deleted successfully.",
+  REORDER_SUCCESS: "Lectures reordered successfully.",
+
+  LIMIT_REACHED: "The maximum number of lectures has been reached.",
+
+  INVALID_ORDER:
+    "The lecture order must contain every existing lecture exactly once.",
+
+  PREVIEW_NOT_AVAILABLE: "This lecture is not available for free preview.",
+  MEDIA_NOT_AVAILABLE: "Lecture media is not available.",
+
+  UPDATE_CONFLICT: "The curriculum has changed. Please try again.",
+} as const;

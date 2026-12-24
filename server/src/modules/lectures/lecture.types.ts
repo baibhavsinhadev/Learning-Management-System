@@ -1,0 +1,36 @@
+import type { z } from "zod";
+
+import type {
+  CourseMedia,
+  ICourseLecture,
+  PublicLectureDTO,
+  InstructorLectureDTO,
+} from "#app/modules/courses/course.types";
+
+import type {
+  createLectureSchema,
+  updateLectureSchema,
+  lectureParamsSchema,
+  reorderLecturesSchema,
+} from "./validation/index.js";
+
+export type { ICourseLecture, PublicLectureDTO, InstructorLectureDTO };
+
+export type CreateLectureBody = z.output<typeof createLectureSchema>;
+export type UpdateLectureBody = z.output<typeof updateLectureSchema>;
+export type LectureParams = z.output<typeof lectureParamsSchema>;
+export type ReorderLecturesBody = z.output<typeof reorderLecturesSchema>;
+
+export interface VerifiedLectureMedia {
+  video: CourseMedia;
+  durationSeconds: number;
+}
+
+export interface CreateLectureInput
+  extends CreateLectureBody, VerifiedLectureMedia {}
+
+export interface LectureMutationResult {
+  lectures: InstructorLectureDTO[];
+  lectureCount: number;
+  totalDurationSeconds: number;
+}

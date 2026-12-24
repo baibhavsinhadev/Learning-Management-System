@@ -1,6 +1,7 @@
 import mongoose from "#app/config/mongoose";
 
 import { USER_MODEL_NAME } from "#app/modules/users/user.constants";
+import { LECTURE_LIMITS } from "#app/modules/lectures/lecture.constants";
 
 import {
   COURSE_COLLECTION,
@@ -55,7 +56,8 @@ const lectureSchema = new Schema<ICourseLecture>(
       type: String,
       required: true,
       trim: true,
-      maxlength: COURSE_LIMITS.LECTURE_TITLE_MAX_LENGTH,
+      minlength: LECTURE_LIMITS.TITLE_MIN_LENGTH,
+      maxlength: LECTURE_LIMITS.TITLE_MAX_LENGTH,
     },
 
     video: {
@@ -66,10 +68,11 @@ const lectureSchema = new Schema<ICourseLecture>(
     durationSeconds: {
       type: Number,
       required: true,
-      min: 1,
+      min: LECTURE_LIMITS.DURATION_MIN_SECONDS,
+      max: LECTURE_LIMITS.DURATION_MAX_SECONDS,
       validate: {
         validator: Number.isSafeInteger,
-        message: "Lecture duration must be an integer.",
+        message: "Lecture duration must be a whole number of seconds.",
       },
     },
 
@@ -132,9 +135,9 @@ const courseSchema = new Schema<ICourse>(
 
     currency: {
       type: String,
-      enum: [COURSE_CURRENCY],
       required: true,
-      immutable: true,
+      enum: [COURSE_CURRENCY],
+      default: COURSE_CURRENCY,
     },
 
     thumbnail: {
