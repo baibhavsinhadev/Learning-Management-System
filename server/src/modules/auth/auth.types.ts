@@ -46,3 +46,9 @@ export interface AuthenticationResult {
   refreshToken: string;
   refreshExpiresAt: Date;
 }
+
+export interface AuthenticationContext {
+  readonly userId: string;
+  readonly sessionId: string;
+  readonly user: Readonly<UserDTO>;
+}

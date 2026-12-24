@@ -26,3 +26,8 @@ export interface CreateSessionInput {
   refreshTokenHash: string;
   expiresAt: Date;
 }
+
+export type SessionAuthenticationSource = Pick<
+  ISession,
+  "_id" | "userId" | "expiresAt" | "revokedAt"
+>;

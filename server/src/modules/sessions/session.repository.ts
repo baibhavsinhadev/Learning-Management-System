@@ -5,6 +5,7 @@ import { Session } from "#app/modules/sessions/session.model";
 import type {
   CreateSessionInput,
   ISession,
+  SessionAuthenticationSource,
 } from "#app/modules/sessions/session.types";
 
 import type { SessionRevocationReason } from "#app/modules/sessions/session.constants";
@@ -74,4 +75,17 @@ export async function revokeSession(
       runValidators: true,
     },
   ).exec();
+}
+
+export async function findSessionForAuthentication(
+  sessionId: string,
+): Promise<SessionAuthenticationSource | null> {
+  if (!mongoose.isObjectIdOrHexString(sessionId)) {
+    return null;
+  }
+
+  return Session.findById(sessionId)
+    .select("_id userId expiresAt revokedAt")
+    .lean<SessionAuthenticationSource>()
+    .exec();
 }

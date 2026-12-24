@@ -18,3 +18,9 @@ export const JWT_CONFIG = {
 export const AUTH_COOKIES = {
   REFRESH_TOKEN: "greatskills_refresh_token",
 } as const;
+
+export const AUTH_SCHEME = "Bearer";
+
+export const AUTH_LIMITS = {
+  ACCESS_TOKEN_MAX_LENGTH: 4096,
+} as const;
