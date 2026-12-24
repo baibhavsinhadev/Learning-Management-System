@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import type { HydratedDocument, Types } from "mongoose";
 
 import type {
@@ -5,6 +7,13 @@ import type {
   COURSE_LEVEL_VALUES,
   COURSE_STATUS_VALUES,
 } from "./course.constants.js";
+
+import {
+  createCourseSchema,
+  updateCourseSchema,
+  courseParamsSchema,
+  courseQuerySchema,
+} from "#app/modules/courses/validation/index";
 
 export type CourseLevel = (typeof COURSE_LEVEL_VALUES)[number];
 export type CourseStatus = (typeof COURSE_STATUS_VALUES)[number];
@@ -84,3 +93,8 @@ export interface CourseSummaryDTO {
   created_at: string;
   updated_at: string;
 }
+
+export type CreateCourseBody = z.output<typeof createCourseSchema>;
+export type UpdateCourseBody = z.output<typeof updateCourseSchema>;
+export type CourseParams = z.output<typeof courseParamsSchema>;
+export type CourseQuery = z.output<typeof courseQuerySchema>;

@@ -44,3 +44,27 @@ export const COURSE_LIMITS = {
 } as const;
 
 export const COURSE_CURRENCY = "USD" as const;
+
+export const COURSE_SORT_OPTIONS = {
+  NEWEST: "newest",
+  OLDEST: "oldest",
+  PRICE_ASC: "price_asc",
+  PRICE_DESC: "price_desc",
+  TITLE_ASC: "title_asc",
+} as const;
+
+export const COURSE_SORT_VALUES = [
+  COURSE_SORT_OPTIONS.NEWEST,
+  COURSE_SORT_OPTIONS.OLDEST,
+  COURSE_SORT_OPTIONS.PRICE_ASC,
+  COURSE_SORT_OPTIONS.PRICE_DESC,
+  COURSE_SORT_OPTIONS.TITLE_ASC,
+] as const;
+
+export const COURSE_QUERY_LIMITS = {
+  SEARCH_MAX_LENGTH: 100,
+  DEFAULT_PAGE: 1,
+  DEFAULT_LIMIT: 12,
+  MAX_PAGE: 10_000,
+  MAX_LIMIT: 100,
+} as const;

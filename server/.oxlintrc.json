@@ -11,6 +11,8 @@
     "nursery": "off"
   },
   "rules": {
+    "eslint/no-underscore-dangle": ["warn", { "allow": ["_id"] }],
+
     "no-debugger": "error",
     "no-console": "error",
     "no-unused-vars": "warn",
@@ -26,6 +28,7 @@
 
     "import/no-duplicates": "warn",
     "import/no-self-import": "error",
+    "import/no-unassigned-import": ["warn", { "allow": ["dotenv/config"] }],
 
     "node/no-exports-assign": "error"
   },
@@ -38,5 +41,13 @@
     "tmp/**",
     "temp/**",
     "uploads/**"
+  ],
+  "overrides": [
+    {
+      "files": ["src/scripts/**/*.ts"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    }
   ]
 }
