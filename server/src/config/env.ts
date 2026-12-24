@@ -33,21 +33,35 @@ const envSchema = z
       .string()
       .regex(/^mongodb(\+srv)?:\/\/.+$/, "Invalid MongoDB connection string."),
 
-    JWT_ACCESS_SECRET: z.string().min(64),
+    DB_MAX_POOL_SIZE: z.coerce.number().int().min(1).max(100).default(10),
+    DB_MIN_POOL_SIZE: z.coerce.number().int().min(0).max(100).default(0),
 
+    DB_SERVER_SELECTION_TIMEOUT_MS: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(10000),
+
+    DB_SOCKET_TIMEOUT_MS: z.coerce.number().int().positive().default(45000),
+
+    JWT_ACCESS_SECRET: z.string().min(64),
     JWT_REFRESH_SECRET: z.string().min(64),
 
     JWT_ACCESS_EXPIRES_IN: z.coerce.number().int().positive().default(900),
-
     JWT_REFRESH_EXPIRES_IN: z.coerce.number().int().positive().default(604800),
 
     BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(10).max(14).default(12),
 
     CLOUDINARY_CLOUD_NAME: z.string().trim().default(""),
-
     CLOUDINARY_API_KEY: z.string().trim().default(""),
-
     CLOUDINARY_API_SECRET: z.string().trim().default(""),
+
+    TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).default(0),
+
+    RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(900000),
+    RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().positive().default(300),
+
+    REQUEST_BODY_LIMIT: z.enum(["100kb", "500kb", "1mb", "2mb"]).default("1mb"),
   })
   .superRefine((data, context) => {
     if (data.JWT_ACCESS_SECRET === data.JWT_REFRESH_SECRET) {
@@ -97,6 +111,14 @@ const envSchema = z
           });
         }
       }
+    }
+
+    if (data.DB_MIN_POOL_SIZE > data.DB_MAX_POOL_SIZE) {
+      context.addIssue({
+        code: "custom",
+        path: ["DB_MIN_POOL_SIZE"],
+        message: "Minimum pool size cannot exceed maximum pool size.",
+      });
     }
   });
 

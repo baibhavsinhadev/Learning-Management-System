@@ -1,28 +1,43 @@
 import express from "express";
-import cookieParser from "cookie-parser";
 
 import { env } from "#app/config/env";
+
+import {
+  jsonBodyParser,
+  urlEncodedBodyParser,
+} from "#app/middlewares/body-parser.middleware";
+
+import { cookieMiddleware } from "#app/middlewares/cookie.middleware";
+import { corsMiddleware } from "#app/middlewares/cors.middleware";
+import { errorMiddleware } from "#app/middlewares/error.middleware";
+import { notFoundMiddleware } from "#app/middlewares/not-found.middleware";
+import { globalRateLimiter } from "#app/middlewares/rate-limit.middleware";
+import { requestIdMiddleware } from "#app/middlewares/request-id.middleware";
+import { securityMiddleware } from "#app/middlewares/security.middleware";
+
 import apiRouter from "#app/routes/index";
 
 const app = express();
 
 // Application settings
 app.disable("x-powered-by");
-
-// Request parsing
-app.use(express.json({ limit: "1mb" }));
-
-app.use(
-  express.urlencoded({
-    extended: false,
-    limit: "1mb",
-    parameterLimit: 100,
-  }),
+app.set(
+  "trust proxy",
+  env.TRUST_PROXY_HOPS === 0 ? false : env.TRUST_PROXY_HOPS,
 );
 
-app.use(cookieParser());
+// Global middleware
+app.use(requestIdMiddleware);
+app.use(securityMiddleware);
+app.use(corsMiddleware);
 
-// Root endpoint
+app.use(globalRateLimiter);
+
+app.use(jsonBodyParser);
+app.use(urlEncodedBodyParser);
+app.use(cookieMiddleware);
+
+// Application routes
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -30,19 +45,15 @@ app.get("/", (_req, res) => {
     data: {
       api: env.API_PREFIX,
       health: `${env.API_PREFIX}/health`,
+      readiness: `${env.API_PREFIX}/ready`,
     },
   });
 });
 
-// Versioned API routes
 app.use(env.API_PREFIX, apiRouter);
 
-// Temporary not-found handler
-app.use((_req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "The requested endpoint was not found.",
-  });
-});
+// Error handling
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
