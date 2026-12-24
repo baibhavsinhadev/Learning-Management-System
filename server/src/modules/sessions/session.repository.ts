@@ -175,4 +175,3 @@ export async function revokeAllUserSessions(userId: string): Promise<number> {
 
   return result.modifiedCount;
 }
-

@@ -1,0 +1,86 @@
+import type { HydratedDocument, Types } from "mongoose";
+
+import type {
+  COURSE_CURRENCY,
+  COURSE_LEVEL_VALUES,
+  COURSE_STATUS_VALUES,
+} from "./course.constants.js";
+
+export type CourseLevel = (typeof COURSE_LEVEL_VALUES)[number];
+export type CourseStatus = (typeof COURSE_STATUS_VALUES)[number];
+export type CourseCurrency = typeof COURSE_CURRENCY;
+
+export interface CourseMedia {
+  publicId: string;
+  url: string;
+}
+
+export interface ICourseLecture {
+  _id: Types.ObjectId;
+  title: string;
+  video: CourseMedia;
+  durationSeconds: number;
+  freePreview: boolean;
+}
+
+export interface ICourse {
+  _id: Types.ObjectId;
+  title: string;
+  description: string;
+  category: string;
+  level: CourseLevel;
+  price: number;
+  currency: CourseCurrency;
+  thumbnail: CourseMedia | null;
+  instructor: Types.ObjectId;
+  lectures: ICourseLecture[];
+  status: CourseStatus;
+  publishedAt: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export type CourseDocument = HydratedDocument<ICourse>;
+
+export interface CreateCourseInput {
+  title: string;
+  description: string;
+  category: string;
+  level: CourseLevel;
+  price: number;
+  instructor: string;
+  thumbnail?: CourseMedia | null;
+}
+
+export type CourseSummarySource = Pick<
+  ICourse,
+  | "_id"
+  | "title"
+  | "description"
+  | "category"
+  | "level"
+  | "price"
+  | "currency"
+  | "thumbnail"
+  | "instructor"
+  | "status"
+  | "publishedAt"
+  | "created_at"
+  | "updated_at"
+>;
+
+export interface CourseSummaryDTO {
+  _id: string;
+  title: string;
+  description: string;
+  category: string;
+  level: CourseLevel;
+  price: number;
+  currency: CourseCurrency;
+  thumbnail: string | null;
+  instructor: string;
+  status: CourseStatus;
+  publishedAt: string | null;
+  created_at: string;
+  updated_at: string;
+}

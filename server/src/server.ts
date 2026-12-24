@@ -13,8 +13,10 @@ import {
 import { logger, closeLogger } from "#app/lib/logger";
 import { getErrorDiagnostics } from "#app/utils/error-diagnostics";
 import { initializePasswordUtilities } from "#app/modules/auth/utils/password";
+
 import { User } from "#app/modules/users/user.model";
 import { Session } from "./modules/sessions/session.model.js";
+import { Course } from "./modules/courses/course.model.js";
 
 const server = createServer(
   {
@@ -137,7 +139,7 @@ async function startServer(): Promise<void> {
     "Initializing database models.",
   );
 
-  await Promise.all([User.init(), Session.init()]);
+  await Promise.all([User.init(), Session.init(), Course.init()]);
   logger.debug(
     {
       event: "database.models.initialized",
