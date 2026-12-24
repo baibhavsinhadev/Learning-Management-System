@@ -3,14 +3,15 @@ import type { ErrorRequestHandler } from "express";
 import { ERROR_CODES } from "#app/constants/error.constants";
 import { HTTP_STATUS } from "#app/constants/http.constants";
 
-import { logger } from "#app/lib/logger";
+import { getLogger } from "#app/lib/request-context";
 
-import { getRequestId, sendError } from "#app/utils/api-response";
+import { sendError } from "#app/utils/api-response";
 import { normalizeError } from "#app/utils/normalize-error";
+import { getErrorDiagnostics } from "#app/utils/error-diagnostics";
 
 export const errorMiddleware: ErrorRequestHandler = (
   error: unknown,
-  req,
+  _req,
   res,
   next,
 ) => {
@@ -20,7 +21,6 @@ export const errorMiddleware: ErrorRequestHandler = (
   }
 
   const appError = normalizeError(error);
-  const requestId = getRequestId(res);
   const isUnexpected = !appError.isOperational;
 
   const statusCode = isUnexpected
@@ -29,19 +29,19 @@ export const errorMiddleware: ErrorRequestHandler = (
 
   const code = isUnexpected ? ERROR_CODES.INTERNAL_SERVER_ERROR : appError.code;
   const message = isUnexpected ? "Internal server error." : appError.message;
-
-  const logContext = {
-    requestId,
-    method: req.method,
-    statusCode,
-    code,
-    errorType: error instanceof Error ? error.name : "UnknownError",
-  };
+  const logger = getLogger();
 
   if (statusCode >= 500) {
-    logger.error(logContext, "Application request failed.");
-  } else {
-    logger.debug(logContext, "Request rejected.");
+    logger.error(
+      {
+        event: "application.error",
+        code,
+        statusCode,
+        isOperational: appError.isOperational,
+        ...getErrorDiagnostics(error),
+      },
+      "Application error occurred.",
+    );
   }
 
   res.setHeader("Cache-Control", "no-store");
@@ -50,6 +50,7 @@ export const errorMiddleware: ErrorRequestHandler = (
     statusCode,
     code,
     message,
+
     errors: !isUnexpected && statusCode < 500 ? appError.details : undefined,
   });
 };

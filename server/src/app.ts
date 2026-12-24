@@ -13,8 +13,12 @@ import { errorMiddleware } from "#app/middlewares/error.middleware";
 import { notFoundMiddleware } from "#app/middlewares/not-found.middleware";
 import { globalRateLimiter } from "#app/middlewares/rate-limit.middleware";
 import { requestIdMiddleware } from "#app/middlewares/request-id.middleware";
-import { requestLoggerMiddleware } from "#app/middlewares/request-logger.middleware";
 import { securityMiddleware } from "#app/middlewares/security.middleware";
+import { requestContextMiddleware } from "#app/middlewares/request-context.middleware";
+import {
+  requestLoggerMiddleware,
+  requestCompletionMiddleware,
+} from "#app/middlewares/request-logger.middleware";
 
 import { sendSuccess } from "#app/utils/api-response";
 
@@ -32,6 +36,8 @@ app.set(
 
 // Request identification and logging
 app.use(requestIdMiddleware);
+app.use(requestContextMiddleware);
+app.use(requestCompletionMiddleware);
 app.use(requestLoggerMiddleware);
 
 // HTTP security

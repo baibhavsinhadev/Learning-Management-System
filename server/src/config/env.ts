@@ -62,6 +62,18 @@ const envSchema = z
     RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().positive().default(300),
 
     REQUEST_BODY_LIMIT: z.enum(["100kb", "500kb", "1mb", "2mb"]).default("1mb"),
+
+    LOG_HEALTH_CHECKS: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((value) => value === "true"),
+
+    SLOW_REQUEST_THRESHOLD_MS: z.coerce
+      .number()
+      .int()
+      .min(100)
+      .max(60000)
+      .default(1000),
   })
   .superRefine((data, context) => {
     if (data.JWT_ACCESS_SECRET === data.JWT_REFRESH_SECRET) {

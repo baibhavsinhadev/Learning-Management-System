@@ -10,7 +10,9 @@ import {
   registerDatabaseEvents,
 } from "#app/config/database";
 
-import { logger } from "#app/lib/logger";
+import { logger, closeLogger } from "#app/lib/logger";
+
+import { getErrorDiagnostics } from "#app/utils/error-diagnostics";
 
 const server = createServer(
   {
@@ -23,25 +25,36 @@ const server = createServer(
 );
 
 let isShuttingDown = false;
+let requestedExitCode = 0;
 let startupPromise: Promise<void> = Promise.resolve();
 
-function getErrorType(error: unknown): string {
-  return error instanceof Error ? error.name : "UnknownError";
-}
-
 async function shutdown(reason: string, exitCode = 0): Promise<void> {
-  if (isShuttingDown) return;
+  requestedExitCode = Math.max(requestedExitCode, exitCode);
 
+  if (isShuttingDown) return;
   isShuttingDown = true;
-  logger.info({ reason }, "Application shutdown initiated.");
+
+  const startedAt = performance.now();
+
+  logger.info(
+    {
+      event: "application.shutdown.started",
+      reason,
+    },
+    "Application shutdown initiated.",
+  );
 
   const forceShutdown = setTimeout(() => {
-    logger.fatal("Graceful shutdown timed out.");
+    logger.fatal(
+      {
+        event: "application.shutdown.timeout",
+      },
+      "Graceful shutdown timed out.",
+    );
+
     server.closeAllConnections();
     process.exit(1);
   }, 30_000);
-
-  forceShutdown.unref();
 
   try {
     await startupPromise.catch(() => undefined);
@@ -58,31 +71,63 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
         });
       });
 
-      logger.info("HTTP server closed successfully.");
+      logger.info(
+        {
+          event: "http.server.closed",
+        },
+        "HTTP server closed successfully.",
+      );
     }
 
     await disconnectDatabase();
-    logger.info("Application shutdown completed.");
 
-    process.exitCode = exitCode;
+    logger.info(
+      {
+        event: "application.shutdown.completed",
+        durationMs: Math.round(performance.now() - startedAt),
+        exitCode: requestedExitCode,
+      },
+      "Application shutdown completed.",
+    );
   } catch (error) {
+    requestedExitCode = 1;
+
     logger.error(
       {
-        errorType: getErrorType(error),
+        event: "application.shutdown.failed",
+        ...getErrorDiagnostics(error),
       },
       "Application shutdown failed.",
     );
-
-    process.exitCode = 1;
   } finally {
+    try {
+      await closeLogger();
+    } catch {
+      requestedExitCode = 1;
+
+      process.stderr.write("Failed to close logging transport.\n");
+    }
+
     clearTimeout(forceShutdown);
-    logger.flush();
+    process.exitCode = requestedExitCode;
   }
 }
 
 async function startServer(): Promise<void> {
+  const startedAt = performance.now();
+
+  logger.info(
+    {
+      event: "application.starting",
+      nodeVersion: process.version,
+      port: env.PORT,
+    },
+    "Starting GreatSkills API.",
+  );
+
   registerDatabaseEvents();
   await connectDatabase();
+
   if (isShuttingDown) return;
 
   await new Promise<void>((resolve, reject) => {
@@ -91,7 +136,6 @@ async function startServer(): Promise<void> {
     };
 
     server.once("error", onError);
-
     server.listen(env.PORT, () => {
       server.off("error", onError);
       resolve();
@@ -101,7 +145,8 @@ async function startServer(): Promise<void> {
   server.on("error", (error) => {
     logger.error(
       {
-        errorType: getErrorType(error),
+        event: "http.server.error",
+        ...getErrorDiagnostics(error),
       },
       "HTTP server error.",
     );
@@ -115,9 +160,10 @@ async function startServer(): Promise<void> {
 
   logger.info(
     {
+      event: "application.started",
       port: env.PORT,
-      environment: env.NODE_ENV,
       apiPrefix: env.API_PREFIX,
+      startupDurationMs: Math.round(performance.now() - startedAt),
     },
     "GreatSkills API started successfully.",
   );
@@ -134,7 +180,8 @@ process.on("SIGTERM", () => {
 process.on("unhandledRejection", (reason: unknown) => {
   logger.fatal(
     {
-      errorType: getErrorType(reason),
+      event: "process.unhandledRejection",
+      ...getErrorDiagnostics(reason),
     },
     "Unhandled promise rejection.",
   );
@@ -145,12 +192,13 @@ process.on("unhandledRejection", (reason: unknown) => {
 process.on("uncaughtException", (error) => {
   logger.fatal(
     {
-      errorType: getErrorType(error),
+      event: "process.uncaughtException",
+      ...getErrorDiagnostics(error),
     },
     "Uncaught exception.",
   );
 
-  logger.flush();
+  process.stderr.write("Fatal application exception. Terminating.\n");
   process.exit(1);
 });
 
@@ -159,7 +207,8 @@ startupPromise = startServer();
 void startupPromise.catch((error: unknown) => {
   logger.fatal(
     {
-      errorType: getErrorType(error),
+      event: "application.startup.failed",
+      ...getErrorDiagnostics(error),
     },
     "Application startup failed.",
   );
