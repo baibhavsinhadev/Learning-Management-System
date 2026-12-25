@@ -1,3 +1,5 @@
+import { USER_ROLES } from "#app/constants/roles.constants";
+
 import { AppError } from "#app/lib/app-error";
 import { getLogger } from "#app/lib/request-context";
 
@@ -7,11 +9,12 @@ import { COURSE_MESSAGES } from "#app/modules/courses/course.constants";
 
 import { findPublicInstructorById } from "#app/modules/courses/course.repository";
 
+import { hasActiveEnrollment } from "#app/modules/enrollments/enrollment.repository";
+
 import { createPlaybackUrl } from "#app/modules/media/services/index";
 
-import { LECTURE_MESSAGES } from "../lecture.constants.js";
-
 import type { LecturePlaybackDTO } from "../lecture.types.js";
+import { LECTURE_MESSAGES } from "../lecture.constants.js";
 import { findLecturePlaybackSource } from "../lecture.repository.js";
 
 import { resolveLecturePlaybackAccess } from "../utils/playback-access.js";
@@ -33,7 +36,7 @@ async function getLecturePlayback(
     throw AppError.notFound(LECTURE_MESSAGES.NOT_FOUND);
   }
 
-  const access = resolveLecturePlaybackAccess(course, lecture, auth);
+  let access = resolveLecturePlaybackAccess(course, lecture, auth);
   if (access === "hidden") {
     throw AppError.notFound(COURSE_MESSAGES.NOT_FOUND);
   }
@@ -46,6 +49,15 @@ async function getLecturePlayback(
     if (!instructor) {
       throw AppError.notFound(COURSE_MESSAGES.NOT_FOUND);
     }
+  }
+
+  if (access === "forbidden" && auth?.user.role === USER_ROLES.STUDENT) {
+    const isEnrolled = await hasActiveEnrollment(
+      auth.userId,
+      course._id.toString(),
+    );
+
+    access = resolveLecturePlaybackAccess(course, lecture, auth, isEnrolled);
   }
 
   if (access === "forbidden") {

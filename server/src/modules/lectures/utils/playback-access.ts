@@ -10,12 +10,13 @@ import type {
 } from "../lecture.types.js";
 
 export type LecturePlaybackAccess =
-  "owner" | "free_preview" | "hidden" | "forbidden";
+  "owner" | "free_preview" | "enrolled" | "hidden" | "forbidden";
 
 export function resolveLecturePlaybackAccess(
   course: LecturePlaybackSource,
   lecture: ICourseLecture,
   auth?: AuthenticationContext,
+  hasActiveEnrollment = false,
 ): LecturePlaybackAccess {
   const isOwner =
     auth?.user.role === USER_ROLES.INSTRUCTOR &&
@@ -24,6 +25,10 @@ export function resolveLecturePlaybackAccess(
   if (isOwner) return "owner";
   if (course.status !== COURSE_STATUSES.PUBLISHED) return "hidden";
   if (lecture.freePreview === true) return "free_preview";
+
+  if (auth?.user.role === USER_ROLES.STUDENT && hasActiveEnrollment) {
+    return "enrolled";
+  }
 
   return "forbidden";
 }
