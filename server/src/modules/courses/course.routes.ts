@@ -28,6 +28,7 @@ import {
   getInstructorCourseController,
   uploadThumbnailController,
   deleteThumbnailController,
+  publishInstructorCourseController,
 } from "#app/modules/courses/controllers/index";
 
 import {
@@ -42,7 +43,8 @@ import {
   courseQuerySchema,
   instructorCourseQuerySchema,
 } from "#app/modules/courses/validation/index";
-import publishCourseController from "./controllers/publish-course.controller.js";
+
+import { getCourseProgressController } from "#app/modules/learning-progress/controllers/index";
 
 const router = Router();
 router.use(noCacheMiddleware);
@@ -122,7 +124,7 @@ router.patch(
   requireAuth,
   requireInstructor,
   validate({ params: courseParamsSchema }),
-  publishCourseController,
+  publishInstructorCourseController,
 );
 
 router.post(
@@ -139,6 +141,15 @@ router.get(
   requireStudent,
   validate({ params: courseParamsSchema }),
   getEnrollmentStatusController,
+);
+
+// Get authenticated student's course progress
+router.get(
+  "/:courseId/progress",
+  requireAuth,
+  requireStudent,
+  validate({ params: courseParamsSchema }),
+  getCourseProgressController,
 );
 
 export default router;

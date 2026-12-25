@@ -53,3 +53,20 @@ export interface LectureProgressDTO {
   completedLectureIds: string[];
   updatedAt: string | null;
 }
+
+export interface CalculateCourseProgressInput {
+  lectureIds: readonly string[];
+  completedLectureIds: readonly string[];
+}
+
+export interface CalculatedCourseProgress extends CourseProgressSummary {
+  remainingLecturesCount: number;
+  completedLectureIds: string[];
+  nextLectureId: string | null;
+}
+
+export interface CourseProgressDTO extends CalculatedCourseProgress {
+  courseId: string;
+  enrollmentId: string;
+  updatedAt: string | null;
+}
