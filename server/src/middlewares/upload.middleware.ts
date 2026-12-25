@@ -1,7 +1,3 @@
-import { mkdtemp } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
 import multer from "multer";
 
 import type { RequestHandler, Request, Response } from "express";
@@ -22,6 +18,7 @@ import {
 } from "#app/modules/media/media.constants";
 
 import type { MediaUploadKind } from "#app/modules/media/media.types";
+import { createMediaTempDirectory } from "#app/modules/media/utils/temp-directory";
 
 import { validateFileContent } from "#app/modules/media/utils/validate-file";
 import { cleanupUploadDirectory } from "#app/modules/media/utils/cleanup-file";
@@ -69,9 +66,7 @@ function parseUpload(
 
 function createUploadMiddleware(kind: MediaUploadKind): RequestHandler {
   return async (req, res, next) => {
-    const directory = await mkdtemp(
-      join(tmpdir(), MEDIA_TEMP_DIRECTORY_PREFIX),
-    ).catch(() => {
+    const directory = await createMediaTempDirectory().catch(() => {
       throw AppError.serviceUnavailable(MEDIA_MESSAGES.TEMP_STORAGE_FAILED);
     });
 

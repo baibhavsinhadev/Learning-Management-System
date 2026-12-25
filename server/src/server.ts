@@ -30,7 +30,14 @@ import {
   stopMediaUploadReconciliationWorker,
 } from "./modules/media/media-upload-intent.worker.js";
 
+import {
+  startMediaTempWorker,
+  stopMediaTempWorker,
+} from "./modules/media/media-temp.worker.js";
+
 import MediaCleanup from "./modules/media/media-cleanup.model.js";
+
+import { initializeMediaTempStorage } from "./modules/media/utils/temp-directory.js";
 
 const server = createServer(
   {
@@ -91,6 +98,7 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
     await Promise.all([
       stopMediaCleanupWorker(),
       stopMediaUploadReconciliationWorker(),
+      stopMediaTempWorker(),
     ]);
 
     await disconnectDatabase();
@@ -149,6 +157,9 @@ async function startServer(): Promise<void> {
 
   await MediaCleanup.init();
   await MediaUploadIntent.init();
+
+  await initializeMediaTempStorage();
+  startMediaTempWorker();
 
   if (isCloudinaryConfigured) {
     startMediaCleanupWorker();
