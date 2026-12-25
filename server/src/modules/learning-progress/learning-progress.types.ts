@@ -3,6 +3,11 @@ import type { z } from "zod";
 
 import type { updateLectureProgressSchema } from "./validation/index.js";
 
+import type {
+  COURSE_PROGRESS_STATUSES,
+  COURSE_COMPLETION_TRANSITIONS,
+} from "./learning-progress.constants.js";
+
 export interface ILearningProgress {
   _id: Types.ObjectId;
   enrollment: Types.ObjectId;
@@ -52,6 +57,8 @@ export interface LectureProgressDTO {
   completed: boolean;
   completedLectureIds: string[];
   updatedAt: string | null;
+  completionTransition: CourseCompletionTransition;
+  progress: CourseProgressDTO;
 }
 
 export interface CalculateCourseProgressInput {
@@ -60,6 +67,7 @@ export interface CalculateCourseProgressInput {
 }
 
 export interface CalculatedCourseProgress extends CourseProgressSummary {
+  status: CourseProgressStatus;
   remainingLecturesCount: number;
   completedLectureIds: string[];
   nextLectureId: string | null;
@@ -69,4 +77,15 @@ export interface CourseProgressDTO extends CalculatedCourseProgress {
   courseId: string;
   enrollmentId: string;
   updatedAt: string | null;
+}
+
+export type CourseProgressStatus =
+  (typeof COURSE_PROGRESS_STATUSES)[keyof typeof COURSE_PROGRESS_STATUSES];
+
+export type CourseCompletionTransition =
+  (typeof COURSE_COMPLETION_TRANSITIONS)[keyof typeof COURSE_COMPLETION_TRANSITIONS];
+
+export interface LearningProgressMutationResult {
+  before: ILearningProgress | null;
+  after: ILearningProgress | null;
 }

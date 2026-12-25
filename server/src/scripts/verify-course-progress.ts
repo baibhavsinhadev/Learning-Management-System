@@ -13,6 +13,7 @@ function calculate(completedLectureIds: string[], curriculum = lectureIds) {
 
 // 1. Course not started.
 assert.deepEqual(calculate([]), {
+  status: "not_started",
   totalLectures: 5,
   completedLecturesCount: 0,
   remainingLecturesCount: 5,

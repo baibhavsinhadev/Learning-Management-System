@@ -12,17 +12,21 @@ import {
   getEnrollmentEligibleCourse,
 } from "#app/modules/enrollments/utils/enrollment-eligibility";
 
-import { LEARNING_PROGRESS_MESSAGES } from "../learning-progress.constants.js";
-
 import {
-  markLectureCompleted,
-  markLectureIncomplete,
-} from "../learning-progress.repository.js";
+  COURSE_COMPLETION_TRANSITIONS,
+  LEARNING_PROGRESS_MESSAGES,
+} from "../learning-progress.constants.js";
+
+import { setLectureCompletion } from "../learning-progress.repository.js";
 
 import type {
+  CourseProgressDTO,
   LectureProgressDTO,
   UpdateLectureProgressInput,
 } from "../learning-progress.types.js";
+
+import { calculateCourseProgress } from "../utils/calculate-course-progress.js";
+import { resolveCompletionTransition } from "../utils/resolve-completion-transition.js";
 
 async function updateLectureProgress(
   input: UpdateLectureProgressInput,
@@ -34,17 +38,13 @@ async function updateLectureProgress(
 
   const { courseId, lectureId, completed } = input;
 
-  // Verify that the course is published and
-  // belongs to an active instructor.
   const course = await getEnrollmentEligibleCourse(courseId);
-
-  // Verify active enrollment for this student.
   const enrollment = await findActiveEnrollment(auth.userId, course._id);
+
   if (!enrollment) {
     throw AppError.forbidden(LEARNING_PROGRESS_MESSAGES.ENROLLMENT_REQUIRED);
   }
 
-  // Verify that the lecture belongs to this course.
   const lecture = course.lectures.find(
     (item) => item._id === lectureId.toLowerCase(),
   );
@@ -54,29 +54,49 @@ async function updateLectureProgress(
   }
 
   const enrollmentId = enrollment._id.toString();
+  const lectureIds = course.lectures.map((item) => item._id);
 
-  const progress = completed
-    ? await markLectureCompleted({ enrollmentId, lectureId: lecture._id })
-    : await markLectureIncomplete({ enrollmentId, lectureId: lecture._id });
+  const mutation = await setLectureCompletion({
+    enrollmentId,
+    lectureId: lecture._id,
+    completed,
+  });
 
-  // Completing a lecture must create or update
-  // a progress document successfully.
-  if (completed && !progress) {
+  if (!mutation) {
     throw AppError.conflict(LEARNING_PROGRESS_MESSAGES.UPDATE_FAILED);
   }
 
-  // Only expose IDs belonging to the current curriculum.
-  const currentLectureIds = new Set(course.lectures.map((item) => item._id));
+  const previousProgress = calculateCourseProgress({
+    lectureIds,
 
-  const completedLectureIds = [
-    ...new Set(
-      (progress?.completedLectureIds ?? [])
-        .map((id) => id.toString())
-        .filter((id) => currentLectureIds.has(id)),
-    ),
-  ];
+    completedLectureIds:
+      mutation.before?.completedLectureIds.map((id) => id.toString()) ?? [],
+  });
 
-  const isCompleted = completedLectureIds.includes(lecture._id);
+  const currentProgress = calculateCourseProgress({
+    lectureIds,
+
+    completedLectureIds:
+      mutation.after?.completedLectureIds.map((id) => id.toString()) ?? [],
+  });
+
+  const completionTransition = resolveCompletionTransition(
+    previousProgress.isCompleted,
+    currentProgress.isCompleted,
+  );
+
+  const updatedAt = mutation.after?.updated_at.toISOString() ?? null;
+
+  const isLectureCompleted = currentProgress.completedLectureIds.includes(
+    lecture._id,
+  );
+
+  const progress: CourseProgressDTO = {
+    courseId: course._id,
+    enrollmentId,
+    ...currentProgress,
+    updatedAt,
+  };
 
   logger.info(
     {
@@ -85,17 +105,46 @@ async function updateLectureProgress(
       enrollmentId,
       courseId: course._id,
       lectureId: lecture._id,
-      completed: isCompleted,
+      completed: isLectureCompleted,
+      progressPercentage: progress.progressPercentage,
     },
     "Lecture progress updated successfully.",
   );
 
+  if (completionTransition === COURSE_COMPLETION_TRANSITIONS.COMPLETED) {
+    logger.info(
+      {
+        event: "learning_progress.course.completed",
+        studentId: auth.userId,
+        enrollmentId,
+        courseId: course._id,
+        totalLectures: progress.totalLectures,
+      },
+      LEARNING_PROGRESS_MESSAGES.COURSE_COMPLETED,
+    );
+  }
+
+  if (completionTransition === COURSE_COMPLETION_TRANSITIONS.REOPENED) {
+    logger.info(
+      {
+        event: "learning_progress.course.reopened",
+        studentId: auth.userId,
+        enrollmentId,
+        courseId: course._id,
+        progressPercentage: progress.progressPercentage,
+      },
+      LEARNING_PROGRESS_MESSAGES.COURSE_REOPENED,
+    );
+  }
+
   return {
     courseId: course._id,
     lectureId: lecture._id,
-    completed: isCompleted,
-    completedLectureIds,
-    updatedAt: progress?.updated_at.toISOString() ?? null,
+    completed: isLectureCompleted,
+    completedLectureIds: currentProgress.completedLectureIds,
+    updatedAt,
+    completionTransition,
+    progress,
   };
 }
 

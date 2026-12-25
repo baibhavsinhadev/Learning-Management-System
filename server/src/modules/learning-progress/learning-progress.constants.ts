@@ -17,4 +17,17 @@ export const LEARNING_PROGRESS_MESSAGES = {
   INVALID_LECTURE: "The lecture does not belong to this course.",
   UPDATE_FAILED: "Unable to update learning progress.",
   COURSE_COMPLETED: "Course completed successfully.",
+  COURSE_REOPENED: "Course marked as incomplete successfully.",
+} as const;
+
+export const COURSE_PROGRESS_STATUSES = {
+  NOT_STARTED: "not_started",
+  IN_PROGRESS: "in_progress",
+  COMPLETED: "completed",
+} as const;
+
+export const COURSE_COMPLETION_TRANSITIONS = {
+  NONE: "none",
+  COMPLETED: "completed",
+  REOPENED: "reopened",
 } as const;

@@ -1,3 +1,5 @@
+import { COURSE_PROGRESS_STATUSES } from "../learning-progress.constants.js";
+
 import type {
   CalculateCourseProgressInput,
   CalculatedCourseProgress,
@@ -9,8 +11,6 @@ export function calculateCourseProgress(
   const lectureIds = [...new Set(input.lectureIds)];
   const completedIds = new Set(input.completedLectureIds);
 
-  // Only count completed lectures that still
-  // belong to the current curriculum.
   const completedLectureIds = lectureIds.filter((lectureId) =>
     completedIds.has(lectureId),
   );
@@ -27,10 +27,17 @@ export function calculateCourseProgress(
       ? 0
       : Math.round((completedLecturesCount / totalLectures) * 10_000) / 100;
 
+  const status = isCompleted
+    ? COURSE_PROGRESS_STATUSES.COMPLETED
+    : completedLecturesCount > 0
+      ? COURSE_PROGRESS_STATUSES.IN_PROGRESS
+      : COURSE_PROGRESS_STATUSES.NOT_STARTED;
+
   const nextLectureId =
     lectureIds.find((lectureId) => !completedIds.has(lectureId)) ?? null;
 
   return {
+    status,
     totalLectures,
     completedLecturesCount,
     remainingLecturesCount,
