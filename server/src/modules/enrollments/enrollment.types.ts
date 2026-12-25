@@ -1,11 +1,19 @@
+import type { z } from "zod";
 import type { Types } from "mongoose";
 
 import type { COURSE_CURRENCY } from "#app/modules/courses/course.constants";
 
 import type {
+  CourseCatalogSource,
+  CourseCatalogDTO,
+} from "#app/modules/courses/course.types";
+
+import type {
   ENROLLMENT_STATUS_VALUES,
   ENROLLMENT_SOURCE_VALUES,
 } from "./enrollment.constants.js";
+
+import type { enrollmentQuerySchema } from "./validation/index.js";
 
 export type EnrollmentStatus = (typeof ENROLLMENT_STATUS_VALUES)[number];
 export type EnrollmentSource = (typeof ENROLLMENT_SOURCE_VALUES)[number];
@@ -53,4 +61,32 @@ export interface EnrollmentStatusDTO {
   courseId: string;
   isEnrolled: boolean;
   enrollment: EnrollmentDTO | null;
+}
+
+export type EnrollmentQuery = z.output<typeof enrollmentQuerySchema>;
+
+export interface EnrolledCourseListOptions {
+  studentId: string;
+  skip: number;
+  limit: number;
+}
+
+export interface EnrolledCourseSource {
+  enrollment: IEnrollment;
+  course: CourseCatalogSource;
+}
+
+export interface EnrolledCourseDTO {
+  enrollment: EnrollmentDTO;
+  course: CourseCatalogDTO;
+}
+
+export interface EnrolledCourseListResult {
+  items: EnrolledCourseSource[];
+  total: number;
+}
+
+export interface EnrolledCourseServiceResult {
+  items: EnrolledCourseDTO[];
+  total: number;
 }

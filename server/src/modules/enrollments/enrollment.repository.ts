@@ -9,9 +9,13 @@ import {
 
 import { Enrollment } from "./enrollment.model.js";
 
+import { buildEnrolledCoursePipeline } from "./utils/enrolled-course-pipeline.js";
+
 import type {
   CreateFreeEnrollmentInput,
   IEnrollment,
+  EnrolledCourseListOptions,
+  EnrolledCourseListResult,
 } from "./enrollment.types.js";
 
 const { isObjectIdOrHexString } = mongoose;
@@ -107,4 +111,27 @@ export async function countActiveStudentEnrollments(
     student: studentId,
     status: ENROLLMENT_STATUSES.ACTIVE,
   }).exec();
+}
+
+export async function findEnrolledCourses(
+  options: EnrolledCourseListOptions,
+): Promise<EnrolledCourseListResult> {
+  if (!isObjectIdOrHexString(options.studentId)) {
+    return { items: [], total: 0 };
+  }
+
+  const pipeline = buildEnrolledCoursePipeline(options);
+
+  const [result] = await Enrollment.aggregate<EnrolledCourseListResult>(
+    pipeline,
+  )
+    .read("primary")
+    .exec();
+
+  return (
+    result ?? {
+      items: [],
+      total: 0,
+    }
+  );
 }

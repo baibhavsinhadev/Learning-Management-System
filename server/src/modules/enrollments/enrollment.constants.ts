@@ -34,4 +34,6 @@ export const ENROLLMENT_MESSAGES = {
   STATUS_SUCCESS: "Enrollment status retrieved successfully.",
   STUDENT_REQUIRED: "Only students can enroll in courses.",
   ENROLLMENT_CONFLICT: "Unable to resolve the enrollment. Please try again.",
+
+  ENROLLED_COURSES_SUCCESS: "Enrolled courses retrieved successfully.",
 } as const;

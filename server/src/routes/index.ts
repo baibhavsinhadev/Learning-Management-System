@@ -12,6 +12,7 @@ import { sendSuccess } from "#app/utils/api-response";
 import authRouter from "#app/modules/auth/auth.routes";
 import courseRouter from "#app/modules/courses/course.routes";
 import lectureRouter from "#app/modules/lectures/lecture.routes";
+import enrollmentRouter from "#app/modules/enrollments/enrollment.routes";
 
 const router = Router();
 
@@ -62,5 +63,6 @@ router.get("/ready", (_req, res) => {
 router.use("/auth", authRouter);
 router.use("/courses", lectureRouter);
 router.use("/courses", courseRouter);
+router.use("/enrollments", enrollmentRouter);
 
 export default router;

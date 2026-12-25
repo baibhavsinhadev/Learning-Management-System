@@ -29,7 +29,7 @@ async function enrollFreeCourse(
   assertStudent(auth);
 
   const studentId = auth.userId;
-  
+
   const course = await getEnrollmentEligibleCourse(courseId);
   const existingEnrollment = await findEnrollment(studentId, courseId);
 

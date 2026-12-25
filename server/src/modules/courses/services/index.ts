@@ -25,5 +25,5 @@ export {
   getInstructorCourse,
   uploadCourseThumbnail,
   deleteCourseThumbnail,
-  publishInstructorCourse
+  publishInstructorCourse,
 };
