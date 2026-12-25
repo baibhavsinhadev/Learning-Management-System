@@ -1,4 +1,24 @@
+import {
+  LayersIcon,
+  SproutIcon,
+  ChartNoAxesColumnIncreasingIcon,
+  ZapIcon,
+  WalletIcon,
+  GiftIcon,
+  CreditCardIcon,
+  ArrowDownWideNarrowIcon,
+  CalendarDaysIcon,
+  HistoryIcon,
+  ArrowUpIcon,
+  ArrowDownIcon,
+  ArrowDownAZIcon,
+} from "lucide-react";
+
 import type { CourseLevel, CourseSort } from "@/types";
+
+import CustomSelect from "@/components/ui/custom-select";
+
+import type { SelectOption } from "@/components/ui/floating-select";
 
 export interface CourseFilterValues {
   level: CourseLevel | "";
@@ -11,62 +31,123 @@ interface CourseFiltersProps {
   onChange: (filters: CourseFilterValues) => void;
 }
 
+const LEVEL_OPTIONS: SelectOption<CourseFilterValues["level"]>[] = [
+  {
+    label: "All levels",
+    value: "",
+    icon: <LayersIcon />,
+  },
+  {
+    label: "Beginner",
+    value: "Beginner",
+    icon: <SproutIcon />,
+  },
+  {
+    label: "Intermediate",
+    value: "Intermediate",
+    icon: <ChartNoAxesColumnIncreasingIcon />,
+  },
+  {
+    label: "Advanced",
+    value: "Advanced",
+    icon: <ZapIcon />,
+  },
+];
+
+const PRICE_OPTIONS: SelectOption<CourseFilterValues["price"]>[] = [
+  {
+    label: "All prices",
+    value: "all",
+    icon: <WalletIcon />,
+  },
+  {
+    label: "Free courses",
+    value: "free",
+    icon: <GiftIcon />,
+  },
+  {
+    label: "Paid courses",
+    value: "paid",
+    icon: <CreditCardIcon />,
+  },
+];
+
+const SORT_OPTIONS: SelectOption<CourseSort>[] = [
+  {
+    label: "Newest first",
+    value: "newest",
+    icon: <CalendarDaysIcon />,
+  },
+  {
+    label: "Oldest first",
+    value: "oldest",
+    icon: <HistoryIcon />,
+  },
+  {
+    label: "Price: Low to high",
+    value: "price_asc",
+    icon: <ArrowUpIcon />,
+  },
+  {
+    label: "Price: High to low",
+    value: "price_desc",
+    icon: <ArrowDownIcon />,
+  },
+  {
+    label: "Title: A-Z",
+    value: "title_asc",
+    icon: <ArrowDownAZIcon />,
+  },
+];
+
 export default function CourseFilters({
   filters,
   onChange,
 }: CourseFiltersProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <select
-        aria-label="Course level"
-        className="course-filter-select"
+    <div className="course-filters">
+      <CustomSelect
+        label="Course level"
+        icon={<LayersIcon />}
         value={filters.level}
-        onChange={(event) =>
+        options={LEVEL_OPTIONS}
+        onChange={(level) =>
           onChange({
             ...filters,
-            level: event.target.value as CourseFilterValues["level"],
+            level,
           })
         }
-      >
-        <option value="">All levels</option>
-        <option value="Beginner">Beginner</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Advanced">Advanced</option>
-      </select>
+        className="course-filter-level"
+      />
 
-      <select
-        aria-label="Course price"
-        className="course-filter-select"
+      <CustomSelect
+        label="Course price"
+        icon={<WalletIcon />}
         value={filters.price}
-        onChange={(event) =>
+        options={PRICE_OPTIONS}
+        onChange={(price) =>
           onChange({
             ...filters,
-            price: event.target.value as CourseFilterValues["price"],
+            price,
           })
         }
-      >
-        <option value="all">All prices</option>
-        <option value="free">Free courses</option>
-        <option value="paid">Paid courses</option>
-      </select>
+        className="course-filter-price"
+      />
 
-      <select
-        aria-label="Sort courses"
-        className="course-filter-select"
+      <CustomSelect
+        label="Sort courses"
+        icon={<ArrowDownWideNarrowIcon />}
         value={filters.sort}
-        onChange={(event) =>
+        options={SORT_OPTIONS}
+        onChange={(sort) =>
           onChange({
             ...filters,
-            sort: event.target.value as CourseSort,
+            sort,
           })
         }
-      >
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-        <option value="price_asc">Price: Low to high</option>
-        <option value="price_desc">Price: High to low</option>
-        <option value="title_asc">Title: A-Z</option>
-      </select>
+        className="course-filter-sort"
+        align="end"
+      />
     </div>
   );
 }

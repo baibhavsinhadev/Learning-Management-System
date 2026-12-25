@@ -101,10 +101,38 @@
   @apply outline-2 outline-offset-2 outline-primary;
 }
 
-.course-filter-select {
-  @apply min-h-9 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-secondary transition-colors outline-none;
+/* ========================================
+   COURSE FILTERS
+======================================== */
+
+.course-filters {
+  @apply flex flex-wrap items-center gap-2;
 }
 
-.course-filter-select:focus-visible {
-  @apply border-primary ring-2 ring-primary/10;
+.course-filter-level {
+  @apply w-36;
+}
+
+.course-filter-price {
+  @apply w-36;
+}
+
+.course-filter-sort {
+  @apply w-44;
+}
+
+@media (max-width: 639px) {
+  .course-filters {
+    @apply grid w-full grid-cols-2 gap-2;
+  }
+
+  .course-filter-level,
+  .course-filter-price,
+  .course-filter-sort {
+    @apply w-full;
+  }
+
+  .course-filter-sort {
+    @apply col-span-2;
+  }
 }

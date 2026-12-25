@@ -1,0 +1,198 @@
+/* ========================================
+   CUSTOM SELECT
+======================================== */
+
+.custom-select {
+  @apply relative inline-block min-w-0;
+}
+
+/* Trigger */
+
+.custom-select-trigger {
+  @apply flex h-9 w-full min-w-32 cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-secondary outline-none;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.custom-select-trigger:hover:not(:disabled) {
+  @apply border-zinc-300 bg-zinc-50;
+}
+
+.custom-select-trigger.is-open {
+  @apply border-primary/50 bg-primary/3 text-primary ring-2 ring-primary/10;
+}
+
+.custom-select-trigger:focus-visible {
+  @apply border-primary ring-2 ring-primary/15;
+}
+
+.custom-select-trigger:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+/* Selected value */
+
+.custom-select-value {
+  @apply flex min-w-0 flex-1 items-center gap-2 text-left;
+}
+
+.custom-select-trigger-icon {
+  @apply flex shrink-0 items-center justify-center text-secondary/50;
+
+  transition: color 180ms ease;
+}
+
+.custom-select-trigger-icon svg {
+  @apply size-3.5;
+}
+
+.custom-select-trigger.is-open .custom-select-trigger-icon {
+  @apply text-primary;
+}
+
+/* Chevron */
+
+.custom-select-chevron {
+  @apply size-3.5 shrink-0 text-secondary/40;
+
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease;
+}
+
+.custom-select-chevron.is-open {
+  @apply rotate-180 text-primary;
+}
+
+/* ========================================
+   DROPDOWN
+======================================== */
+
+.custom-select-dropdown {
+  @apply pointer-events-none absolute top-full left-0 z-50 mt-1.5 min-w-full;
+
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 2rem));
+
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-5px) scale(0.98);
+  transform-origin: top left;
+
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease,
+    visibility 240ms;
+}
+
+.custom-select-dropdown.is-open {
+  @apply pointer-events-auto;
+
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0) scale(1);
+}
+
+.custom-select-align-end {
+  @apply right-0 left-auto;
+
+  transform-origin: top right;
+}
+
+.custom-select-dropdown-inner {
+  @apply min-h-0 overflow-hidden;
+}
+
+/* Options container */
+
+.custom-select-options {
+  @apply max-h-60 overflow-y-auto rounded-xl border border-zinc-200/80 bg-white p-1;
+
+  box-shadow:
+    0 4px 8px -4px rgb(0 0 0 / 0.06),
+    0 12px 28px -8px rgb(0 0 0 / 0.12);
+
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+  overscroll-behavior: contain;
+}
+
+/* ========================================
+   OPTION
+======================================== */
+
+.custom-select-option {
+  @apply flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-secondary;
+
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.custom-select-option.is-active {
+  @apply bg-zinc-100/80;
+}
+
+.custom-select-option.is-selected {
+  @apply bg-primary/6 text-primary;
+}
+
+.custom-select-option.is-selected.is-active {
+  @apply bg-primary/10;
+}
+
+.custom-select-option.is-disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+
+/* Option icon */
+
+.custom-select-option-icon {
+  @apply flex size-4 shrink-0 items-center justify-center text-secondary/50;
+}
+
+.custom-select-option-icon svg {
+  @apply size-3.5;
+}
+
+.custom-select-option.is-selected .custom-select-option-icon {
+  @apply text-primary;
+}
+
+/* Option text */
+
+.custom-select-option-label {
+  @apply text-xs leading-5 font-medium;
+}
+
+.custom-select-option-description {
+  @apply mt-0.5 text-[11px] leading-relaxed text-secondary/50;
+}
+
+.custom-select-empty {
+  @apply px-3 py-4 text-center text-xs text-secondary/50;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-select-trigger,
+  .custom-select-trigger-icon,
+  .custom-select-chevron,
+  .custom-select-dropdown,
+  .custom-select-option {
+    transition: none;
+  }
+}
