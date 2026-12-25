@@ -81,7 +81,6 @@ export const instructorCourseService = {
     signal?: AbortSignal,
   ): Promise<CourseSummaryDTO> {
     const formData = new FormData();
-
     formData.append("thumbnail", file);
 
     return apiRequest<CourseSummaryDTO>(
@@ -98,9 +97,7 @@ export const instructorCourseService = {
   deleteThumbnail(courseId: string): Promise<CourseSummaryDTO> {
     return apiRequest<CourseSummaryDTO>(
       COURSE_ENDPOINTS.THUMBNAIL(courseId),
-      {
-        method: "DELETE",
-      },
+      { method: "DELETE" },
       "required",
     );
   },

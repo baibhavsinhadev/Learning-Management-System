@@ -3,7 +3,11 @@ import { useRef, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
-import type { CourseFormValues, InstructorCourseDetailDTO } from "@/types";
+import type {
+  CourseFormValues,
+  CourseSummaryDTO,
+  InstructorCourseDetailDTO,
+} from "@/types";
 
 import useUnsavedChanges from "@/hooks/use-unsaved-changes";
 
@@ -26,6 +30,7 @@ import {
 
 import CourseBasics from "./course-basics";
 import EditorHeader from "./editor-header";
+import ThumbnailUpload from "./thumbnail-upload";
 
 import {
   EditorThumbnailOverview,
@@ -69,11 +74,9 @@ export default function CourseEditorForm({
   );
 
   const [errors, setErrors] = useState<CourseFormErrors>({});
-
   const [submitting, setSubmitting] = useState(false);
 
   const isEdit = Boolean(course);
-
   const isDirty = hasMetadataChanges(form, savedForm);
 
   useUnsavedChanges(isDirty || submitting);
@@ -95,6 +98,17 @@ export default function CourseEditorForm({
     }));
   };
 
+  const handleThumbnailUpdated = (updatedCourse: CourseSummaryDTO) => {
+    setCourse((previous) => {
+      if (!previous || previous._id !== updatedCourse._id) return previous;
+      return { ...previous, thumbnail: updatedCourse.thumbnail };
+    });
+
+    const thumbnail = updatedCourse.thumbnail ?? "";
+    setForm((previous) => ({ ...previous, thumbnail }));
+    setSavedForm((previous) => ({ ...previous, thumbnail }));
+  };
+
   const handleExit = () => {
     if (mutationLockRef.current) return;
 
@@ -114,7 +128,6 @@ export default function CourseEditorForm({
     if (mutationLockRef.current) return;
 
     const validationErrors = validateCourseForm(form);
-
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -162,18 +175,29 @@ export default function CourseEditorForm({
         payload,
       );
 
-      // Preserve curriculum data if the metadata
-      // endpoint returns only a course summary.
-      const nextCourse = {
-        ...course,
-        ...updatedCourse,
+      setCourse((previous) => {
+        if (!previous) return previous;
+
+        return {
+          ...previous,
+          title: updatedCourse.title,
+          description: updatedCourse.description,
+          category: updatedCourse.category,
+          level: updatedCourse.level,
+          price: updatedCourse.price,
+        };
+      });
+
+      const savedMetadata = {
+        title: updatedCourse.title,
+        description: updatedCourse.description,
+        category: updatedCourse.category,
+        level: updatedCourse.level,
+        price: centsToDollars(updatedCourse.price),
       };
 
-      const nextForm = toFormValues(nextCourse);
-
-      setCourse(nextCourse);
-      setForm(nextForm);
-      setSavedForm(nextForm);
+      setForm((previous) => ({ ...previous, ...savedMetadata }));
+      setSavedForm((previous) => ({ ...previous, ...savedMetadata }));
       setErrors({});
 
       toast.success("Changes saved", {
@@ -221,7 +245,18 @@ export default function CourseEditorForm({
           </div>
 
           <aside className="editor-sidebar">
-            <EditorThumbnailOverview course={course} />
+            {course ? (
+              <ThumbnailUpload
+                key={course._id}
+                courseId={course._id}
+                thumbnail={course.thumbnail}
+                status={course.status}
+                disabled={submitting}
+                onUpdated={handleThumbnailUpdated}
+              />
+            ) : (
+              <EditorThumbnailOverview />
+            )}
           </aside>
         </div>
       </form>

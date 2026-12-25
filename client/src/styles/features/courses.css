@@ -136,3 +136,19 @@
     @apply col-span-2;
   }
 }
+
+/* ========================================
+   THUMBNAIL MANAGEMENT
+======================================== */
+
+.thumbnail-pending-actions {
+  @apply flex flex-col gap-3 rounded-xl border border-primary/10 bg-primary/3 p-3;
+}
+
+.thumbnail-upload-btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.thumbnail-discard-btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-secondary/65 transition-colors hover:bg-zinc-50 hover:text-secondary disabled:cursor-not-allowed disabled:opacity-50;
+}

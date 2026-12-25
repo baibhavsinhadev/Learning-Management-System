@@ -1,17 +1,36 @@
+import { useState } from "react";
+
 import {
   ImageIcon,
   LightbulbIcon,
   CheckCircle2Icon,
   EyeIcon,
+  UploadCloudIcon,
+  LoaderCircleIcon,
+  XIcon,
 } from "lucide-react";
 
+import type { CourseStatus, CourseSummaryDTO } from "@/types";
+
 import MediaUpload from "@/components/ui/media-upload";
+import ConfirmDialog from "@/components/ui/confirm-dialog";
+
+import useObjectUrl from "@/hooks/use-object-url";
+import useUnsavedChanges from "@/hooks/use-unsaved-changes";
+
+import useThumbnailManager from "../hooks/use-thumbnail-manager";
+
+import {
+  THUMBNAIL_CONFIG,
+  THUMBNAIL_MESSAGES,
+} from "../constants/thumbnail.constants";
 
 interface ThumbnailUploadProps {
-  thumbnail: string;
-  uploading: boolean;
-  onUpload: (file: File) => Promise<void>;
-  onRemove: () => void;
+  courseId: string;
+  thumbnail: string | null;
+  status: CourseStatus;
+  disabled?: boolean;
+  onUpdated: (course: CourseSummaryDTO) => void;
 }
 
 const THUMBNAIL_GUIDELINES = [
@@ -22,11 +41,34 @@ const THUMBNAIL_GUIDELINES = [
 ];
 
 export default function ThumbnailUpload({
+  courseId,
   thumbnail,
-  uploading,
-  onUpload,
-  onRemove,
+  status,
+  disabled = false,
+  onUpdated,
 }: ThumbnailUploadProps) {
+  const [showRemoveDialog, setShowRemoveDialog] = useState(false);
+
+  const manager = useThumbnailManager({
+    courseId,
+    thumbnail,
+    status,
+    disabled,
+    onUpdated,
+  });
+
+  const previewUrl = useObjectUrl(manager.selectedFile);
+  const hasSelection = Boolean(manager.selectedFile);
+  const isDisabled = disabled || manager.isBusy || manager.requiresRefresh;
+
+  useUnsavedChanges(hasSelection || manager.isBusy);
+
+  const handleConfirmRemove = async () => {
+    await manager.removeThumbnail();
+
+    setShowRemoveDialog(false);
+  };
+
   return (
     <section className="editor-thumbnail-card">
       {/* Header */}
@@ -49,16 +91,111 @@ export default function ThumbnailUpload({
       {/* Upload section */}
       <div className="editor-thumbnail-body">
         <MediaUpload
+          key={thumbnail ?? "empty-thumbnail"}
           type="image"
           label="Thumbnail image"
-          value={thumbnail}
-          uploading={uploading}
-          onChange={onUpload}
-          onRemove={onRemove}
-          maxSize={5}
+          value={hasSelection ? previewUrl : (thumbnail ?? undefined)}
+          uploading={manager.operation === "uploading"}
+          disabled={isDisabled}
+          error={manager.error}
+          onChange={manager.selectFile}
+          onRemove={() => {
+            if (hasSelection) {
+              manager.discardSelection();
+            } else {
+              setShowRemoveDialog(true);
+            }
+          }}
+          removeDisabled={!hasSelection && !manager.canRemove}
+          removeDisabledReason={
+            !hasSelection && status === "published"
+              ? THUMBNAIL_MESSAGES.PUBLISHED_REMOVE_FORBIDDEN
+              : undefined
+          }
+          maxSize={THUMBNAIL_CONFIG.MAX_SIZE_MB}
           hint="Recommended size: 1280 × 720 pixels."
-          required
         />
+
+        {/* Pending image actions */}
+        {hasSelection && (
+          <div className="thumbnail-pending-actions">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-medium">
+                {manager.selectedFile?.name}
+              </p>
+
+              <p className="mt-1 text-[11px] text-secondary/50">
+                {manager.operation === "uploading"
+                  ? "Uploading image..."
+                  : "Selected image is not saved yet."}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={isDisabled}
+                onClick={manager.discardSelection}
+                className="thumbnail-discard-btn"
+              >
+                <XIcon className="size-3.5" />
+                Discard
+              </button>
+
+              <button
+                type="button"
+                disabled={isDisabled}
+                onClick={() => void manager.uploadThumbnail()}
+                className="thumbnail-upload-btn"
+              >
+                {manager.operation === "uploading" ? (
+                  <LoaderCircleIcon className="size-3.5 animate-spin" />
+                ) : (
+                  <UploadCloudIcon className="size-3.5" />
+                )}
+
+                {manager.operation === "uploading"
+                  ? "Uploading..."
+                  : thumbnail
+                    ? "Replace Image"
+                    : "Upload Image"}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Mutation status */}
+        {manager.operation === "removing" && (
+          <output className="flex items-center gap-2 text-xs text-secondary/60">
+            <LoaderCircleIcon className="size-3.5 animate-spin" />
+            Removing thumbnail...
+          </output>
+        )}
+
+        {manager.operation === "reconciling" && (
+          <output className="flex items-center gap-2 text-xs text-secondary/60">
+            <LoaderCircleIcon className="size-3.5 animate-spin" />
+            Checking saved thumbnail...
+          </output>
+        )}
+
+        {manager.requiresRefresh && (
+          <button
+            type="button"
+            disabled={manager.isBusy || disabled}
+            onClick={() => void manager.refreshThumbnail()}
+            className="text-xs font-medium text-primary hover:underline disabled:opacity-50"
+          >
+            Refresh thumbnail status
+          </button>
+        )}
+
+        {status === "published" && (
+          <p className="text-[11px] text-secondary/50">
+            Published courses require a thumbnail. You can replace it but cannot
+            remove it.
+          </p>
+        )}
 
         {/* Guidelines */}
         <div className="editor-thumbnail-guidelines">
@@ -88,9 +225,23 @@ export default function ThumbnailUpload({
       {/* Footer */}
       <div className="editor-thumbnail-footer">
         <EyeIcon className="size-4 shrink-0" strokeWidth={1.75} />
-
         <p>This image appears in the course catalog and course details page.</p>
       </div>
+
+      <ConfirmDialog
+        isOpen={showRemoveDialog}
+        title="Remove thumbnail?"
+        description="The current thumbnail will be removed from this course."
+        itemLabel="Course thumbnail"
+        itemName="Uploaded image"
+        confirmLabel="Remove Image"
+        holdDuration={1500}
+        isLoading={manager.isBusy}
+        onClose={() => {
+          if (!manager.isBusy) setShowRemoveDialog(false);
+        }}
+        onConfirm={handleConfirmRemove}
+      />
     </section>
   );
 }

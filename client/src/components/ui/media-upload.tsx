@@ -16,9 +16,11 @@ interface MediaUploadProps {
   value?: string;
   hint?: string;
   error?: string;
+  removeDisabledReason?: string;
   required?: boolean;
   disabled?: boolean;
   uploading?: boolean;
+  removeDisabled?: boolean;
   progress?: number;
   maxSize?: number;
   onChange: (file: File) => void | Promise<void>;
@@ -48,9 +50,11 @@ export default function MediaUpload({
   value,
   hint,
   error,
+  removeDisabledReason,
   required = false,
   disabled = false,
   uploading = false,
+  removeDisabled = false,
   progress,
   maxSize,
   onChange,
@@ -77,6 +81,11 @@ export default function MediaUpload({
 
     setLocalError("");
 
+    if (file.size === 0) {
+      setLocalError("The selected file is empty.");
+      return;
+    }
+
     if (!config.mimeTypes.includes(file.type)) {
       setLocalError(
         `Unsupported file format. Please upload ${config.formats}.`,
@@ -85,7 +94,7 @@ export default function MediaUpload({
     }
 
     if (file.size > sizeLimit * 1024 * 1024) {
-      setLocalError(`File size must not exceed ${sizeLimit} MB.`);
+      setLocalError(`File size must not exceed ${sizeLimit} MiB.`);
       return;
     }
 
@@ -99,7 +108,7 @@ export default function MediaUpload({
   };
 
   const handleRemove = () => {
-    if (isDisabled) return;
+    if (isDisabled || removeDisabled) return;
 
     setFileName("");
     setLocalError("");
@@ -223,11 +232,11 @@ export default function MediaUpload({
 
               <button
                 type="button"
-                disabled={isDisabled}
+                disabled={isDisabled || removeDisabled}
                 onClick={handleRemove}
-                className="media-upload-action media-upload-remove"
+                className="media-upload-action media-upload-remove disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label={`Remove ${type}`}
-                title={`Remove ${type}`}
+                title={removeDisabledReason ?? `Remove ${type}`}
               >
                 <Trash2Icon className="size-4" />
               </button>
