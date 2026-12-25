@@ -103,7 +103,7 @@ export async function deleteOwnedCourseLecture(
       status: COURSE_STATUSES.DRAFT,
       "lectures._id": lectureObjectId,
     },
-    
+
     { $pull: { lectures: { _id: lectureObjectId } } },
     { new: false, runValidators: true },
   )
