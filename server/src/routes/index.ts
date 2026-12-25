@@ -13,6 +13,7 @@ import authRouter from "#app/modules/auth/auth.routes";
 import courseRouter from "#app/modules/courses/course.routes";
 import lectureRouter from "#app/modules/lectures/lecture.routes";
 import enrollmentRouter from "#app/modules/enrollments/enrollment.routes";
+import instructorRouter from "#app/modules/instructors/instructor.routes";
 
 const router = Router();
 
@@ -64,5 +65,6 @@ router.use("/auth", authRouter);
 router.use("/courses", lectureRouter);
 router.use("/courses", courseRouter);
 router.use("/enrollments", enrollmentRouter);
+router.use("/instructor", instructorRouter);
 
 export default router;
