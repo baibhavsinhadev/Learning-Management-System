@@ -21,12 +21,14 @@ import {
   updateLectureController,
   replaceVideoController,
   deleteLectureController,
+  reorderLecturesController,
 } from "./controllers/index.js";
 
 import {
   createLectureSchema,
   lectureParamsSchema,
   updateLectureSchema,
+  reorderLecturesSchema,
 } from "./validation/index.js";
 
 const router = Router();
@@ -47,13 +49,29 @@ router.post(
   createLectureController,
 );
 
+// Reorder lectures
+router.patch(
+  "/:courseId/lectures/reorder",
+  requireAuth,
+  requireInstructor,
+  requireJsonContentType,
+  validate({
+    params: courseParamsSchema,
+    body: reorderLecturesSchema,
+  }),
+  reorderLecturesController,
+);
+
 // Update lecture metadata
 router.patch(
   "/:courseId/lectures/:lectureId",
   requireAuth,
   requireInstructor,
   requireJsonContentType,
-  validate({ params: lectureParamsSchema, body: updateLectureSchema }),
+  validate({
+    params: lectureParamsSchema,
+    body: updateLectureSchema,
+  }),
   updateLectureController,
 );
 

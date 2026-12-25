@@ -50,4 +50,7 @@ export const LECTURE_MESSAGES = {
 
   UNEXPECTED_VIDEO_FIELDS:
     "Video replacement does not accept additional fields.",
+
+  REORDER_CONFLICT:
+    "The curriculum has changed. Refresh the course and try reordering again.",
 } as const;

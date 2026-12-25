@@ -87,3 +87,10 @@ export interface ReplaceOwnedLectureVideoOptions extends OwnedLectureOptions {
   expectedPublicId: string;
   media: VerifiedLectureMedia;
 }
+
+export interface ReorderOwnedCourseLecturesOptions {
+  courseId: string;
+  instructorId: string;
+  expectedLectureIds: string[];
+  orderedLectureIds: string[];
+}

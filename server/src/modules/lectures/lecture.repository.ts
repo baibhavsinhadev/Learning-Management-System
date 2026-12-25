@@ -15,6 +15,7 @@ import type {
   UpdateOwnedLectureOptions,
   DeletedLectureSource,
   ReplaceOwnedLectureVideoOptions,
+  ReorderOwnedCourseLecturesOptions,
 } from "./lecture.types.js";
 
 export async function appendOwnedCourseLecture(
@@ -166,6 +167,100 @@ export async function replaceOwnedLectureVideo(
       },
     },
     { new: true, runValidators: true, ...(session ? { session } : {}) },
+  )
+    .select("_id lectures")
+    .lean<LectureCurriculumSource>()
+    .exec();
+}
+
+export async function reorderOwnedCourseLectures(
+  options: ReorderOwnedCourseLecturesOptions,
+): Promise<LectureCurriculumSource | null> {
+  const { courseId, instructorId, expectedLectureIds, orderedLectureIds } =
+    options;
+
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId)
+  ) {
+    return null;
+  }
+
+  if (
+    expectedLectureIds.length === 0 ||
+    expectedLectureIds.length !== orderedLectureIds.length ||
+    orderedLectureIds.length > LECTURE_LIMITS.MAX_PER_COURSE
+  ) {
+    return null;
+  }
+
+  if (
+    !expectedLectureIds.every((id) => isObjectIdOrHexString(id)) ||
+    !orderedLectureIds.every((id) => isObjectIdOrHexString(id))
+  ) {
+    return null;
+  }
+
+  const expectedIds = expectedLectureIds.map(
+    (id) => new mongoose.Types.ObjectId(id),
+  );
+
+  const orderedIds = orderedLectureIds.map(
+    (id) => new mongoose.Types.ObjectId(id),
+  );
+
+  const expectedSet = new Set(expectedIds.map((id) => id.toHexString()));
+  const orderedSet = new Set(orderedIds.map((id) => id.toHexString()));
+
+  if (
+    expectedSet.size !== expectedIds.length ||
+    orderedSet.size !== orderedIds.length ||
+    orderedIds.some((id) => !expectedSet.has(id.toHexString()))
+  ) {
+    return null;
+  }
+
+  // Match every lecture ID at its expected array position.
+  const expectedOrderFilter = Object.fromEntries(
+    expectedIds.map((id, index) => [`lectures.${index}._id`, id]),
+  );
+
+  return Course.findOneAndUpdate(
+    {
+      _id: courseId,
+      instructor: instructorId,
+
+      // Ensure no lectures have been added or removed.
+      lectures: mongoose.trusted({ $size: expectedIds.length }),
+
+      // Ensure the curriculum order has not changed.
+      ...expectedOrderFilter,
+    },
+    [
+      {
+        $set: {
+          lectures: {
+            $map: {
+              input: { $literal: orderedIds },
+              as: "lectureId",
+              in: {
+                $arrayElemAt: [
+                  {
+                    $filter: {
+                      input: "$lectures",
+                      as: "lecture",
+                      cond: { $eq: ["$$lecture._id", "$$lectureId"] },
+                    },
+                  },
+                  0,
+                ],
+              },
+            },
+          },
+        },
+      },
+    ],
+    { new: true, updatePipeline: true },
   )
     .select("_id lectures")
     .lean<LectureCurriculumSource>()
