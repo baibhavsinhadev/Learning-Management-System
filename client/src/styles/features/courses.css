@@ -152,3 +152,28 @@
 .thumbnail-discard-btn {
   @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-secondary/65 transition-colors hover:bg-zinc-50 hover:text-secondary disabled:cursor-not-allowed disabled:opacity-50;
 }
+
+/* ========================================
+   CURRICULUM ACTIONS
+======================================== */
+
+.editor-lecture-actions {
+  @apply flex flex-wrap items-center justify-end gap-2 border-t border-zinc-100 px-4 py-3;
+}
+
+.editor-lecture-action {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-secondary/65 transition-colors hover:border-primary/20 hover:bg-primary/5 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.editor-lecture-move:disabled,
+.editor-lecture-delete:disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+
+.editor-lecture-action:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+.editor-lecture-preview:has(input:disabled) {
+  @apply cursor-not-allowed opacity-50;
+}

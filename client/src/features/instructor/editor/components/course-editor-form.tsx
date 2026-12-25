@@ -7,6 +7,7 @@ import type {
   CourseFormValues,
   CourseSummaryDTO,
   InstructorCourseDetailDTO,
+  LectureMutationResult,
 } from "@/types";
 
 import useUnsavedChanges from "@/hooks/use-unsaved-changes";
@@ -31,6 +32,7 @@ import {
 import CourseBasics from "./course-basics";
 import EditorHeader from "./editor-header";
 import ThumbnailUpload from "./thumbnail-upload";
+import CurriculumEditor from "./curriculum-editor";
 
 import {
   EditorThumbnailOverview,
@@ -107,6 +109,19 @@ export default function CourseEditorForm({
     const thumbnail = updatedCourse.thumbnail ?? "";
     setForm((previous) => ({ ...previous, thumbnail }));
     setSavedForm((previous) => ({ ...previous, thumbnail }));
+  };
+
+  const handleCurriculumUpdated = (result: LectureMutationResult) => {
+    setCourse((previous) => {
+      if (!previous) return previous;
+
+      return {
+        ...previous,
+        lectures: result.lectures,
+        lectureCount: result.lectureCount,
+        totalDurationSeconds: result.totalDurationSeconds,
+      };
+    });
   };
 
   const handleExit = () => {
@@ -241,7 +256,19 @@ export default function CourseEditorForm({
               onChange={handleChange}
             />
 
-            <EditorCurriculumOverview course={course} />
+            {course ? (
+              <CurriculumEditor
+                key={course._id}
+                courseId={course._id}
+                status={course.status}
+                lectures={course.lectures}
+                totalDurationSeconds={course.totalDurationSeconds}
+                disabled={submitting}
+                onUpdated={handleCurriculumUpdated}
+              />
+            ) : (
+              <EditorCurriculumOverview />
+            )}
           </div>
 
           <aside className="editor-sidebar">

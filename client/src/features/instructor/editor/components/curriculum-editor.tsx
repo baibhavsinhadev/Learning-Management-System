@@ -1,320 +1,229 @@
-import type { LectureDraft } from "@/types";
-
 import { useState } from "react";
-import { PlusIcon, VideoIcon, LockOpenIcon, RotateCcwIcon } from "lucide-react";
-import { toast } from "sonner";
 
-import FloatingInput from "@/components/ui/floating-input";
-import MediaUpload from "@/components/ui/media-upload";
+import { VideoIcon, LoaderCircleIcon, AlertCircleIcon } from "lucide-react";
+
+import type {
+  CourseStatus,
+  InstructorLectureDTO,
+  LectureMutationResult,
+} from "@/types";
+
+import ConfirmDialog from "@/components/ui/confirm-dialog";
+
+import { formatCourseDuration } from "@/utils/duration";
+
+import useUnsavedChanges from "@/hooks/use-unsaved-changes";
+
+import useCurriculumManager from "../hooks/use-curriculum-manager";
+
+import { CURRICULUM_LIMITS } from "../constants/curriculum.constants";
 
 import LectureRow from "./lecture-row";
+import AddLectureForm from "./add-lecture-form";
+import ReplaceLectureVideo from "./replace-lecture-video";
+import InstructorLecturePreview from "./instructor-lecture-preview";
 
-const INITIAL_DRAFT = {
-  title: "",
-  videoUrl: "",
-  duration: "10 mins",
-  freePreview: false,
-};
+interface CurriculumEditorProps {
+  courseId: string;
+  status: CourseStatus;
+  lectures: InstructorLectureDTO[];
+  totalDurationSeconds: number;
+  disabled?: boolean;
 
-interface CurriculamEditorProps {
-  lectures: LectureDraft[];
-  uploadingVideo: boolean;
-  onChange: (lectures: LectureDraft[]) => void;
-  onUploadVideo: (file: File) => Promise<string | null>;
+  onUpdated: (result: LectureMutationResult) => void;
 }
 
-export default function CurriculamEditor({
+export default function CurriculumEditor({
+  courseId,
+  status,
   lectures,
-  uploadingVideo,
-  onChange,
-  onUploadVideo,
-}: CurriculamEditorProps) {
-  const [draft, setDraft] = useState(INITIAL_DRAFT);
+  totalDurationSeconds,
+  disabled = false,
+  onUpdated,
+}: CurriculumEditorProps) {
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const handleDraftChange = <K extends keyof typeof INITIAL_DRAFT>(
-    key: K,
-    value: (typeof INITIAL_DRAFT)[K],
-  ) => {
-    setDraft((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
+  const [replaceId, setReplaceId] = useState<string | null>(null);
 
-  const handleVideoUpload = async (file: File) => {
-    const url = await onUploadVideo(file);
-    if (!url) return;
+  const [previewId, setPreviewId] = useState<string | null>(null);
 
-    handleDraftChange("videoUrl", url);
-  };
+  const manager = useCurriculumManager({
+    courseId,
+    lectures,
+    disabled,
+    onUpdated,
+  });
 
-  const handleResetDraft = () => {
-    if (uploadingVideo) return;
-    setDraft({ ...INITIAL_DRAFT });
-  };
+  const lectureToDelete = lectures.find((lecture) => lecture._id === deleteId);
 
-  const handleAddLecture = (): void => {
-    if (uploadingVideo) {
-      toast.warning("Upload in progress", {
-        description: "Please wait for the video upload to finish.",
-      });
-
-      return;
-    }
-
-    if (!draft.title.trim()) {
-      toast.error("Lecture title is required", {
-        description: "Enter a descriptive title for your lesson.",
-      });
-
-      return;
-    }
-
-    if (!draft.duration.trim()) {
-      toast.error("Lecture duration is required");
-
-      return;
-    }
-
-    if (!draft.videoUrl) {
-      toast.error("Lecture video is required", {
-        description: "Upload a video before adding this lesson.",
-      });
-
-      return;
-    }
-
-    const newLecture: LectureDraft = {
-      title: draft.title.trim(),
-      duration: draft.duration.trim(),
-      videoUrl: draft.videoUrl,
-      freePreview: draft.freePreview,
-    };
-
-    onChange([...lectures, newLecture]);
-    setDraft({ ...INITIAL_DRAFT });
-
-    toast.success("Lesson added", {
-      description: `"${newLecture.title}" has been added to your curriculum.`,
-    });
-  };
-
-  const canAddLecture = Boolean(
-    draft.title.trim() &&
-    draft.duration.trim() &&
-    draft.videoUrl &&
-    !uploadingVideo,
+  const lectureToReplace = lectures.find(
+    (lecture) => lecture._id === replaceId,
   );
 
-  const isDraftDirty =
-    draft.title !== INITIAL_DRAFT.title ||
-    draft.duration !== INITIAL_DRAFT.duration ||
-    draft.videoUrl !== INITIAL_DRAFT.videoUrl ||
-    draft.freePreview !== INITIAL_DRAFT.freePreview;
+  const lectureToPreview = lectures.find(
+    (lecture) => lecture._id === previewId,
+  );
 
-  const updateLecture = (index: number, updates: Partial<LectureDraft>) => {
-    onChange(
-      lectures.map((lecture, idx) =>
-        idx === index ? { ...lecture, ...updates } : lecture,
-      ),
-    );
-  };
+  const isDisabled = disabled || manager.isBusy || manager.requiresRefresh;
 
-  const removeLecture = (index: number) => {
-    onChange(lectures.filter((_, idx) => idx !== index));
-  };
+  const canDelete = status === "draft";
 
-  const handleMoveLecture = (index: number, direction: "up" | "down"): void => {
-    const target = direction === "up" ? index - 1 : index + 1;
-    if (target < 0 || target >= lectures.length) {
+  const isAtCapacity = lectures.length >= CURRICULUM_LIMITS.MAX_LECTURES;
+
+  useUnsavedChanges(manager.isBusy);
+
+  const handleConfirmDelete = async () => {
+    if (!lectureToDelete || !canDelete) {
       return;
     }
 
-    const next = [...lectures];
-    const currentLecture = next[index];
-    const targetLecture = next[target];
+    await manager.deleteLecture(lectureToDelete._id);
 
-    if (!currentLecture || !targetLecture) {
-      return;
-    }
-
-    next[index] = targetLecture;
-    next[target] = currentLecture;
-
-    onChange(next);
+    setDeleteId(null);
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+    <section className="space-y-5">
+      {/* Curriculum header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-medium">
-            Curriculam & Lessons ({lectures.length})
-          </h2>
+          <h2 className="font-medium">Course Curriculum</h2>
 
-          <p className="mt-0.5 text-xs text-secondary/65">
-            Organize lessons and reorder lectures with up/down arrows
+          <p className="mt-1 text-xs text-secondary/55">
+            Organize your course content and video lessons.
           </p>
+        </div>
+
+        <div className="rounded-lg bg-primary/5 px-3 py-2 text-xs font-medium text-primary">
+          {lectures.length} lessons
+          {" · "}
+          {formatCourseDuration(totalDurationSeconds)}
         </div>
       </div>
 
-      <div className="space-y-2.5">
-        {lectures.length === 0 ? (
-          <div className="editor-lecture-empty">
-            <div className="editor-lecture-empty-icon">
-              <VideoIcon className="size-6" strokeWidth={1.5} />
-            </div>
+      {/* Mutation feedback */}
+      {manager.isBusy && (
+        <output className="flex items-center gap-2 text-xs text-secondary/60">
+          <LoaderCircleIcon className="size-4 animate-spin" />
 
-            <h3 className="text-sm font-semibold text-secondary">
-              No lessons added yet
-            </h3>
+          {manager.operation?.type === "reconciling"
+            ? "Checking saved curriculum..."
+            : "Updating curriculum..."}
+        </output>
+      )}
 
-            <p className="mt-1 max-w-64 text-xs leading-relaxed text-secondary/50">
-              Start building your curriculum by adding your first video lesson.
-            </p>
-          </div>
-        ) : (
-          lectures.map((lecture, index) => (
-            <LectureRow
-              key={lecture._id}
-              lecture={lecture}
-              index={index}
-              totalLectures={lectures.length}
-              onChange={(updates) => updateLecture(index, updates)}
-              onMove={(direction) => handleMoveLecture(index, direction)}
-              onRemove={() => removeLecture(index)}
-            />
-          ))
-        )}
-      </div>
+      {manager.error && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-red-100 bg-red-50 p-3">
+          <AlertCircleIcon className="size-4 shrink-0 text-red-600" />
 
-      <section className="editor-add-lesson">
-        {/* Header */}
-        <div className="editor-add-lesson-header">
-          <div className="editor-add-lesson-icon">
-            <PlusIcon className="size-5" strokeWidth={1.75} />
-          </div>
+          <p className="min-w-0 flex-1 text-xs text-red-700">{manager.error}</p>
 
-          <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-secondary">
-              Add New Lesson
-            </h3>
-
-            <p className="mt-0.5 text-xs text-secondary/50">
-              Create a new video lesson for your curriculum.
-            </p>
-          </div>
-
-          <span className="editor-add-lesson-badge">
-            Lesson {String(lectures.length + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        {/* Lesson information */}
-        <div className="editor-add-lesson-body">
-          <div className="editor-add-lesson-fields">
-            <FloatingInput
-              label="Lecture title"
-              type="text"
-              value={draft.title}
-              onChange={(event) =>
-                handleDraftChange("title", event.target.value)
-              }
-              hint="Give your lesson a descriptive title."
-              maxLength={150}
-            />
-
-            <FloatingInput
-              label="Duration"
-              type="text"
-              value={draft.duration}
-              onChange={(event) =>
-                handleDraftChange("duration", event.target.value)
-              }
-              hint="e.g. 10 mins"
-              maxLength={30}
-            />
-          </div>
-
-          {/* Video upload */}
-          <MediaUpload
-            type="video"
-            label="Lecture video"
-            value={draft.videoUrl}
-            uploading={uploadingVideo}
-            onChange={handleVideoUpload}
-            onRemove={() => handleDraftChange("videoUrl", "")}
-            hint="Upload the video recording for this lesson."
-            maxSize={100}
-            required
-          />
-
-          {/* Free preview setting */}
-          <label className="editor-add-lesson-preview">
-            <div
-              className={`editor-add-lesson-preview-icon ${
-                draft.freePreview ? "is-active" : ""
-              }`}
+          {manager.requiresRefresh && (
+            <button
+              type="button"
+              disabled={manager.isBusy || disabled}
+              onClick={() => void manager.refresh()}
+              className="text-xs font-medium text-primary hover:underline"
             >
-              <LockOpenIcon className="size-4" />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-secondary">
-                Enable free preview
-              </p>
-
-              <p className="mt-1 text-[11px] leading-relaxed text-secondary/50">
-                Allow students to watch this lesson without enrolling.
-              </p>
-            </div>
-
-            <input
-              type="checkbox"
-              role="switch"
-              aria-checked={draft.freePreview}
-              checked={draft.freePreview}
-              onChange={(event) =>
-                handleDraftChange("freePreview", event.target.checked)
-              }
-              className="editor-lecture-switch-input"
-            />
-
-            <span className="editor-lecture-switch" aria-hidden="true">
-              <span className="editor-lecture-switch-thumb" />
-            </span>
-          </label>
+              Refresh curriculum
+            </button>
+          )}
         </div>
+      )}
 
-        {/* Actions */}
-        <div className="editor-add-lesson-footer">
-          <p className="text-[11px] text-secondary/45">
-            Lessons can be reordered after adding.
+      {/* Persisted lectures */}
+      {lectures.length > 0 ? (
+        <div className="space-y-3">
+          {lectures.map((lecture, index) => (
+            <div key={lecture._id} className="space-y-3">
+              <LectureRow
+                lecture={lecture}
+                index={index}
+                totalLectures={lectures.length}
+                disabled={isDisabled}
+                canDelete={canDelete}
+                onUpdate={(input) => manager.updateLecture(lecture._id, input)}
+                onMove={(direction) =>
+                  void manager.moveLecture(lecture._id, direction)
+                }
+                onRemove={() => setDeleteId(lecture._id)}
+                onPreview={() => setPreviewId(lecture._id)}
+                onReplace={() => setReplaceId(lecture._id)}
+              />
+
+              {lectureToReplace?._id === lecture._id && (
+                <ReplaceLectureVideo
+                  title={lecture.title}
+                  disabled={isDisabled}
+                  uploading={
+                    manager.operation?.type === "replacing" &&
+                    manager.operation.lectureId === lecture._id
+                  }
+                  onClose={() => setReplaceId(null)}
+                  onReplace={(file) => manager.replaceVideo(lecture._id, file)}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-200 px-5 py-10 text-center">
+          <VideoIcon className="size-8 text-secondary/25" />
+
+          <h3 className="text-sm font-medium">No lectures yet</h3>
+
+          <p className="text-xs text-secondary/50">
+            Add your first video lesson below.
           </p>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={handleResetDraft}
-              disabled={!isDraftDirty || uploadingVideo}
-              className="btn-reset-lesson"
-            >
-              <RotateCcwIcon className="size-3.5" />
-              Reset fields
-            </button>
-
-            <button
-              type="button"
-              onClick={handleAddLecture}
-              disabled={!canAddLecture}
-              className="btn-add-lesson"
-            >
-              <PlusIcon className="size-4" />
-              Add Lesson
-            </button>
-          </div>
         </div>
-      </section>
-    </div>
+      )}
+
+      {status === "published" && (
+        <p className="text-xs text-secondary/50">
+          Lecture deletion is unavailable for published courses.
+        </p>
+      )}
+
+      {/* New lecture */}
+      <AddLectureForm
+        disabled={isDisabled || isAtCapacity}
+        uploading={manager.operation?.type === "creating"}
+        onCreate={manager.createLecture}
+      />
+
+      {isAtCapacity && (
+        <p className="text-xs text-secondary/60">
+          Maximum curriculum capacity reached: 200 lectures.
+        </p>
+      )}
+
+      {/* Delete confirmation */}
+      <ConfirmDialog
+        isOpen={Boolean(lectureToDelete)}
+        title="Delete lecture?"
+        description="This lecture will be permanently removed from the course."
+        itemLabel="Lecture to delete"
+        itemName={lectureToDelete?.title}
+        confirmLabel="Delete Lecture"
+        holdDuration={1500}
+        isLoading={manager.isBusy}
+        onClose={() => {
+          if (!manager.isBusy) {
+            setDeleteId(null);
+          }
+        }}
+        onConfirm={handleConfirmDelete}
+      />
+
+      {/* Authorized playback */}
+      {lectureToPreview && (
+        <InstructorLecturePreview
+          key={lectureToPreview._id}
+          courseId={courseId}
+          lecture={lectureToPreview}
+          onClose={() => setPreviewId(null)}
+        />
+      )}
+    </section>
   );
 }
