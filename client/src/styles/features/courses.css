@@ -76,3 +76,35 @@
 .course-empty-icon {
   @apply mb-4 flex size-14 items-center justify-center rounded-2xl border border-indigo-100 bg-indigo-50 text-primary;
 }
+
+.course-pagination-button {
+  @apply flex size-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-sm font-medium text-secondary transition-colors;
+}
+
+.course-pagination-button:hover:not(:disabled) {
+  @apply border-primary/30 bg-primary/5 text-primary;
+}
+
+.course-pagination-button:disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+
+.course-pagination-button.course-pagination-active {
+  @apply border-primary bg-primary text-white;
+}
+
+.course-pagination-button.course-pagination-active:hover {
+  @apply border-primary bg-primary text-white;
+}
+
+.course-pagination-button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+.course-filter-select {
+  @apply min-h-9 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-secondary transition-colors outline-none;
+}
+
+.course-filter-select:focus-visible {
+  @apply border-primary ring-2 ring-primary/10;
+}

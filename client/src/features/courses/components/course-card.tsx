@@ -1,16 +1,27 @@
-import type { Course, CourseProgressSummary } from "@/types";
+import type { Course, CourseCatalogDTO, CourseProgressSummary } from "@/types";
 
-import { BookOpenIcon } from "lucide-react";
+import { BookOpenIcon, ImageIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { formatCoursePrice } from "@/utils/price.ts";
+
+type CourseCardData = (Course | CourseCatalogDTO) &
+  Partial<CourseProgressSummary>;
+
 interface CourseCardProps {
-  course: Course & Partial<CourseProgressSummary>;
+  course: CourseCardData;
   isEnrolled?: boolean;
 }
 
 export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
-  const lectureCount = course.lectures?.length || 0;
-  const isFree = course.price === 0;
+  const lectureCount =
+    "lectureCount" in course ? course.lectureCount : course.lectures.length;
+
+  const priceInCents =
+    "currency" in course ? course.price : Math.round(course.price * 100);
+
+  const isFree = priceInCents === 0;
+  const formattedPrice = formatCoursePrice(priceInCents);
 
   return (
     <Link
@@ -19,12 +30,18 @@ export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
     >
       <div>
         <div className="relative aspect-video w-full overflow-hidden bg-secondary/5">
-          <img
-            src={course.thumbnail}
-            alt={`${course.title} thumbnail`}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-            loading="lazy"
-          />
+          {course.thumbnail ? (
+            <img
+              src={course.thumbnail}
+              alt={`${course.title} thumbnail`}
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-zinc-100">
+              <ImageIcon className="size-10 text-zinc-300" aria-hidden="true" />
+            </div>
+          )}
 
           <div className="absolute top-3 right-3">
             <span className="rounded-full border border-zinc-100 bg-zinc-50 px-2 py-0.5 text-[10px] font-medium text-secondary/80">
@@ -81,7 +98,7 @@ export default function CourseCard({ course, isEnrolled }: CourseCardProps) {
               </span>
             ) : (
               <span className="text-sm font-medium tabular-nums">
-                ${course.price}
+                {formattedPrice}
               </span>
             )}
           </div>
