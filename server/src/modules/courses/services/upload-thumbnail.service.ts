@@ -9,10 +9,19 @@ import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 import {
   MEDIA_RESOURCE_TYPES,
   MEDIA_DELIVERY_TYPES,
+  MEDIA_UPLOAD_PURPOSES,
 } from "#app/modules/media/media.constants";
 
-import { uploadImage } from "#app/modules/media/services/index";
-import { cleanupMedia } from "#app/modules/media/utils/cleanup-media";
+import {
+  uploadImage,
+  reserveMediaUpload,
+} from "#app/modules/media/services/index";
+
+import {
+  confirmReservedUpload,
+  commitReservedUpload,
+} from "#app/modules/media/utils/upload-intent";
+
 import { enqueueMediaCleanup } from "#app/modules/media/media-cleanup.repository";
 
 import { COURSE_MESSAGES } from "../course.constants.js";
@@ -42,89 +51,90 @@ async function uploadCourseThumbnail(
   }
 
   const course = await findOwnedCourse(courseId, auth.userId);
-
   if (!course) {
     throw AppError.notFound(COURSE_MESSAGES.NOT_FOUND);
   }
 
   const previousPublicId = course.thumbnail?.publicId ?? null;
 
-  // External upload must remain outside the transaction.
-  const uploadedImage = await uploadImage({
+  const reservation = await reserveMediaUpload({
     courseId,
-    filePath,
+    instructorId: auth.userId,
+    purpose: MEDIA_UPLOAD_PURPOSES.COURSE_THUMBNAIL,
   });
 
-  const thumbnail: CourseMedia = {
-    publicId: uploadedImage.publicId,
-    url: uploadedImage.url,
-  };
+  try {
+    const uploadedImage = await uploadImage({
+      courseId,
+      filePath,
+      publicId: reservation.publicId,
+    });
 
-  const updatedCourse = await runInTransaction(async (session) => {
-    const updated = await updateOwnedCourseThumbnail(
-      {
-        courseId,
-        instructorId: auth.userId,
-        expectedPublicId: previousPublicId,
-        thumbnail,
-      },
-      session,
-    );
+    await confirmReservedUpload(reservation.intentId);
 
-    if (!updated) {
-      return null;
-    }
+    const thumbnail: CourseMedia = {
+      publicId: uploadedImage.publicId,
+      url: uploadedImage.url,
+    };
 
-    if (previousPublicId) {
-      await enqueueMediaCleanup(
+    const updatedCourse = await runInTransaction(async (session) => {
+      await commitReservedUpload(reservation.intentId, session);
+
+      const updated = await updateOwnedCourseThumbnail(
         {
-          publicId: previousPublicId,
-          resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
-          deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
+          courseId,
+          instructorId: auth.userId,
+          expectedPublicId: previousPublicId,
+          thumbnail,
         },
         session,
       );
-    }
 
-    return updated;
-  }).catch((error: unknown) => {
+      if (!updated) {
+        throw AppError.conflict(COURSE_MESSAGES.THUMBNAIL_UPDATE_CONFLICT);
+      }
+
+      if (previousPublicId) {
+        await enqueueMediaCleanup(
+          {
+            publicId: previousPublicId,
+            resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
+            deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
+          },
+          session,
+        );
+      }
+
+      return updated;
+    });
+
+    logger.info(
+      {
+        event: "course.thumbnail.upload.completed",
+        courseId,
+        instructorId: auth.userId,
+        intentId: reservation.intentId,
+        publicId: thumbnail.publicId,
+        replaced: previousPublicId !== null,
+      },
+      COURSE_MESSAGES.THUMBNAIL_UPLOAD_SUCCESS,
+    );
+
+    return toCourseSummaryDTO(updatedCourse);
+  } catch (error) {
     logger.error(
       {
         err: error,
-        event: "course.thumbnail.persistence.uncertain",
+        event: "course.thumbnail.upload.incomplete",
         courseId,
-        publicId: thumbnail.publicId,
-        previousPublicId,
+        intentId: reservation.intentId,
+        publicId: reservation.publicId,
       },
-      "Thumbnail persistence requires reconciliation.",
+      "Thumbnail upload requires reconciliation.",
     );
 
     throw error;
-  });
-
-  // The transaction completed without updating the course.
-  if (!updatedCourse) {
-    await cleanupMedia({
-      publicId: thumbnail.publicId,
-      resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
-      deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
-    });
-
-    throw AppError.conflict(COURSE_MESSAGES.THUMBNAIL_UPDATE_CONFLICT);
   }
-
-  logger.info(
-    {
-      event: "course.thumbnail.upload.completed",
-      courseId,
-      instructorId: auth.userId,
-      publicId: thumbnail.publicId,
-      replaced: previousPublicId !== null,
-    },
-    COURSE_MESSAGES.THUMBNAIL_UPLOAD_SUCCESS,
-  );
-
-  return toCourseSummaryDTO(updatedCourse);
 }
 
 export default uploadCourseThumbnail;

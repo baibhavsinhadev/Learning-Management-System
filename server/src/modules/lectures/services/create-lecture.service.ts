@@ -4,13 +4,17 @@ import { USER_ROLES } from "#app/constants/roles.constants";
 
 import { AppError } from "#app/lib/app-error";
 import { getLogger } from "#app/lib/request-context";
+import { runInTransaction } from "#app/lib/transaction";
 
 import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 
 import { COURSE_MESSAGES } from "#app/modules/courses/course.constants";
 import { findOwnedCourse } from "#app/modules/courses/course.repository";
 
+import { commitReservedUpload } from "#app/modules/media/utils/upload-intent";
+
 import { LECTURE_LIMITS, LECTURE_MESSAGES } from "../lecture.constants.js";
+
 import { appendOwnedCourseLecture } from "../lecture.repository.js";
 import { toLectureMutationResult } from "../lecture.mapper.js";
 
@@ -31,6 +35,7 @@ async function createInstructorLecture(
   input: CreateLectureBody,
   media: VerifiedLectureMedia,
   auth: AuthenticationContext,
+  intentId: string,
 ): Promise<LectureMutationResult> {
   const logger = getLogger();
 
@@ -65,15 +70,20 @@ async function createInstructorLecture(
     durationSeconds: verifiedMedia.data.durationSeconds,
   };
 
-  const updatedCourse = await appendOwnedCourseLecture({
-    courseId,
-    instructorId: auth.userId,
-    lecture,
-  });
+  const updatedCourse = await runInTransaction(async (session) => {
+    await commitReservedUpload(intentId, session);
 
-  if (!updatedCourse) {
-    throw AppError.conflict(LECTURE_MESSAGES.CREATION_CONFLICT);
-  }
+    const updated = await appendOwnedCourseLecture(
+      { courseId, instructorId: auth.userId, lecture },
+      session,
+    );
+
+    if (!updated) {
+      throw AppError.conflict(LECTURE_MESSAGES.CREATION_CONFLICT);
+    }
+
+    return updated;
+  });
 
   logger.info(
     {
@@ -81,6 +91,7 @@ async function createInstructorLecture(
       courseId,
       lectureId: lecture._id.toString(),
       instructorId: auth.userId,
+      intentId,
     },
     LECTURE_MESSAGES.CREATION_SUCCESS,
   );

@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import { isObjectIdOrHexString } from "mongoose";
 
 import { getCloudinary } from "#app/config/cloudinary";
@@ -21,17 +19,22 @@ async function uploadImage(input: UploadMediaInput): Promise<UploadedImage> {
   const cloudinary = getCloudinary();
   const logger = getLogger();
 
-  const { filePath, courseId } = input;
+  const { filePath, courseId, publicId } = input;
 
   if (!isObjectIdOrHexString(courseId)) {
     throw AppError.badRequest("Invalid course identifier.");
+  }
+
+  const expectedPrefix = `${MEDIA_FOLDERS.COURSE_THUMBNAILS}/${courseId}/`;
+  if (!publicId.startsWith(expectedPrefix)) {
+    throw AppError.badRequest("Invalid reserved image public ID.");
   }
 
   try {
     const result = await cloudinary.uploader.upload(filePath, {
       resource_type: MEDIA_RESOURCE_TYPES.IMAGE,
       type: MEDIA_DELIVERY_TYPES.PUBLIC,
-      public_id: `${MEDIA_FOLDERS.COURSE_THUMBNAILS}/${courseId}/${randomUUID()}`,
+      public_id: publicId,
       overwrite: false,
       allowed_formats: ["jpg", "jpeg", "png", "webp"],
 
@@ -46,18 +49,22 @@ async function uploadImage(input: UploadMediaInput): Promise<UploadedImage> {
       format: "webp",
     });
 
+    if (result.public_id !== publicId) {
+      throw new Error("Cloudinary returned an unexpected image public ID.");
+    }
+
     logger.info(
       {
         event: "media.image.uploaded",
         courseId,
-        publicId: result.public_id,
+        publicId,
         bytes: result.bytes,
       },
       MEDIA_MESSAGES.IMAGE_UPLOAD_SUCCESS,
     );
 
     return {
-      publicId: result.public_id,
+      publicId,
       url: result.secure_url,
       width: result.width,
       height: result.height,
@@ -70,6 +77,7 @@ async function uploadImage(input: UploadMediaInput): Promise<UploadedImage> {
         err: error,
         event: "media.image.upload.failed",
         courseId,
+        publicId,
       },
       MEDIA_MESSAGES.UPLOAD_FAILED,
     );

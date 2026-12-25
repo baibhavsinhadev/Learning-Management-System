@@ -8,7 +8,14 @@ import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 import { COURSE_MESSAGES } from "#app/modules/courses/course.constants";
 import { findOwnedCourse } from "#app/modules/courses/course.repository";
 
-import { uploadVideo } from "#app/modules/media/services/index";
+import { MEDIA_UPLOAD_PURPOSES } from "#app/modules/media/media.constants";
+
+import {
+  uploadVideo,
+  reserveMediaUpload,
+} from "#app/modules/media/services/index";
+
+import { confirmReservedUpload } from "#app/modules/media/utils/upload-intent";
 
 import { LECTURE_LIMITS, LECTURE_MESSAGES } from "../lecture.constants.js";
 
@@ -27,6 +34,7 @@ async function uploadInstructorLecture(
   auth: AuthenticationContext,
 ): Promise<LectureMutationResult> {
   const logger = getLogger();
+
   const { courseId, filePath, metadata } = input;
 
   if (auth.user.role !== USER_ROLES.INSTRUCTOR) {
@@ -43,35 +51,44 @@ async function uploadInstructorLecture(
   }
 
   const validatedMetadata = createLectureSchema.parse(metadata);
-  const uploadedVideo = await uploadVideo({
+
+  const reservation = await reserveMediaUpload({
     courseId,
-    filePath,
+    instructorId: auth.userId,
+    purpose: MEDIA_UPLOAD_PURPOSES.LECTURE_CREATION,
   });
 
-  const media: VerifiedLectureMedia = {
-    video: {
-      publicId: uploadedVideo.publicId,
-      url: uploadedVideo.url,
-    },
-    durationSeconds: uploadedVideo.durationSeconds,
-  };
-
   try {
+    const uploadedVideo = await uploadVideo({
+      courseId,
+      filePath,
+      publicId: reservation.publicId,
+    });
+
+    await confirmReservedUpload(reservation.intentId);
+
+    const media: VerifiedLectureMedia = {
+      video: { publicId: uploadedVideo.publicId, url: uploadedVideo.url },
+      durationSeconds: uploadedVideo.durationSeconds,
+    };
+
     return await createInstructorLecture(
       courseId,
       validatedMetadata,
       media,
       auth,
+      reservation.intentId,
     );
   } catch (error) {
     logger.error(
       {
         err: error,
-        event: "lecture.upload.persistence.failed",
+        event: "lecture.upload.incomplete",
         courseId,
-        publicId: media.video.publicId,
+        intentId: reservation.intentId,
+        publicId: reservation.publicId,
       },
-      "Uploaded lecture media requires reconciliation.",
+      "Lecture upload requires reconciliation.",
     );
 
     throw error;

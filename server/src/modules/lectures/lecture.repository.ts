@@ -19,6 +19,7 @@ import type {
 
 export async function appendOwnedCourseLecture(
   options: AppendLectureOptions,
+  session?: ClientSession,
 ): Promise<LectureCurriculumSource | null> {
   const { courseId, instructorId, lecture } = options;
 
@@ -30,7 +31,6 @@ export async function appendOwnedCourseLecture(
   }
 
   const limitPath = `lectures.${LECTURE_LIMITS.MAX_PER_COURSE - 1}`;
-
   return Course.findOneAndUpdate(
     {
       _id: courseId,
@@ -39,7 +39,7 @@ export async function appendOwnedCourseLecture(
     },
 
     { $push: { lectures: lecture } },
-    { new: true, runValidators: true },
+    { new: true, runValidators: true, ...(session ? { session } : {}) },
   )
     .select("_id lectures")
     .lean<LectureCurriculumSource>()

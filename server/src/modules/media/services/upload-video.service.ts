@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import { isObjectIdOrHexString } from "mongoose";
 
 import { getCloudinary } from "#app/config/cloudinary";
@@ -18,23 +16,26 @@ import {
 
 import type { UploadMediaInput, UploadedVideo } from "../media.types.js";
 
-import deleteMedia from "./delete-media.service.js";
-
 async function uploadVideo(input: UploadMediaInput): Promise<UploadedVideo> {
   const cloudinary = getCloudinary();
   const logger = getLogger();
 
-  const { filePath, courseId } = input;
+  const { filePath, courseId, publicId } = input;
 
   if (!isObjectIdOrHexString(courseId)) {
     throw AppError.badRequest("Invalid course identifier.");
+  }
+
+  const expectedPrefix = `${MEDIA_FOLDERS.LECTURE_VIDEOS}/${courseId}/`;
+  if (!publicId.startsWith(expectedPrefix)) {
+    throw AppError.badRequest("Invalid reserved video public ID.");
   }
 
   const result = await cloudinary.uploader
     .upload(filePath, {
       resource_type: MEDIA_RESOURCE_TYPES.VIDEO,
       type: MEDIA_DELIVERY_TYPES.AUTHENTICATED,
-      public_id: `${MEDIA_FOLDERS.LECTURE_VIDEOS}/${courseId}/${randomUUID()}`,
+      public_id: publicId,
       overwrite: false,
       allowed_formats: ["mp4", "webm", "mov"],
     })
@@ -44,6 +45,7 @@ async function uploadVideo(input: UploadMediaInput): Promise<UploadedVideo> {
           err: error,
           event: "media.video.upload.failed",
           courseId,
+          publicId,
         },
         MEDIA_MESSAGES.UPLOAD_FAILED,
       );
@@ -51,13 +53,30 @@ async function uploadVideo(input: UploadMediaInput): Promise<UploadedVideo> {
       throw AppError.serviceUnavailable(MEDIA_MESSAGES.UPLOAD_FAILED);
     });
 
+  if (result.public_id !== publicId) {
+    logger.error(
+      {
+        event: "media.video.identity.mismatch",
+        courseId,
+        expectedPublicId: publicId,
+        actualPublicId: result.public_id,
+      },
+      "Cloudinary returned an unexpected video public ID.",
+    );
+
+    throw AppError.serviceUnavailable(MEDIA_MESSAGES.UPLOAD_FAILED);
+  }
+
   const duration = lectureDurationSchema.safeParse(Math.ceil(result.duration));
   if (!duration.success) {
-    await deleteMedia({
-      publicId: result.public_id,
-      resourceType: MEDIA_RESOURCE_TYPES.VIDEO,
-      deliveryType: MEDIA_DELIVERY_TYPES.AUTHENTICATED,
-    });
+    logger.warn(
+      {
+        event: "media.video.duration.invalid",
+        courseId,
+        publicId,
+      },
+      MEDIA_MESSAGES.INVALID_DURATION,
+    );
 
     throw AppError.badRequest(MEDIA_MESSAGES.INVALID_DURATION);
   }
@@ -66,7 +85,7 @@ async function uploadVideo(input: UploadMediaInput): Promise<UploadedVideo> {
     {
       event: "media.video.uploaded",
       courseId,
-      publicId: result.public_id,
+      publicId,
       durationSeconds: duration.data,
       bytes: result.bytes,
     },
@@ -74,7 +93,7 @@ async function uploadVideo(input: UploadMediaInput): Promise<UploadedVideo> {
   );
 
   return {
-    publicId: result.public_id,
+    publicId,
     url: result.secure_url,
     durationSeconds: duration.data,
     bytes: result.bytes,

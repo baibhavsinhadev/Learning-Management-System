@@ -19,6 +19,7 @@ export type MediaDeliveryType =
 export interface UploadMediaInput {
   filePath: string;
   courseId: string;
+  publicId: string;
 }
 
 export interface UploadedImage extends CourseMedia {
