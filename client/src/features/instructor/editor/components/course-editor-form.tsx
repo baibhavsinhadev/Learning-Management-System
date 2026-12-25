@@ -10,11 +10,14 @@ import type {
   LectureMutationResult,
 } from "@/types";
 
+import ConfirmDialog from "@/components/ui/confirm-dialog";
 import useUnsavedChanges from "@/hooks/use-unsaved-changes";
 
 import { instructorCourseService } from "../../services/instructor-course.service";
 
+import { IDLE_EDITOR_ACTIVITY } from "../types/editor-activity.types";
 import { INITIAL_COURSE_FORM } from "../constants/course-editor.constants";
+import { getPublicationRequirements } from "../utils/course-publication";
 
 import {
   buildCoursePayload,
@@ -33,6 +36,7 @@ import CourseBasics from "./course-basics";
 import EditorHeader from "./editor-header";
 import ThumbnailUpload from "./thumbnail-upload";
 import CurriculumEditor from "./curriculum-editor";
+import PublicationReadiness from "./publication-readiness";
 
 import {
   EditorThumbnailOverview,
@@ -77,11 +81,37 @@ export default function CourseEditorForm({
 
   const [errors, setErrors] = useState<CourseFormErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [showPublishDialog, setShowPublishDialog] = useState(false);
+
+  const [thumbnailActivity, setThumbnailActivity] =
+    useState(IDLE_EDITOR_ACTIVITY);
+
+  const [curriculumActivity, setCurriculumActivity] =
+    useState(IDLE_EDITOR_ACTIVITY);
 
   const isEdit = Boolean(course);
   const isDirty = hasMetadataChanges(form, savedForm);
 
-  useUnsavedChanges(isDirty || submitting);
+  const mediaDirty = thumbnailActivity.dirty || curriculumActivity.dirty;
+  const mediaBusy = thumbnailActivity.busy || curriculumActivity.busy;
+
+  const mediaUncertain =
+    thumbnailActivity.uncertain || curriculumActivity.uncertain;
+
+  const editorBusy = submitting || publishing || mediaBusy;
+
+  const hasUnsavedChanges = isDirty || mediaDirty;
+  const requirements = getPublicationRequirements(course, isDirty);
+
+  const canPublish =
+    course?.status === "draft" &&
+    requirements.every((item) => item.completed) &&
+    !mediaDirty &&
+    !mediaUncertain &&
+    !editorBusy;
+
+  useUnsavedChanges(hasUnsavedChanges || editorBusy || mediaUncertain);
 
   const handleChange = <K extends keyof CourseFormValues>(
     key: K,
@@ -125,11 +155,13 @@ export default function CourseEditorForm({
   };
 
   const handleExit = () => {
-    if (mutationLockRef.current) return;
+    if (mutationLockRef.current || editorBusy) return;
 
     if (
-      isDirty &&
-      !window.confirm("You have unsaved changes. Leave without saving?")
+      (hasUnsavedChanges || mediaUncertain) &&
+      !window.confirm(
+        "Some changes are unsaved or unverified. Leave the editor?",
+      )
     ) {
       return;
     }
@@ -139,8 +171,7 @@ export default function CourseEditorForm({
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
-
-    if (mutationLockRef.current) return;
+    if (mutationLockRef.current || publishing || mediaBusy) return;
 
     const validationErrors = validateCourseForm(form);
     setErrors(validationErrors);
@@ -178,7 +209,6 @@ export default function CourseEditorForm({
         });
 
         navigate(`/instructor/editor/${nextCourse._id}`, { replace: true });
-
         return;
       }
 
@@ -231,14 +261,87 @@ export default function CourseEditorForm({
     }
   };
 
+  const handlePublish = async () => {
+    if (!course || !canPublish || mutationLockRef.current) {
+      return;
+    }
+
+    mutationLockRef.current = true;
+    setPublishing(true);
+
+    try {
+      const updated = await instructorCourseService.publishCourse(course._id);
+
+      setCourse((previous) =>
+        previous
+          ? {
+              ...previous,
+              status: updated.status,
+              publishedAt: updated.publishedAt,
+              updated_at: updated.updated_at,
+            }
+          : previous,
+      );
+
+      setShowPublishDialog(false);
+
+      toast.success("Course published successfully", {
+        description: "Your course is now visible in the public catalog.",
+      });
+    } catch (error: unknown) {
+      toast.error("Unable to publish course", {
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+      });
+
+      // A failed response may follow a successful write.
+      try {
+        const latest = await instructorCourseService.getCourseById(course._id);
+        setCourse(latest);
+
+        if (latest.status === "published") {
+          setShowPublishDialog(false);
+          toast.info("Your course is already published.");
+        }
+      } catch {
+        toast.warning("Refresh the editor to verify publication status.");
+      }
+    } finally {
+      mutationLockRef.current = false;
+      setPublishing(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white pb-20">
+      <ConfirmDialog
+        isOpen={showPublishDialog}
+        title="Publish course?"
+        description="Your course will become visible in the public course catalog."
+        itemLabel="Course"
+        itemName={course?.title}
+        confirmLabel="Publish Course"
+        holdDuration={1000}
+        isLoading={publishing}
+        onClose={() => {
+          if (!publishing) setShowPublishDialog(false);
+        }}
+        onConfirm={handlePublish}
+      />
+
       <EditorHeader
+        courseId={course?._id}
         isEdit={isEdit}
         submitting={submitting}
+        publishing={publishing}
         isDirty={isDirty}
+        mediaDirty={mediaDirty}
+        mediaBusy={mediaBusy}
+        mediaUncertain={mediaUncertain}
+        canPublish={canPublish}
         status={course?.status}
         onExit={handleExit}
+        onPublish={() => setShowPublishDialog(true)}
       />
 
       <form
@@ -263,8 +366,9 @@ export default function CourseEditorForm({
                 status={course.status}
                 lectures={course.lectures}
                 totalDurationSeconds={course.totalDurationSeconds}
-                disabled={submitting}
+                disabled={submitting || publishing}
                 onUpdated={handleCurriculumUpdated}
+                onActivityChange={setCurriculumActivity}
               />
             ) : (
               <EditorCurriculumOverview />
@@ -272,14 +376,21 @@ export default function CourseEditorForm({
           </div>
 
           <aside className="editor-sidebar">
+            <PublicationReadiness
+              course={course}
+              isDirty={isDirty}
+              mediaPending={mediaDirty || mediaBusy || mediaUncertain}
+            />
+
             {course ? (
               <ThumbnailUpload
                 key={course._id}
                 courseId={course._id}
                 thumbnail={course.thumbnail}
                 status={course.status}
-                disabled={submitting}
+                disabled={submitting || publishing}
                 onUpdated={handleThumbnailUpdated}
+                onActivityChange={setThumbnailActivity}
               />
             ) : (
               <EditorThumbnailOverview />

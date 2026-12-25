@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   ChevronUpIcon,
@@ -37,6 +37,7 @@ interface LectureRowProps {
   onRemove: () => void;
   onPreview: () => void;
   onReplace: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 export default function LectureRow({
@@ -50,6 +51,7 @@ export default function LectureRow({
   onRemove,
   onPreview,
   onReplace,
+  onDirtyChange,
 }: LectureRowProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(lecture.title);
@@ -73,6 +75,14 @@ export default function LectureRow({
     const success = await onUpdate({ title: title.trim() });
     if (success) setIsEditing(false);
   };
+
+  const isDirty = isEditing && title !== lecture.title;
+
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+
+    return () => onDirtyChange?.(false);
+  }, [isDirty, onDirtyChange]);
 
   return (
     <article className="editor-lecture-row">

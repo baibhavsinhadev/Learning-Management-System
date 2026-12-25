@@ -98,6 +98,15 @@ export const COURSE_MESSAGES = {
 
   PUBLISHED_THUMBNAIL_DELETE_FORBIDDEN:
     "Published courses must have a thumbnail.",
+
+  PUBLISH_SUCCESS: "Course published successfully.",
+
+  PUBLISH_THUMBNAIL_REQUIRED: "Upload a course thumbnail before publishing.",
+  PUBLISH_LECTURES_REQUIRED: "Add at least one lecture before publishing.",
+  PUBLISH_VIDEO_REQUIRED: "Every lecture must contain a valid video.",
+
+  PUBLISH_CONFLICT:
+    "The course changed during publication. Refresh and try again.",
 } as const;
 
 export const COURSE_PUBLIC_LECTURE_FIELDS = [

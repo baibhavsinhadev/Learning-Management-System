@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { UploadCloudIcon, LoaderCircleIcon } from "lucide-react";
 
@@ -15,6 +15,7 @@ interface ReplaceLectureVideoProps {
   uploading?: boolean;
   onClose: () => void;
   onReplace: (file: File) => Promise<boolean>;
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 export default function ReplaceLectureVideo({
@@ -23,9 +24,9 @@ export default function ReplaceLectureVideo({
   uploading = false,
   onClose,
   onReplace,
+  onDirtyChange,
 }: ReplaceLectureVideoProps) {
   const [file, setFile] = useState<File | null>(null);
-
   const [error, setError] = useState("");
 
   const previewUrl = useObjectUrl(file);
@@ -36,18 +37,22 @@ export default function ReplaceLectureVideo({
     if (!file || disabled || uploading) return;
 
     const validationError = validateLectureVideo(file);
-
     if (validationError) {
       setError(validationError);
       return;
     }
 
     const success = await onReplace(file);
-
-    if (success) {
-      onClose();
-    }
+    if (success) onClose();
   };
+
+  const isDirty = Boolean(file);
+
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+
+    return () => onDirtyChange?.(false);
+  }, [isDirty, onDirtyChange]);
 
   return (
     <section className="space-y-4 rounded-xl border border-primary/15 bg-primary/3 p-4">

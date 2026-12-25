@@ -18,6 +18,7 @@ export const COURSE_ENDPOINTS = {
     `${COURSES}/instructor/${encodeURIComponent(courseId)}`,
 
   THUMBNAIL: (courseId: string) => `${coursePath(courseId)}/thumbnail`,
+  PUBLISH: (courseId: string) => `${coursePath(courseId)}/publish`,
 } as const;
 
 export const LECTURE_ENDPOINTS = {

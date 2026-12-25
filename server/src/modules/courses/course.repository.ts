@@ -374,3 +374,48 @@ export async function isCourseMediaReferenced(
 
   return reference !== null;
 }
+
+export async function publishOwnedCourse(
+  courseId: string,
+  instructorId: string,
+): Promise<CourseSummarySource | null> {
+  if (
+    !isObjectIdOrHexString(courseId) ||
+    !isObjectIdOrHexString(instructorId)
+  ) {
+    return null;
+  }
+
+  return Course.findOneAndUpdate(
+    {
+      _id: courseId,
+      instructor: instructorId,
+      status: COURSE_STATUSES.DRAFT,
+
+      "thumbnail.publicId": mongoose.trusted({ $exists: true, $ne: "" }),
+      "thumbnail.url": mongoose.trusted({ $exists: true, $ne: "" }),
+      "lectures.0": mongoose.trusted({ $exists: true }),
+
+      lectures: mongoose.trusted({
+        $not: {
+          $elemMatch: {
+            $or: [
+              { "video.publicId": null },
+              { "video.publicId": "" },
+              { "video.url": null },
+              { "video.url": "" },
+
+              { durationSeconds: null },
+              { durationSeconds: { $lte: 0 } },
+            ],
+          },
+        },
+      }),
+    },
+    { $set: { status: COURSE_STATUSES.PUBLISHED, publishedAt: new Date() } },
+    { new: true, runValidators: true },
+  )
+    .select(COURSE_SUMMARY_FIELDS)
+    .lean<CourseSummarySource>()
+    .exec();
+}

@@ -29,6 +29,7 @@ import {
   courseQuerySchema,
   instructorCourseQuerySchema,
 } from "#app/modules/courses/validation/index";
+import publishCourseController from "./controllers/publish-course.controller.js";
 
 const router = Router();
 router.use(noCacheMiddleware);
@@ -101,6 +102,14 @@ router.delete(
   requireInstructor,
   validate({ params: courseParamsSchema }),
   deleteThumbnailController,
+);
+
+router.patch(
+  "/:courseId/publish",
+  requireAuth,
+  requireInstructor,
+  validate({ params: courseParamsSchema }),
+  publishCourseController,
 );
 
 export default router;

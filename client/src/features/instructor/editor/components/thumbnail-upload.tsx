@@ -12,6 +12,8 @@ import {
 
 import type { CourseStatus, CourseSummaryDTO } from "@/types";
 
+import type { EditorActivity } from "../types/editor-activity.types";
+
 import MediaUpload from "@/components/ui/media-upload";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 
@@ -19,6 +21,7 @@ import useObjectUrl from "@/hooks/use-object-url";
 import useUnsavedChanges from "@/hooks/use-unsaved-changes";
 
 import useThumbnailManager from "../hooks/use-thumbnail-manager";
+import useEditorActivity from "../hooks/use-editor-activity";
 
 import {
   THUMBNAIL_CONFIG,
@@ -31,6 +34,7 @@ interface ThumbnailUploadProps {
   status: CourseStatus;
   disabled?: boolean;
   onUpdated: (course: CourseSummaryDTO) => void;
+  onActivityChange?: (activity: EditorActivity) => void;
 }
 
 const THUMBNAIL_GUIDELINES = [
@@ -46,6 +50,7 @@ export default function ThumbnailUpload({
   status,
   disabled = false,
   onUpdated,
+  onActivityChange,
 }: ThumbnailUploadProps) {
   const [showRemoveDialog, setShowRemoveDialog] = useState(false);
 
@@ -62,6 +67,14 @@ export default function ThumbnailUpload({
   const isDisabled = disabled || manager.isBusy || manager.requiresRefresh;
 
   useUnsavedChanges(hasSelection || manager.isBusy);
+  useEditorActivity(
+    {
+      dirty: hasSelection,
+      busy: manager.isBusy,
+      uncertain: manager.requiresRefresh,
+    },
+    onActivityChange,
+  );
 
   const handleConfirmRemove = async () => {
     await manager.removeThumbnail();

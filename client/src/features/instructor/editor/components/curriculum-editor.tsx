@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import { VideoIcon, LoaderCircleIcon, AlertCircleIcon } from "lucide-react";
 
@@ -6,14 +6,16 @@ import type {
   CourseStatus,
   InstructorLectureDTO,
   LectureMutationResult,
+
 } from "@/types";
+
+import type { EditorActivity } from "../types/editor-activity.types.ts";
 
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 
 import { formatCourseDuration } from "@/utils/duration";
 
 import useUnsavedChanges from "@/hooks/use-unsaved-changes";
-
 import useCurriculumManager from "../hooks/use-curriculum-manager";
 
 import { CURRICULUM_LIMITS } from "../constants/curriculum.constants";
@@ -22,6 +24,7 @@ import LectureRow from "./lecture-row";
 import AddLectureForm from "./add-lecture-form";
 import ReplaceLectureVideo from "./replace-lecture-video";
 import InstructorLecturePreview from "./instructor-lecture-preview";
+import useEditorActivity from "../hooks/use-editor-activity.ts";
 
 interface CurriculumEditorProps {
   courseId: string;
@@ -31,6 +34,7 @@ interface CurriculumEditorProps {
   disabled?: boolean;
 
   onUpdated: (result: LectureMutationResult) => void;
+  onActivityChange?: (activity: EditorActivity) => void;
 }
 
 export default function CurriculumEditor({
@@ -40,12 +44,12 @@ export default function CurriculumEditor({
   totalDurationSeconds,
   disabled = false,
   onUpdated,
+  onActivityChange
 }: CurriculumEditorProps) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
-
   const [replaceId, setReplaceId] = useState<string | null>(null);
-
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [dirtyItems, setDirtyItems] = useState<Record<string, boolean>>({});
 
   const manager = useCurriculumManager({
     courseId,
@@ -65,12 +69,18 @@ export default function CurriculumEditor({
   );
 
   const isDisabled = disabled || manager.isBusy || manager.requiresRefresh;
-
   const canDelete = status === "draft";
-
   const isAtCapacity = lectures.length >= CURRICULUM_LIMITS.MAX_LECTURES;
 
   useUnsavedChanges(manager.isBusy);
+  useEditorActivity(
+    {
+      dirty: Object.values(dirtyItems).some(Boolean),
+      busy: manager.isBusy,
+      uncertain: manager.requiresRefresh,
+    },
+    onActivityChange,
+  );
 
   const handleConfirmDelete = async () => {
     if (!lectureToDelete || !canDelete) {
@@ -78,9 +88,24 @@ export default function CurriculumEditor({
     }
 
     await manager.deleteLecture(lectureToDelete._id);
-
     setDeleteId(null);
   };
+
+  const reportDirty = useCallback((id: string, dirty: boolean) => {
+    setDirtyItems((previous) => {
+      if (Boolean(previous[id]) === dirty) return previous;
+
+      const next = { ...previous };
+
+      if (dirty) {
+        next[id] = true;
+      } else {
+        delete next[id];
+      }
+
+      return next;
+    });
+  }, []);
 
   return (
     <section className="space-y-5">

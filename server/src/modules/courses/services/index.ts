@@ -12,6 +12,8 @@ import getInstructorCourse from "#app/modules/courses/services/get-instructor-co
 import uploadCourseThumbnail from "./upload-thumbnail.service.js";
 import deleteCourseThumbnail from "./delete-thumbnail.service.js";
 
+import publishInstructorCourse from "./publish-course.service.js";
+
 export {
   createInstructorCourse,
   updateInstructorCourse,
@@ -23,4 +25,5 @@ export {
   getInstructorCourse,
   uploadCourseThumbnail,
   deleteCourseThumbnail,
+  publishInstructorCourse
 };

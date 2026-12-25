@@ -13,6 +13,8 @@ import uploadThumbnailController from "#app/modules/courses/controllers/upload-t
 
 import deleteThumbnailController from "#app/modules/courses/controllers/delete-thumbnail.controller";
 
+import publishInstructorCourseController from "#app/modules/courses/controllers/publish-course.controller";
+
 export {
   createCourseController,
   updateCourseController,
@@ -24,4 +26,5 @@ export {
   getInstructorCourseController,
   uploadThumbnailController,
   deleteThumbnailController,
+  publishInstructorCourseController,
 };

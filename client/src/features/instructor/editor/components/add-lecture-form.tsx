@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PlusIcon, RotateCcwIcon, LoaderCircleIcon } from "lucide-react";
 
@@ -24,12 +24,14 @@ interface AddLectureFormProps {
   disabled?: boolean;
   uploading?: boolean;
   onCreate: (input: CreateLectureInput) => Promise<boolean>;
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 export default function AddLectureForm({
   disabled = false,
   uploading = false,
   onCreate,
+  onDirtyChange,
 }: AddLectureFormProps) {
   const [draft, setDraft] = useState(INITIAL_LECTURE_FORM);
   const [video, setVideo] = useState<File | null>(null);
@@ -83,6 +85,12 @@ export default function AddLectureForm({
       resetDraft();
     }
   };
+
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+
+    return () => onDirtyChange?.(false);
+  }, [isDirty, onDirtyChange]);
 
   return (
     <section className="space-y-4 rounded-xl border border-zinc-200 p-5">

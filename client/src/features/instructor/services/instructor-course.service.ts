@@ -101,4 +101,12 @@ export const instructorCourseService = {
       "required",
     );
   },
+
+  publishCourse(courseId: string): Promise<CourseSummaryDTO> {
+    return apiRequest<CourseSummaryDTO>(
+      COURSE_ENDPOINTS.PUBLISH(courseId),
+      { method: "PATCH" },
+      "required",
+    );
+  },
 };
