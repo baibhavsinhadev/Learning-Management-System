@@ -7,9 +7,12 @@ import {
   requireStudent,
 } from "#app/middlewares/role.middleware";
 
-import { requireJsonContentType } from "#app/middlewares/content-type.middleware";
+import {
+  requireJsonContentType,
+  requireMultipartContentType,
+} from "#app/middlewares/content-type.middleware";
+
 import { requireCourseOwnership } from "#app/middlewares/course-ownership.middleware";
-import { requireMultipartContentType } from "#app/middlewares/content-type.middleware";
 import { uploadThumbnail } from "#app/middlewares/upload.middleware";
 import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
 import { validate } from "#app/middlewares/validate.middleware";
