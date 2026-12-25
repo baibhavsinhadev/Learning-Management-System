@@ -2,6 +2,7 @@ import { USER_ROLES } from "#app/constants/roles.constants";
 
 import { AppError } from "#app/lib/app-error";
 import { getLogger } from "#app/lib/request-context";
+import { runInTransaction } from "#app/lib/transaction";
 
 import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 
@@ -10,7 +11,7 @@ import {
   MEDIA_DELIVERY_TYPES,
 } from "#app/modules/media/media.constants";
 
-import { cleanupMedia } from "#app/modules/media/utils/cleanup-media";
+import { enqueueMediaCleanup } from "#app/modules/media/media-cleanup.repository";
 
 import { COURSE_MESSAGES, COURSE_STATUSES } from "../course.constants.js";
 
@@ -49,33 +50,31 @@ async function deleteCourseThumbnail(
 
   const publicId = course.thumbnail.publicId;
 
-  const updatedCourse = await updateOwnedCourseThumbnail({
-    courseId,
-    instructorId: auth.userId,
-    expectedPublicId: publicId,
-    thumbnail: null,
-  }).catch((error: unknown) => {
-    logger.error(
+  const updatedCourse = await runInTransaction(async (session) => {
+    const updated = await updateOwnedCourseThumbnail(
       {
-        err: error,
-        event: "course.thumbnail.deletion.uncertain",
         courseId,
-        publicId,
+        instructorId: auth.userId,
+        expectedPublicId: publicId,
+        thumbnail: null,
       },
-      "Thumbnail deletion requires reconciliation.",
+      session,
     );
 
-    throw error;
-  });
+    if (!updated) {
+      throw AppError.conflict(COURSE_MESSAGES.THUMBNAIL_UPDATE_CONFLICT);
+    }
 
-  if (!updatedCourse) {
-    throw AppError.conflict(COURSE_MESSAGES.THUMBNAIL_UPDATE_CONFLICT);
-  }
+    await enqueueMediaCleanup(
+      {
+        publicId,
+        resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
+        deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
+      },
+      session,
+    );
 
-  await cleanupMedia({
-    publicId,
-    resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
-    deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
+    return updated;
   });
 
   logger.info(

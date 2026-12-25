@@ -2,6 +2,7 @@ import { USER_ROLES } from "#app/constants/roles.constants";
 
 import { AppError } from "#app/lib/app-error";
 import { getLogger } from "#app/lib/request-context";
+import { runInTransaction } from "#app/lib/transaction";
 
 import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 
@@ -15,6 +16,7 @@ import {
 
 import { uploadVideo } from "#app/modules/media/services/index";
 import { cleanupMedia } from "#app/modules/media/utils/cleanup-media";
+import { enqueueMediaCleanup } from "#app/modules/media/media-cleanup.repository";
 
 import { LECTURE_MESSAGES } from "../lecture.constants.js";
 import { replaceOwnedLectureVideo } from "../lecture.repository.js";
@@ -53,6 +55,8 @@ async function replaceInstructorLectureVideo(
   }
 
   const previousPublicId = lecture.video.publicId;
+
+  // External upload remains outside the transaction.
   const uploadedVideo = await uploadVideo({
     courseId,
     filePath,
@@ -77,12 +81,30 @@ async function replaceInstructorLectureVideo(
     throw AppError.badRequest(LECTURE_MESSAGES.INVALID_MEDIA);
   }
 
-  const updatedCourse = await replaceOwnedLectureVideo({
-    courseId,
-    instructorId: auth.userId,
-    lectureId,
-    expectedPublicId: previousPublicId,
-    media: verifiedMedia.data,
+  const updatedCourse = await runInTransaction(async (session) => {
+    const updated = await replaceOwnedLectureVideo(
+      {
+        courseId,
+        instructorId: auth.userId,
+        lectureId,
+        expectedPublicId: previousPublicId,
+        media: verifiedMedia.data,
+      },
+      session,
+    );
+
+    if (!updated) return null;
+
+    await enqueueMediaCleanup(
+      {
+        publicId: previousPublicId,
+        resourceType: MEDIA_RESOURCE_TYPES.VIDEO,
+        deliveryType: MEDIA_DELIVERY_TYPES.AUTHENTICATED,
+      },
+      session,
+    );
+
+    return updated;
   }).catch((error: unknown) => {
     logger.error(
       {
@@ -108,12 +130,6 @@ async function replaceInstructorLectureVideo(
 
     throw AppError.conflict(LECTURE_MESSAGES.VIDEO_REPLACEMENT_CONFLICT);
   }
-
-  await cleanupMedia({
-    publicId: previousPublicId,
-    resourceType: MEDIA_RESOURCE_TYPES.VIDEO,
-    deliveryType: MEDIA_DELIVERY_TYPES.AUTHENTICATED,
-  });
 
   logger.info(
     {

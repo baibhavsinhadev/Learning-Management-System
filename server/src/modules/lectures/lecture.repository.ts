@@ -1,3 +1,4 @@
+import type { ClientSession } from "mongoose";
 import { isObjectIdOrHexString } from "mongoose";
 
 import mongoose from "#app/config/mongoose";
@@ -83,6 +84,7 @@ export async function updateOwnedCourseLecture(
 
 export async function deleteOwnedCourseLecture(
   options: OwnedLectureOptions,
+  session?: ClientSession,
 ): Promise<DeletedLectureSource | null> {
   const { courseId, instructorId, lectureId } = options;
 
@@ -105,7 +107,7 @@ export async function deleteOwnedCourseLecture(
     },
 
     { $pull: { lectures: { _id: lectureObjectId } } },
-    { new: false, runValidators: true },
+    { new: false, runValidators: true, ...(session ? { session } : {}) },
   )
     .select("_id lectures")
     .lean<LectureCurriculumSource>()
@@ -134,6 +136,7 @@ export async function deleteOwnedCourseLecture(
 
 export async function replaceOwnedLectureVideo(
   options: ReplaceOwnedLectureVideoOptions,
+  session?: ClientSession,
 ): Promise<LectureCurriculumSource | null> {
   const { courseId, instructorId, lectureId, expectedPublicId, media } =
     options;
@@ -155,13 +158,14 @@ export async function replaceOwnedLectureVideo(
         $elemMatch: { _id: lectureId, "video.publicId": expectedPublicId },
       }),
     },
+
     {
       $set: {
         "lectures.$.video": media.video,
         "lectures.$.durationSeconds": media.durationSeconds,
       },
     },
-    { new: true, runValidators: true },
+    { new: true, runValidators: true, ...(session ? { session } : {}) },
   )
     .select("_id lectures")
     .lean<LectureCurriculumSource>()

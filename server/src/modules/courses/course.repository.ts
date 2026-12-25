@@ -1,9 +1,5 @@
-import {
-  isObjectIdOrHexString,
-  Types,
-  type PipelineStage,
-  type QueryFilter,
-} from "mongoose";
+import type { PipelineStage, QueryFilter, ClientSession } from "mongoose";
+import { isObjectIdOrHexString, Types } from "mongoose";
 
 import { USER_ROLES } from "#app/constants/roles.constants";
 
@@ -328,6 +324,7 @@ export async function findInstructorCourses(
 
 export async function updateOwnedCourseThumbnail(
   options: UpdateCourseThumbnailOptions,
+  session?: ClientSession,
 ): Promise<CourseSummarySource | null> {
   const { courseId, instructorId, expectedPublicId, thumbnail } = options;
 
@@ -349,7 +346,6 @@ export async function updateOwnedCourseThumbnail(
     filter["thumbnail.publicId"] = expectedPublicId;
   }
 
-  // Published courses must retain a thumbnail.
   if (thumbnail === null) {
     filter.status = COURSE_STATUSES.DRAFT;
   }
@@ -357,7 +353,7 @@ export async function updateOwnedCourseThumbnail(
   return Course.findOneAndUpdate(
     filter,
     { $set: { thumbnail } },
-    { new: true, runValidators: true },
+    { new: true, runValidators: true, ...(session ? { session } : {}) },
   )
     .select(COURSE_SUMMARY_FIELDS)
     .lean<CourseSummarySource>()

@@ -1,3 +1,4 @@
+import type { ClientSession } from "mongoose";
 import { randomUUID } from "node:crypto";
 
 import mongoose from "#app/config/mongoose";
@@ -13,6 +14,7 @@ import type { DeleteMediaInput, IMediaCleanup } from "./media.types.js";
 
 export async function enqueueMediaCleanup(
   input: DeleteMediaInput,
+  session?: ClientSession,
 ): Promise<void> {
   const filter = {
     publicId: input.publicId,
@@ -25,16 +27,17 @@ export async function enqueueMediaCleanup(
       filter,
       {
         $setOnInsert: {
-          ...filter,
+          filter,
           status: MEDIA_CLEANUP_STATUSES.PENDING,
           attempts: 0,
           nextAttemptAt: new Date(),
         },
       },
-      { upsert: true, runValidators: true },
+      { upsert: true, runValidators: true, ...(session ? { session } : {}) },
     ).exec();
   } catch (error) {
     if (
+      !session?.inTransaction() &&
       error instanceof mongoose.mongo.MongoServerError &&
       error.code === 11000
     ) {

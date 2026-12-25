@@ -2,6 +2,7 @@ import { USER_ROLES } from "#app/constants/roles.constants";
 
 import { AppError } from "#app/lib/app-error";
 import { getLogger } from "#app/lib/request-context";
+import { runInTransaction } from "#app/lib/transaction";
 
 import type { AuthenticationContext } from "#app/modules/auth/auth.types";
 
@@ -12,6 +13,7 @@ import {
 
 import { uploadImage } from "#app/modules/media/services/index";
 import { cleanupMedia } from "#app/modules/media/utils/cleanup-media";
+import { enqueueMediaCleanup } from "#app/modules/media/media-cleanup.repository";
 
 import { COURSE_MESSAGES } from "../course.constants.js";
 
@@ -40,17 +42,14 @@ async function uploadCourseThumbnail(
   }
 
   const course = await findOwnedCourse(courseId, auth.userId);
+
   if (!course) {
     throw AppError.notFound(COURSE_MESSAGES.NOT_FOUND);
   }
 
-  const previousThumbnail = course.thumbnail
-    ? {
-        publicId: course.thumbnail.publicId,
-        url: course.thumbnail.url,
-      }
-    : null;
+  const previousPublicId = course.thumbnail?.publicId ?? null;
 
+  // External upload must remain outside the transaction.
   const uploadedImage = await uploadImage({
     courseId,
     filePath,
@@ -61,11 +60,33 @@ async function uploadCourseThumbnail(
     url: uploadedImage.url,
   };
 
-  const updatedCourse = await updateOwnedCourseThumbnail({
-    courseId,
-    instructorId: auth.userId,
-    expectedPublicId: previousThumbnail?.publicId ?? null,
-    thumbnail,
+  const updatedCourse = await runInTransaction(async (session) => {
+    const updated = await updateOwnedCourseThumbnail(
+      {
+        courseId,
+        instructorId: auth.userId,
+        expectedPublicId: previousPublicId,
+        thumbnail,
+      },
+      session,
+    );
+
+    if (!updated) {
+      return null;
+    }
+
+    if (previousPublicId) {
+      await enqueueMediaCleanup(
+        {
+          publicId: previousPublicId,
+          resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
+          deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
+        },
+        session,
+      );
+    }
+
+    return updated;
   }).catch((error: unknown) => {
     logger.error(
       {
@@ -73,7 +94,7 @@ async function uploadCourseThumbnail(
         event: "course.thumbnail.persistence.uncertain",
         courseId,
         publicId: thumbnail.publicId,
-        previousPublicId: previousThumbnail?.publicId,
+        previousPublicId,
       },
       "Thumbnail persistence requires reconciliation.",
     );
@@ -81,6 +102,7 @@ async function uploadCourseThumbnail(
     throw error;
   });
 
+  // The transaction completed without updating the course.
   if (!updatedCourse) {
     await cleanupMedia({
       publicId: thumbnail.publicId,
@@ -91,21 +113,13 @@ async function uploadCourseThumbnail(
     throw AppError.conflict(COURSE_MESSAGES.THUMBNAIL_UPDATE_CONFLICT);
   }
 
-  if (previousThumbnail) {
-    await cleanupMedia({
-      publicId: previousThumbnail.publicId,
-      resourceType: MEDIA_RESOURCE_TYPES.IMAGE,
-      deliveryType: MEDIA_DELIVERY_TYPES.PUBLIC,
-    });
-  }
-
   logger.info(
     {
       event: "course.thumbnail.upload.completed",
       courseId,
       instructorId: auth.userId,
       publicId: thumbnail.publicId,
-      replaced: previousThumbnail !== null,
+      replaced: previousPublicId !== null,
     },
     COURSE_MESSAGES.THUMBNAIL_UPLOAD_SUCCESS,
   );
