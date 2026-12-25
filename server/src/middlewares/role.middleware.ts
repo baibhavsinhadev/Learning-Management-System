@@ -37,6 +37,14 @@ export function requireRoles(
   };
 }
 
-export const requireStudent = requireRoles(USER_ROLES.STUDENT);
+export const requireStudent: RequestHandler = (req, _res, next) => {
+  const auth = getAuthContext(req);
+  if (auth.user.role !== USER_ROLES.STUDENT) {
+    throw AppError.forbidden("Only students can enroll in courses.");
+  }
+
+  next();
+};
+
 export const requireInstructor = requireRoles(USER_ROLES.INSTRUCTOR);
 export const requireAdmin = requireRoles(USER_ROLES.ADMIN);

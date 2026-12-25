@@ -27,7 +27,11 @@ export const ENROLLMENT_MESSAGES = {
   ENROLLMENT_SUCCESS: "Successfully enrolled in the course.",
   PAYMENT_REQUIRED: "Payment is required to enroll in this course.",
   COURSE_UNAVAILABLE: "This course is not available for enrollment.",
-  
+
   ACCESS_REVOKED: "Your access to this course has been revoked.",
   ACCESS_REQUIRED: "You must enroll in this course to access its content.",
+
+  STATUS_SUCCESS: "Enrollment status retrieved successfully.",
+  STUDENT_REQUIRED: "Only students can enroll in courses.",
+  ENROLLMENT_CONFLICT: "Unable to resolve the enrollment. Please try again.",
 } as const;

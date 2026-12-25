@@ -1,7 +1,12 @@
 import { Router } from "express";
 
 import { requireAuth } from "#app/middlewares/auth.middleware";
-import { requireInstructor } from "#app/middlewares/role.middleware";
+
+import {
+  requireInstructor,
+  requireStudent,
+} from "#app/middlewares/role.middleware";
+
 import { requireJsonContentType } from "#app/middlewares/content-type.middleware";
 import { requireCourseOwnership } from "#app/middlewares/course-ownership.middleware";
 import { requireMultipartContentType } from "#app/middlewares/content-type.middleware";
@@ -21,6 +26,11 @@ import {
   uploadThumbnailController,
   deleteThumbnailController,
 } from "#app/modules/courses/controllers/index";
+
+import {
+  enrollCourseController,
+  getEnrollmentStatusController,
+} from "#app/modules/enrollments/controllers/index";
 
 import {
   createCourseSchema,
@@ -110,6 +120,22 @@ router.patch(
   requireInstructor,
   validate({ params: courseParamsSchema }),
   publishCourseController,
+);
+
+router.post(
+  "/:courseId/enroll",
+  requireAuth,
+  requireStudent,
+  validate({ params: courseParamsSchema }),
+  enrollCourseController,
+);
+
+router.get(
+  "/:courseId/enrollment",
+  requireAuth,
+  requireStudent,
+  validate({ params: courseParamsSchema }),
+  getEnrollmentStatusController,
 );
 
 export default router;

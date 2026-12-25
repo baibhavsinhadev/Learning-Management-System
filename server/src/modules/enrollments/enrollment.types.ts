@@ -43,3 +43,14 @@ export interface EnrollmentDTO {
   created_at: string;
   updated_at: string;
 }
+
+export interface EnrollmentResult {
+  enrollment: EnrollmentDTO;
+  created: boolean;
+}
+
+export interface EnrollmentStatusDTO {
+  courseId: string;
+  isEnrolled: boolean;
+  enrollment: EnrollmentDTO | null;
+}

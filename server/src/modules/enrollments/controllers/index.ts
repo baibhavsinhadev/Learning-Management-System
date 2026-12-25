@@ -1,0 +1,2 @@
+export { default as enrollCourseController } from "./enroll-course.controller.js";
+export { default as getEnrollmentStatusController } from "./get-enrollment-status.controller.js";
