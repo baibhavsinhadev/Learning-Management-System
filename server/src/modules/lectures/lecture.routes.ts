@@ -3,7 +3,12 @@ import { Router } from "express";
 import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
 import { playbackRateLimiter } from "#app/middlewares/rate-limit.middleware";
 import { optionalAuth, requireAuth } from "#app/middlewares/auth.middleware";
-import { requireInstructor } from "#app/middlewares/role.middleware";
+
+import {
+  requireInstructor,
+  requireStudent,
+} from "#app/middlewares/role.middleware";
+
 import { requireCourseOwnership } from "#app/middlewares/course-ownership.middleware";
 
 import {
@@ -26,12 +31,16 @@ import {
   getPlaybackController,
 } from "./controllers/index.js";
 
+import { updateLectureProgressController } from "#app/modules/learning-progress/controllers/index";
+
 import {
   createLectureSchema,
   lectureParamsSchema,
   updateLectureSchema,
   reorderLecturesSchema,
 } from "./validation/index.js";
+
+import { updateLectureProgressSchema } from "#app/modules/learning-progress/validation/index";
 
 const router = Router();
 
@@ -71,6 +80,16 @@ router.patch(
     body: reorderLecturesSchema,
   }),
   reorderLecturesController,
+);
+
+// Update student lecture progress
+router.patch(
+  "/:courseId/lectures/:lectureId/progress",
+  requireAuth,
+  requireStudent,
+  requireJsonContentType,
+  validate({ params: lectureParamsSchema, body: updateLectureProgressSchema }),
+  updateLectureProgressController,
 );
 
 // Update lecture metadata

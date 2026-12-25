@@ -1,4 +1,7 @@
 import type { Types } from "mongoose";
+import type { z } from "zod";
+
+import type { updateLectureProgressSchema } from "./validation/index.js";
 
 export interface ILearningProgress {
   _id: Types.ObjectId;
@@ -31,4 +34,22 @@ export interface CourseProgressSummary {
   completedLecturesCount: number;
   progressPercentage: number;
   isCompleted: boolean;
+}
+
+export type UpdateLectureProgressBody = z.output<
+  typeof updateLectureProgressSchema
+>;
+
+export interface UpdateLectureProgressInput {
+  courseId: string;
+  lectureId: string;
+  completed: boolean;
+}
+
+export interface LectureProgressDTO {
+  courseId: string;
+  lectureId: string;
+  completed: boolean;
+  completedLectureIds: string[];
+  updatedAt: string | null;
 }
