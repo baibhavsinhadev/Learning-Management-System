@@ -7,6 +7,8 @@ import {
   commitMediaUploadIntent,
 } from "../media-upload-intent.repository.js";
 
+import type { CommitMediaUploadIdentity } from "../media.types.js";
+
 export async function confirmReservedUpload(intentId: string): Promise<void> {
   const confirmed = await markMediaUploadUploaded(intentId);
   if (!confirmed) {
@@ -19,8 +21,10 @@ export async function confirmReservedUpload(intentId: string): Promise<void> {
 export async function commitReservedUpload(
   intentId: string,
   session: ClientSession,
+  identity: CommitMediaUploadIdentity,
 ): Promise<void> {
-  const committed = await commitMediaUploadIntent(intentId, session);
+  const committed = await commitMediaUploadIntent(intentId, session, identity);
+
   if (!committed) {
     throw AppError.conflict("The uploaded media can no longer be attached.");
   }

@@ -2,8 +2,12 @@ import { AppError } from "#app/lib/app-error";
 
 import type { CourseDetailDTO } from "#app/modules/courses/course.types";
 import { COURSE_MESSAGES } from "#app/modules/courses/course.constants";
-import { findPublishedCourseDetailsById } from "#app/modules/courses/course.repository";
-import { findPublicInstructorById } from "#app/modules/courses/course.repository";
+
+import {
+  findPublicInstructorById,
+  findPublishedCourseDetailsById,
+} from "#app/modules/courses/course.repository";
+
 import { toCourseDetailDTO } from "#app/modules/courses/course.mapper";
 
 async function getPublishedCourseDetails(

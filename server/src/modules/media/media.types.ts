@@ -92,6 +92,12 @@ export interface IMediaUploadIntent extends DeleteMediaInput {
   lectureId: Types.ObjectId | null;
   purpose: MediaUploadPurpose;
   status: MediaUploadIntentStatus;
+  reconciliationAttempts: number;
+  nextReconciliationAt: Date | null;
+  reconciliationLockedUntil: Date | null;
+  reconciliationLockToken: string | null;
+  lastReconciliationError: string | null;
+  lastReconciledAt: Date | null;
   leaseExpiresAt: Date;
   uploadedAt: Date | null;
   committedAt: Date | null;
@@ -104,4 +110,16 @@ export interface IMediaUploadIntent extends DeleteMediaInput {
 
 export interface ReservedMediaUpload extends DeleteMediaInput {
   intentId: string;
+}
+
+export interface CommitMediaUploadIdentity {
+  publicId: string;
+  courseId: string;
+  instructorId: string;
+  purpose: MediaUploadPurpose;
+  lectureId?: string;
+}
+
+export interface ClaimedMediaUploadIntent extends IMediaUploadIntent {
+  reconciliationLockToken: string;
 }

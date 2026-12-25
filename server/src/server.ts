@@ -25,6 +25,11 @@ import {
   stopMediaCleanupWorker,
 } from "./modules/media/media-cleanup.worker.js";
 
+import {
+  startMediaUploadReconciliationWorker,
+  stopMediaUploadReconciliationWorker,
+} from "./modules/media/media-upload-intent.worker.js";
+
 import MediaCleanup from "./modules/media/media-cleanup.model.js";
 
 const server = createServer(
@@ -83,8 +88,13 @@ async function shutdown(reason: string, exitCode = 0): Promise<void> {
       );
     }
 
-    await stopMediaCleanupWorker();
+    await Promise.all([
+      stopMediaCleanupWorker(),
+      stopMediaUploadReconciliationWorker(),
+    ]);
+
     await disconnectDatabase();
+
     logger.info(
       {
         event: "application.shutdown.completed",
@@ -139,8 +149,10 @@ async function startServer(): Promise<void> {
 
   await MediaCleanup.init();
   await MediaUploadIntent.init();
+
   if (isCloudinaryConfigured) {
     startMediaCleanupWorker();
+    startMediaUploadReconciliationWorker();
   }
 
   await initializePasswordUtilities();

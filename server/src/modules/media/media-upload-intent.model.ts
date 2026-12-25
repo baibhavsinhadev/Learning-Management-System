@@ -71,6 +71,12 @@ const mediaUploadIntentSchema = new Schema<IMediaUploadIntent>(
       required: true,
     },
 
+    reconciliationAttempts: { type: Number, default: 0, min: 0 },
+    nextReconciliationAt: { type: Date, default: null },
+    reconciliationLockedUntil: { type: Date, default: null },
+    reconciliationLockToken: { type: String, default: null },
+    lastReconciliationError: { type: String, default: null, maxlength: 1000 },
+    lastReconciledAt: { type: Date, default: null },
     leaseExpiresAt: { type: Date, required: true },
     uploadedAt: { type: Date, default: null },
     committedAt: { type: Date, default: null },
@@ -104,6 +110,11 @@ mediaUploadIntentSchema.index(
 mediaUploadIntentSchema.index(
   { expiresAt: 1 },
   { expireAfterSeconds: 0, name: "media_upload_intent_expiration" },
+);
+
+mediaUploadIntentSchema.index(
+  { status: 1, nextReconciliationAt: 1, reconciliationLockedUntil: 1 },
+  { name: "media_upload_intent_reconciliation" },
 );
 
 export const MediaUploadIntent = model<IMediaUploadIntent>(

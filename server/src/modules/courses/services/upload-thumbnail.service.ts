@@ -78,7 +78,12 @@ async function uploadCourseThumbnail(
     };
 
     const updatedCourse = await runInTransaction(async (session) => {
-      await commitReservedUpload(reservation.intentId, session);
+      await commitReservedUpload(reservation.intentId, session, {
+        publicId: thumbnail.publicId,
+        courseId,
+        instructorId: auth.userId,
+        purpose: MEDIA_UPLOAD_PURPOSES.COURSE_THUMBNAIL,
+      });
 
       const updated = await updateOwnedCourseThumbnail(
         {

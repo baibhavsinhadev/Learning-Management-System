@@ -28,7 +28,6 @@ async function main(): Promise<void> {
   }
 
   const courseId = new mongoose.Types.ObjectId().toString();
-
   const instructorId = new mongoose.Types.ObjectId().toString();
 
   await mongoose.connect(env.MONGODB_URI);
@@ -39,37 +38,51 @@ async function main(): Promise<void> {
     const reservation = await reserveMediaUpload({
       courseId,
       instructorId,
-
       purpose: MEDIA_UPLOAD_PURPOSES.COURSE_THUMBNAIL,
     });
+
+    const identity = {
+      publicId: reservation.publicId,
+      courseId,
+      instructorId,
+      purpose: MEDIA_UPLOAD_PURPOSES.COURSE_THUMBNAIL,
+    };
 
     const pending = await MediaUploadIntent.findById(
       reservation.intentId,
     ).lean();
 
     assert.equal(pending?.status, MEDIA_UPLOAD_INTENT_STATUSES.PENDING);
-
     assert.equal(pending?.publicId, reservation.publicId);
-
     assert.equal(pending?.expiresAt, null);
-
     console.log("PASS: Upload intent reserved.");
 
     assert.equal(await markMediaUploadUploaded(reservation.intentId), true);
-
     console.log("PASS: Upload state updated.");
 
-    // Verify transactional rollback.
+    // Verify mismatched asset identity cannot be committed.
+    await runInTransaction(async (session) => {
+      const committed = await commitMediaUploadIntent(
+        reservation.intentId,
+        session,
+        { ...identity, publicId: `${identity.publicId}-incorrect` },
+      );
 
+      assert.equal(committed, false);
+    });
+
+    console.log("PASS: Mismatched asset identity cannot be committed.");
+
+    // Verify transactional rollback.
     await assert.rejects(
       runInTransaction(async (session) => {
         const committed = await commitMediaUploadIntent(
           reservation.intentId,
           session,
+          identity,
         );
 
         assert.equal(committed, true);
-
         throw new Error("Simulated rollback.");
       }),
       /Simulated rollback/,
@@ -80,16 +93,13 @@ async function main(): Promise<void> {
     ).lean();
 
     assert.equal(rolledBack?.status, MEDIA_UPLOAD_INTENT_STATUSES.UPLOADED);
-
     assert.equal(rolledBack?.expiresAt, null);
-
     console.log("PASS: Intent commitment rolled back.");
 
     // Verify successful commitment.
-
     await runInTransaction(async (session) => {
       assert.equal(
-        await commitMediaUploadIntent(reservation.intentId, session),
+        await commitMediaUploadIntent(reservation.intentId, session, identity),
         true,
       );
     });
@@ -99,13 +109,10 @@ async function main(): Promise<void> {
     ).lean();
 
     assert.equal(committed?.status, MEDIA_UPLOAD_INTENT_STATUSES.COMMITTED);
-
     assert.ok(committed?.expiresAt);
-
     console.log("PASS: Intent committed.");
 
     // Committed intents cannot be abandoned.
-
     await runInTransaction(async (session) => {
       assert.equal(
         await abandonMediaUploadIntent(reservation.intentId, session),
@@ -118,12 +125,17 @@ async function main(): Promise<void> {
     const second = await reserveMediaUpload({
       courseId,
       instructorId,
-
       purpose: MEDIA_UPLOAD_PURPOSES.LECTURE_CREATION,
     });
 
-    assert.notEqual(reservation.publicId, second.publicId);
+    const secondIdentity = {
+      publicId: second.publicId,
+      courseId,
+      instructorId,
+      purpose: MEDIA_UPLOAD_PURPOSES.LECTURE_CREATION,
+    };
 
+    assert.notEqual(reservation.publicId, second.publicId);
     await markMediaUploadUploaded(second.intentId);
 
     await runInTransaction(async (session) => {
@@ -135,20 +147,16 @@ async function main(): Promise<void> {
 
     await runInTransaction(async (session) => {
       assert.equal(
-        await commitMediaUploadIntent(second.intentId, session),
+        await commitMediaUploadIntent(second.intentId, session, secondIdentity),
         false,
       );
     });
 
     console.log("PASS: Abandoned intent cannot be committed.");
-
     console.log("\nAll upload intent tests passed.");
   } finally {
     try {
-      await MediaUploadIntent.deleteMany({
-        courseId,
-        instructorId,
-      });
+      await MediaUploadIntent.deleteMany({ courseId, instructorId });
     } finally {
       await mongoose.disconnect();
     }
@@ -157,6 +165,5 @@ async function main(): Promise<void> {
 
 main().catch((error: unknown) => {
   console.error(error);
-
   process.exitCode = 1;
 });

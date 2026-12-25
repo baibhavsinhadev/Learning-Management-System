@@ -18,6 +18,8 @@ import { LECTURE_LIMITS, LECTURE_MESSAGES } from "../lecture.constants.js";
 import { appendOwnedCourseLecture } from "../lecture.repository.js";
 import { toLectureMutationResult } from "../lecture.mapper.js";
 
+import { MEDIA_UPLOAD_PURPOSES } from "#app/modules/media/media.constants";
+
 import {
   createLectureSchema,
   verifiedLectureMediaSchema,
@@ -71,7 +73,12 @@ async function createInstructorLecture(
   };
 
   const updatedCourse = await runInTransaction(async (session) => {
-    await commitReservedUpload(intentId, session);
+    await commitReservedUpload(intentId, session, {
+      publicId: lecture.video.publicId,
+      courseId,
+      instructorId: auth.userId,
+      purpose: MEDIA_UPLOAD_PURPOSES.LECTURE_CREATION,
+    });
 
     const updated = await appendOwnedCourseLecture(
       { courseId, instructorId: auth.userId, lecture },

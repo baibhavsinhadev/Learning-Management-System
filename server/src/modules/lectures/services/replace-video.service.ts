@@ -93,7 +93,13 @@ async function replaceInstructorLectureVideo(
     }
 
     const updatedCourse = await runInTransaction(async (session) => {
-      await commitReservedUpload(reservation.intentId, session);
+      await commitReservedUpload(reservation.intentId, session, {
+        publicId: verifiedMedia.data.video.publicId,
+        courseId,
+        instructorId: auth.userId,
+        lectureId,
+        purpose: MEDIA_UPLOAD_PURPOSES.LECTURE_REPLACEMENT,
+      });
 
       const updated = await replaceOwnedLectureVideo(
         {
