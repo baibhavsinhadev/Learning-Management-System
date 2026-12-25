@@ -20,6 +20,7 @@
 @import "./components/skeleton.css";
 @import "./components/toaster.css";
 
+@import "./features/course-preview.css";
 @import "./features/courses.css";
 @import "./features/instructor.css";
 @import "./features/learning.css";

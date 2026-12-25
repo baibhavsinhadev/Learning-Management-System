@@ -2,11 +2,9 @@ import Skeleton from "@/components/ui/skeleton";
 
 export default function CourseDetailSkeleton() {
   return (
-    <div
-      className="min-h-screen bg-white pt-5"
-      role="status"
-      aria-label="Loading course details"
-    >
+    <div className="min-h-screen bg-white pt-5" aria-busy="true">
+      <output className="sr-only">Loading course details</output>
+
       <div aria-hidden="true">
         {/* Back navigation */}
         <div className="border-b border-zinc-100">

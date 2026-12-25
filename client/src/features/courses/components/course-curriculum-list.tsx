@@ -1,58 +1,50 @@
-import type { Lecture } from "@/types";
+import type { PublicLectureDTO } from "@/types";
 
 import { ClockIcon, LockIcon, PlayIcon } from "lucide-react";
-import { Link } from "react-router-dom";
 
-interface CourseCurriculamListProps {
-  courseId: string;
-  lectures: Lecture[];
-  isEnrolled: boolean;
-  onPreview: (video: { title: string; url: string }) => void;
+import { formatLectureDuration } from "@/utils/duration";
+
+interface CourseCurriculumListProps {
+  lectures: PublicLectureDTO[];
+  onPreview: (lecture: PublicLectureDTO) => void;
 }
 
-export default function CourseCurriculamList({
-  courseId,
+export default function CourseCurriculumList({
   lectures,
-  isEnrolled,
   onPreview,
-}: CourseCurriculamListProps) {
+}: CourseCurriculumListProps) {
   return (
     <div className="space-y-2">
-      {lectures && lectures.length > 0 ? (
+      {lectures.length > 0 ? (
         lectures.map((lecture, index) => (
           <div key={lecture._id} className="lecture-row">
-            <div className="flex items-center gap-3">
-              <div className="flex size-6 items-center justify-center rounded-full bg-secondary/5 text-xs font-medium">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary/5 text-xs font-medium">
                 {index + 1}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <p>{lecture.title}</p>
 
                 <div className="mt-1 flex items-center gap-1.5 text-xs text-secondary/45">
                   <ClockIcon className="size-3" />
-                  <span>{lecture.duration || "5 mins"}</span>
+
+                  <span>{formatLectureDuration(lecture.durationSeconds)}</span>
                 </div>
               </div>
             </div>
 
-            <div>
+            <div className="shrink-0">
               {lecture.freePreview ? (
                 <button
+                  type="button"
                   className="btn-preview"
-                  onClick={() =>
-                    onPreview({ title: lecture.title, url: lecture.videoUrl })
-                  }
+                  aria-label={`Preview ${lecture.title}`}
+                  onClick={() => onPreview(lecture)}
                 >
-                  <PlayIcon className="size-2.5" strokeWidth={2.5} /> Preview
+                  <PlayIcon className="size-2.5" strokeWidth={2.5} />
+                  Preview
                 </button>
-              ) : isEnrolled ? (
-                <Link
-                  to={`/learn/${courseId}?lecture=${lecture._id}`}
-                  className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
-                >
-                  <PlayIcon className="size-2.5" strokeWidth={2.5} /> Play
-                </Link>
               ) : (
                 <div className="flex items-center gap-1 text-xs text-secondary/45">
                   <LockIcon className="size-3" />

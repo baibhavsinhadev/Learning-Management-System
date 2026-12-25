@@ -1,0 +1,103 @@
+/* ========================================
+   COURSE PREVIEW DIALOG
+======================================== */
+
+.course-preview-dialog {
+  @apply fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-2xl border border-zinc-200 bg-white p-0 text-secondary outline-none;
+
+  max-height: calc(100dvh - 2rem);
+
+  box-shadow:
+    0 20px 40px -15px rgb(0 0 0 / 0.15),
+    0 40px 80px -20px rgb(0 0 0 / 0.25);
+}
+
+.course-preview-dialog[open] {
+  animation: course-preview-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.course-preview-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(5px);
+
+  animation: course-preview-backdrop-enter 200ms ease both;
+}
+
+.course-preview-header {
+  @apply flex items-center justify-between gap-4 border-b border-zinc-100 px-5 py-4;
+}
+
+.course-preview-close {
+  @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary/5 text-secondary/60 transition-colors;
+}
+
+.course-preview-close:hover {
+  @apply bg-secondary/10 text-secondary;
+}
+
+.course-preview-close:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* ========================================
+   VIDEO STATES
+======================================== */
+
+.lecture-preview-state {
+  @apply flex aspect-video flex-col items-center justify-center gap-3 bg-zinc-950 p-5 text-center;
+}
+
+.lecture-preview-error-overlay {
+  @apply absolute inset-0 flex flex-col items-center justify-center gap-3 bg-zinc-950/95 p-5 text-center;
+}
+
+.lecture-preview-retry {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-white transition-colors;
+}
+
+.lecture-preview-retry:hover {
+  @apply bg-white/20;
+}
+
+.lecture-preview-retry:focus-visible {
+  @apply outline-2 outline-offset-2 outline-white;
+}
+
+@keyframes course-preview-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes course-preview-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .course-preview-dialog {
+    @apply rounded-xl;
+  }
+
+  .course-preview-header {
+    @apply px-4 py-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-preview-dialog[open],
+  .course-preview-dialog::backdrop {
+    animation: none;
+  }
+}

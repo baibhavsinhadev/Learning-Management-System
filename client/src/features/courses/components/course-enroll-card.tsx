@@ -1,53 +1,48 @@
-import type { Course } from "@/types";
+import type { CourseDetailDTO, PublicLectureDTO } from "@/types";
 
-import { CheckIcon, PlayIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  ClockIcon,
+  ImageIcon,
+  LayersIcon,
+  PlayIcon,
+} from "lucide-react";
 
-import COURSE_FEATURES from "../constants/course.constants";
+import { formatCoursePrice } from "@/utils/price";
+import { formatCourseDuration } from "@/utils/duration";
 
 interface CourseEnrollCardProps {
-  course: Course;
-  isEnrolled: boolean;
-  enrolling: boolean;
-  onEnroll: () => void;
-  onPreview: (video: { title: string; url: string }) => void;
+  course: CourseDetailDTO;
+  onPreview: (lecture: PublicLectureDTO) => void;
 }
 
 export default function CourseEnrollCard({
   course,
-  isEnrolled,
-  enrolling,
-  onEnroll,
   onPreview,
 }: CourseEnrollCardProps) {
-  const hasFreePreview = course.lectures?.some(
-    (lecture) => lecture.freePreview,
-  );
+  const firstPreview = course.lectures.find((lecture) => lecture.freePreview);
 
   return (
     <div className="rounded-xl border border-zinc-200 bg-white">
       <div className="group relative aspect-video overflow-hidden rounded-t-lg bg-secondary/5">
-        <img
-          src={course.thumbnail}
-          alt={`${course.title} thumbnail`}
-          className="h-full w-full object-cover"
-        />
+        {course.thumbnail ? (
+          <img
+            src={course.thumbnail}
+            alt={`${course.title} thumbnail`}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center">
+            <ImageIcon className="size-12 text-zinc-300" aria-hidden="true" />
+          </div>
+        )}
 
-        {hasFreePreview && (
+        {firstPreview && (
           <button
+            type="button"
             className="video-overlay-btn"
-            title="Watch Free Preview"
-            onClick={() => {
-              const firstPreview = course.lectures.find(
-                (lecture) => lecture.freePreview,
-              );
-
-              if (firstPreview) {
-                onPreview({
-                  title: firstPreview.title,
-                  url: firstPreview.videoUrl,
-                });
-              }
-            }}
+            aria-label="Watch free course preview"
+            onClick={() => onPreview(firstPreview)}
           >
             <div className="play-circle">
               <PlayIcon className="size-4 fill-primary text-primary" />
@@ -59,27 +54,44 @@ export default function CourseEnrollCard({
       <div className="p-6">
         <div className="flex items-baseline justify-between">
           <span className="text-xl font-medium">
-            {course.price === 0 ? "FREE" : `$${course.price}`}
+            {formatCoursePrice(course.price, course.currency)}
           </span>
         </div>
 
-        <button onClick={onEnroll} disabled={enrolling} className="btn-enroll">
-          {enrolling
-            ? "Processing..."
-            : isEnrolled
-              ? "Go to Classroom"
-              : course.price === 0
-                ? "Enroll for Free"
-                : "Enroll Now"}
+        <button
+          type="button"
+          disabled
+          className="btn-enroll cursor-not-allowed opacity-60"
+        >
+          Enrollment coming soon
         </button>
 
-        <ul className="mt-4 space-y-2 text-xs text-secondary/80">
-          {COURSE_FEATURES.map((text, index) => (
-            <li key={index} className="flex items-center gap-2">
-              <CheckIcon className="h-3.5 w-3.5 text-primary" />
-              {text}
+        <p className="mt-2 text-center text-xs text-secondary/50">
+          Course enrollment is not available yet.
+        </p>
+
+        <ul className="mt-5 space-y-3 text-xs text-secondary/80">
+          <li className="flex items-center gap-2">
+            <BookOpenIcon className="size-3.5 text-primary" />
+            {course.lectureCount} lessons
+          </li>
+
+          <li className="flex items-center gap-2">
+            <ClockIcon className="size-3.5 text-primary" />
+            {formatCourseDuration(course.totalDurationSeconds)} of video content
+          </li>
+
+          <li className="flex items-center gap-2">
+            <LayersIcon className="size-3.5 text-primary" />
+            {course.level} level
+          </li>
+
+          {firstPreview && (
+            <li className="flex items-center gap-2">
+              <PlayIcon className="size-3.5 text-primary" />
+              Free preview available
             </li>
-          ))}
+          )}
         </ul>
       </div>
     </div>

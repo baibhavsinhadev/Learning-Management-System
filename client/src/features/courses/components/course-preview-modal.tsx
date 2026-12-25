@@ -1,61 +1,102 @@
-import type { LecturePreview } from "@/types";
+import { useEffect, useId, useRef } from "react";
 
-import { useRef } from "react";
-import { XIcon } from "lucide-react";
+import { LoaderCircleIcon, XIcon } from "lucide-react";
 
-import useOutsideClick from "@/hooks/use-outside-click";
-import useScrollLock from "@/hooks/use-scroll-lock";
+import type { PublicLectureDTO } from "@/types";
+
+import useAuth from "@/hooks/use-auth";
+
+import LecturePreviewPlayer from "./lecture-preview-player";
 
 interface CoursePreviewModalProps {
-  previewVideo: LecturePreview | null;
+  courseId: string;
+  lecture: PublicLectureDTO;
   onClose: () => void;
 }
 
 export default function CoursePreviewModal({
-  previewVideo,
+  courseId,
+  lecture,
   onClose,
 }: CoursePreviewModalProps) {
-  const modalRef = useRef<HTMLDivElement>(null);
-  const isOpen = Boolean(previewVideo);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useScrollLock(isOpen);
-  useOutsideClick(modalRef, onClose, isOpen);
+  const { user, isAuthLoading } = useAuth();
 
-  if (!previewVideo) return null;
+  const authScope = user ? `${user._id}:${user.role}` : "guest";
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) return;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    return () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-secondary/60 p-4">
-      <div
-        ref={modalRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={previewVideo.title}
-        className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-zinc-200 bg-white"
-      >
-        <div className="flex items-center justify-between border-b border-zinc-100 bg-[#f8fafc] p-3.5">
-          <span className="text-xs font-semibold text-secondary">
-            {previewVideo.title}
-          </span>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      className="course-preview-dialog"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <div className="course-preview-header">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium text-primary">FREE PREVIEW</p>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn-icon-subtle"
-            aria-label="Close course preview"
+          <h2
+            id={titleId}
+            className="mt-0.5 truncate text-sm font-semibold text-secondary"
           >
-            <XIcon className="size-4" />
-          </button>
+            {lecture.title}
+          </h2>
         </div>
 
-        <div className="aspect-video bg-black">
-          <video
-            src={previewVideo.url}
-            controls
-            autoPlay
-            className="h-full w-full object-contain"
-          />
-        </div>
+        <button
+          type="button"
+          autoFocus
+          aria-label="Close course preview"
+          className="course-preview-close"
+          onClick={onClose}
+        >
+          <XIcon className="size-4" />
+        </button>
       </div>
-    </div>
+
+      {isAuthLoading ? (
+        <div className="lecture-preview-state">
+          <LoaderCircleIcon className="size-7 animate-spin text-white/70" />
+
+          <output className="text-sm text-white/70">
+            Restoring session...
+          </output>
+        </div>
+      ) : (
+        <LecturePreviewPlayer
+          key={`${courseId}:${lecture._id}:${authScope}`}
+          courseId={courseId}
+          lectureId={lecture._id}
+          authScope={authScope}
+        />
+      )}
+
+      <div className="border-t border-zinc-100 px-5 py-3">
+        <p className="text-xs text-secondary/50">
+          You are watching a free preview of this course.
+        </p>
+      </div>
+    </dialog>
   );
 }
