@@ -60,7 +60,7 @@
   @apply flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition disabled:opacity-40;
 }
 .btn-create-course {
-  @apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-white transition;
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-medium text-white transition disabled:opacity-50;
 }
 .btn-first-course {
   @apply mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition;

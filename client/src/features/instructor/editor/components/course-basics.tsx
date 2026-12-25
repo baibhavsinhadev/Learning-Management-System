@@ -3,29 +3,43 @@ import type { CourseFormValues } from "@/types";
 import FloatingInput from "@/components/ui/floating-input";
 import FloatingSelect from "@/components/ui/floating-select";
 import FloatingTextarea from "@/components/ui/floating-textarea";
+
 import { COURSE_LEVELS } from "@/data/level";
+
+import { COURSE_EDITOR_LIMITS as LIMITS } from "../constants/course-editor.constants";
+
+import type { CourseFormErrors } from "../utils/course-editor";
 
 interface CourseBasicProps {
   form: CourseFormValues;
+  errors?: CourseFormErrors;
+  disabled?: boolean;
   onChange: <K extends keyof CourseFormValues>(
     key: K,
     value: CourseFormValues[K],
   ) => void;
 }
 
-export default function CourseBasics({ form, onChange }: CourseBasicProps) {
+export default function CourseBasics({
+  form,
+  errors = {},
+  disabled = false,
+  onChange,
+}: CourseBasicProps) {
   return (
-    <div className="space-y-5">
-      <h2>General Information</h2>
+    <fieldset disabled={disabled} className="min-w-0 space-y-5">
+      <legend className="mb-5 font-medium">General Information</legend>
 
       <FloatingInput
         label="Course title"
         type="text"
         value={form.title}
         onChange={(event) => onChange("title", event.target.value)}
-        hint="Choose a clear and descriptive title for your course."
-        maxLength={120}
-        placeholder="e.g. Modern Full Stack Architecture with React & Node"
+        error={errors.title}
+        hint="Choose a clear and descriptive title."
+        maxLength={LIMITS.TITLE_MAX_LENGTH}
+        placeholder="e.g. Modern Full Stack Architecture"
+        disabled={disabled}
         required
       />
 
@@ -33,9 +47,11 @@ export default function CourseBasics({ form, onChange }: CourseBasicProps) {
         label="Course description"
         value={form.description}
         onChange={(event) => onChange("description", event.target.value)}
-        hint="Describe what students will learn from this course."
+        error={errors.description}
+        hint="Describe what students will learn."
         rows={6}
-        maxLength={2000}
+        maxLength={LIMITS.DESCRIPTION_MAX_LENGTH}
+        disabled={disabled}
         showCount
         required
       />
@@ -46,9 +62,11 @@ export default function CourseBasics({ form, onChange }: CourseBasicProps) {
           type="text"
           value={form.category}
           onChange={(event) => onChange("category", event.target.value)}
-          hint="Choose a suitable category for your course."
-          maxLength={120}
-          placeholder="e.g. Design, Development or Editing"
+          error={errors.category}
+          hint="Choose a suitable category."
+          maxLength={LIMITS.CATEGORY_MAX_LENGTH}
+          placeholder="e.g. Development"
+          disabled={disabled}
           required
         />
 
@@ -57,21 +75,26 @@ export default function CourseBasics({ form, onChange }: CourseBasicProps) {
           value={form.level}
           options={COURSE_LEVELS}
           onChange={(value) => onChange("level", value)}
+          error={errors.level}
           hint="Choose the difficulty level."
+          disabled={disabled}
           required
         />
 
         <FloatingInput
-          label="Course price"
+          label="Course price (USD)"
           type="number"
-          value={form.price}
-          onChange={(event) => onChange("price", Number(event.target.value))}
-          hint="Set to 0 for a free course."
+          value={Number.isFinite(form.price) ? form.price : ""}
+          onChange={(event) => onChange("price", event.target.valueAsNumber)}
+          error={errors.price}
+          hint="Set to $0 for a free course."
           min={0}
+          max={LIMITS.PRICE_MAX_CENTS / 100}
           step={0.01}
+          disabled={disabled}
           required
         />
       </div>
-    </div>
+    </fieldset>
   );
 }

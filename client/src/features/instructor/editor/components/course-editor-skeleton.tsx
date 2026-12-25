@@ -10,7 +10,7 @@ export default function CourseEditorSkeleton() {
       aria-label="Loading course editor"
       className="min-h-screen bg-white pb-20"
     >
-      <span className="sr-only">Loading course editor...</span>
+      <output className="sr-only">Loading course editor</output>
 
       {/* Editor Header Skeleton */}
       <div className="border-b border-zinc-200 bg-white">
