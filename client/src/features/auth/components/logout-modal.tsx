@@ -94,11 +94,6 @@ export default function LogoutModal({ onClose, onConfirm }: LogoutModalProps) {
         event.preventDefault();
         handleClose();
       }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          handleClose();
-        }
-      }}
     >
       <div className="logout-modal-card">
         {/* Header */}
