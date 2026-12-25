@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+
 import { SearchIcon, XIcon } from "lucide-react";
 
 interface ExpandableSearchProps {
@@ -31,6 +32,14 @@ export default function ExpandableSearch({
     triggerRef.current?.focus();
   };
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape" && isExpanded) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSearch();
+    }
+  };
+
   useEffect(() => {
     if (!isExpanded) return;
 
@@ -51,18 +60,15 @@ export default function ExpandableSearch({
   return (
     <div
       ref={containerRef}
+      role="search"
+      aria-label="Course search"
       className={`expandable-search ${isExpanded ? "is-expanded" : ""}`}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          event.preventDefault();
-          closeSearch();
-        }
-      }}
     >
       <button
         ref={triggerRef}
         type="button"
         onClick={openSearch}
+        onKeyDown={handleKeyDown}
         aria-label="Open search"
         aria-expanded={isExpanded}
         className="expandable-search-trigger"
@@ -75,6 +81,7 @@ export default function ExpandableSearch({
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
         aria-label="Search courses"
         tabIndex={isExpanded ? 0 : -1}
@@ -84,6 +91,7 @@ export default function ExpandableSearch({
       <button
         type="button"
         onClick={closeSearch}
+        onKeyDown={handleKeyDown}
         aria-label="Clear and close search"
         tabIndex={isExpanded ? 0 : -1}
         className="expandable-search-close"

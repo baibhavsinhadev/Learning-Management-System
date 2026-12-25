@@ -301,11 +301,7 @@ export default function Navbar() {
 
           {/* Right Section */}
           <div className="flex shrink-0 items-center gap-2">
-            {isAuthLoading ? (
-              <span role="status" className="text-xs text-zinc-500">
-                Loading…
-              </span>
-            ) : user ? (
+            {user ? (
               <div ref={menuRef} className="relative">
                 {/* Avatar */}
                 <button

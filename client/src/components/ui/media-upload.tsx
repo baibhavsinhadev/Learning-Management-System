@@ -139,11 +139,7 @@ export default function MediaUpload({
 
       {uploading ? (
         /* Uploading state */
-        <div
-          className="media-upload-loading"
-          role="status"
-          aria-label={`Uploading ${type}`}
-        >
+        <div className="media-upload-loading" aria-busy="true">
           <div className="flex items-center gap-3">
             <div className="media-upload-icon">
               <LoaderCircleIcon className="size-5 animate-spin motion-reduce:animate-none" />
@@ -154,9 +150,9 @@ export default function MediaUpload({
                 {fileName || `Uploading ${type}`}
               </p>
 
-              <p className="mt-1 text-[11px] text-secondary/50">
+              <output className="mt-1 block text-[11px] text-secondary/50">
                 Uploading {type}...
-              </p>
+              </output>
             </div>
 
             {progress !== undefined && (
@@ -167,15 +163,16 @@ export default function MediaUpload({
           </div>
 
           {progress !== undefined && (
-            <div
-              className="media-upload-progress"
-              role="progressbar"
-              aria-label="Upload progress"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={uploadProgress}
-            >
+            <div className="media-upload-progress">
+              <progress
+                className="sr-only"
+                aria-label="Upload progress"
+                max={100}
+                value={uploadProgress}
+              />
+
               <div
+                aria-hidden="true"
                 className="media-upload-progress-fill"
                 style={{ width: `${uploadProgress}%` }}
               />

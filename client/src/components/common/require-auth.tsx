@@ -10,12 +10,13 @@ export default function RequireAuth({
   instructor?: boolean;
 }) {
   const { user, isAuthLoading, openAuthModal } = useAuth();
-  if (isAuthLoading)
+
+  if (isAuthLoading) {
     return (
-      <div role="status" className="p-8 text-center">
-        Restoring session…
-      </div>
+      <output className="block p-8 text-center">Restoring session…</output>
     );
+  }
+
   if (!user)
     return (
       <div className="p-12 text-center">

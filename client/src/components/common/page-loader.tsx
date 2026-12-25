@@ -11,9 +11,6 @@ export default function PageLoader({
 }: PageLoaderProps) {
   const loader = (
     <div
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
       className={`page-loader ${fullscreen ? "page-loader-fullscreen" : ""}`}
     >
       <div className="page-loader-content">
@@ -27,7 +24,7 @@ export default function PageLoader({
 
         <h2 className="page-loader-brand">GreatSkills</h2>
 
-        <p className="page-loader-message">{message}</p>
+        <output className="page-loader-message block">{message}</output>
       </div>
     </div>
   );
