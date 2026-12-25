@@ -50,3 +50,9 @@ export const refreshRateLimiter = createRateLimiter(
   env.REFRESH_RATE_LIMIT_MAX_REQUESTS,
   "Too many session refresh requests. Please try again later.",
 );
+
+export const playbackRateLimiter = createRateLimiter(
+  60 * 1000,
+  30,
+  "Too many playback requests. Please try again later.",
+);

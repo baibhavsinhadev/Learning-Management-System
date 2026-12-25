@@ -98,7 +98,7 @@ export function toInstructorLectureDTO(
 ): InstructorLectureDTO {
   return {
     ...toPublicLectureDTO(lecture),
-    videoUrl: lecture.video?.url ?? null,
+    hasVideo: Boolean(lecture.video?.publicId && lecture.video?.url),
   };
 }
 

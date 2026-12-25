@@ -20,3 +20,15 @@ export function getAuthContext(req: Request): AuthenticationContext {
 
   return req.auth;
 }
+
+export const optionalAuth: RequestHandler = async (req, _res, next) => {
+  const authorization = req.get("Authorization");
+  if (authorization === undefined) {
+    next();
+    return;
+  }
+
+  const accessToken = extractBearerToken(authorization);
+  req.auth = await authenticateAccessToken(accessToken);
+  next();
+};

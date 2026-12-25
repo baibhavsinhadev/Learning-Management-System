@@ -193,7 +193,7 @@ export interface InstructorCourseListResult {
 }
 
 export interface InstructorLectureDTO extends PublicLectureDTO {
-  videoUrl: string | null;
+  hasVideo: boolean;
 }
 
 export interface InstructorCourseDetailDTO extends CourseSummaryDTO {

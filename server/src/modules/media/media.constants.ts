@@ -53,6 +53,7 @@ export const MEDIA_MESSAGES = {
   INVALID_BOOLEAN: "Free preview must be true or false.",
 
   TEMP_STORAGE_FAILED: "Unable to prepare temporary upload storage.",
+  PLAYBACK_URL_FAILED: "Unable to prepare lecture playback.",
 } as const;
 
 export const MEDIA_UPLOAD_FIELDS = {
@@ -137,4 +138,9 @@ export const MEDIA_TEMP_CONFIG = {
   STALE_DIRECTORY_AGE_MS: 60 * 60 * 1000,
   RECOVERY_INTERVAL_MS: 15 * 60 * 1000,
   RECOVERY_BATCH_SIZE: 100,
+} as const;
+
+export const MEDIA_PLAYBACK_CONFIG = {
+  URL_TTL_SECONDS: 15 * 60,
+  SUPPORTED_FORMATS: ["mp4", "webm", "mov"],
 } as const;

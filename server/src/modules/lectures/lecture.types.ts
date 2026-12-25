@@ -6,6 +6,7 @@ import type {
   ICourseLecture,
   PublicLectureDTO,
   InstructorLectureDTO,
+  CourseStatus,
 } from "#app/modules/courses/course.types";
 
 import type {
@@ -93,4 +94,18 @@ export interface ReorderOwnedCourseLecturesOptions {
   instructorId: string;
   expectedLectureIds: string[];
   orderedLectureIds: string[];
+}
+
+export interface LecturePlaybackSource {
+  _id: Types.ObjectId;
+  instructor: Types.ObjectId;
+  status: CourseStatus;
+  lectures: ICourseLecture[];
+}
+
+export interface LecturePlaybackDTO {
+  lectureId: string;
+  playbackUrl: string;
+  expiresAt: string;
+  durationSeconds: number;
 }

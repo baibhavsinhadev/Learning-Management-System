@@ -1,0 +1,29 @@
+import { USER_ROLES } from "#app/constants/roles.constants";
+
+import { COURSE_STATUSES } from "#app/modules/courses/course.constants";
+
+import type { AuthenticationContext } from "#app/modules/auth/auth.types";
+
+import type {
+  ICourseLecture,
+  LecturePlaybackSource,
+} from "../lecture.types.js";
+
+export type LecturePlaybackAccess =
+  "owner" | "free_preview" | "hidden" | "forbidden";
+
+export function resolveLecturePlaybackAccess(
+  course: LecturePlaybackSource,
+  lecture: ICourseLecture,
+  auth?: AuthenticationContext,
+): LecturePlaybackAccess {
+  const isOwner =
+    auth?.user.role === USER_ROLES.INSTRUCTOR &&
+    auth.userId === course.instructor.toString();
+
+  if (isOwner) return "owner";
+  if (course.status !== COURSE_STATUSES.PUBLISHED) return "hidden";
+  if (lecture.freePreview === true) return "free_preview";
+
+  return "forbidden";
+}

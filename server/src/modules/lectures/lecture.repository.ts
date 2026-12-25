@@ -16,6 +16,7 @@ import type {
   DeletedLectureSource,
   ReplaceOwnedLectureVideoOptions,
   ReorderOwnedCourseLecturesOptions,
+  LecturePlaybackSource,
 } from "./lecture.types.js";
 
 export async function appendOwnedCourseLecture(
@@ -264,5 +265,23 @@ export async function reorderOwnedCourseLectures(
   )
     .select("_id lectures")
     .lean<LectureCurriculumSource>()
+    .exec();
+}
+
+export async function findLecturePlaybackSource(
+  courseId: string,
+  lectureId: string,
+): Promise<LecturePlaybackSource | null> {
+  if (!isObjectIdOrHexString(courseId) || !isObjectIdOrHexString(lectureId)) {
+    return null;
+  }
+
+  return Course.findOne({
+    _id: courseId,
+    "lectures._id": lectureId,
+  })
+    .select("_id instructor status lectures.$")
+    .read("primary")
+    .lean<LecturePlaybackSource>()
     .exec();
 }

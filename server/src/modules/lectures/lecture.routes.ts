@@ -1,7 +1,8 @@
 import { Router } from "express";
 
 import { noCacheMiddleware } from "#app/middlewares/no-cache.middleware";
-import { requireAuth } from "#app/middlewares/auth.middleware";
+import { playbackRateLimiter } from "#app/middlewares/rate-limit.middleware";
+import { optionalAuth, requireAuth } from "#app/middlewares/auth.middleware";
 import { requireInstructor } from "#app/middlewares/role.middleware";
 import { requireCourseOwnership } from "#app/middlewares/course-ownership.middleware";
 
@@ -22,6 +23,7 @@ import {
   replaceVideoController,
   deleteLectureController,
   reorderLecturesController,
+  getPlaybackController,
 } from "./controllers/index.js";
 
 import {
@@ -34,6 +36,15 @@ import {
 const router = Router();
 
 router.use(noCacheMiddleware);
+
+// Authorize lecture playback
+router.get(
+  "/:courseId/lectures/:lectureId/playback",
+  playbackRateLimiter,
+  optionalAuth,
+  validate({ params: lectureParamsSchema }),
+  getPlaybackController,
+);
 
 // Create lecture
 router.post(

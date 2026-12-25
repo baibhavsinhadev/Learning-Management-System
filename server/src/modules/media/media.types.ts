@@ -123,3 +123,14 @@ export interface CommitMediaUploadIdentity {
 export interface ClaimedMediaUploadIntent extends IMediaUploadIntent {
   reconciliationLockToken: string;
 }
+
+export interface CreatePlaybackUrlInput {
+  courseId: string;
+  publicId: string;
+  originalUrl: string;
+}
+
+export interface MediaPlaybackResult {
+  playbackUrl: string;
+  expiresAt: string;
+}

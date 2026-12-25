@@ -53,4 +53,7 @@ export const LECTURE_MESSAGES = {
 
   REORDER_CONFLICT:
     "The curriculum has changed. Refresh the course and try reordering again.",
+
+  PLAYBACK_SUCCESS: "Lecture playback authorized successfully.",
+  PLAYBACK_FORBIDDEN: "You do not have access to this lecture.",
 } as const;

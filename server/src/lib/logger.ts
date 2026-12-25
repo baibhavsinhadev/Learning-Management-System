@@ -68,6 +68,11 @@ const loggerOptions: LoggerOptions = {
 
       "config.CLOUDINARY_API_KEY",
       "config.CLOUDINARY_API_SECRET",
+
+      "playbackUrl",
+      "*.playbackUrl",
+      "data.playbackUrl",
+      "res.body.data.playbackUrl",
     ],
 
     censor: "[REDACTED]",
