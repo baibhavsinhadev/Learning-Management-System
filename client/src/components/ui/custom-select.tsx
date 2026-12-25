@@ -250,6 +250,7 @@ export default function CustomSelect<T extends string>({
                 <div
                   key={option.value}
                   id={`${listboxId}-option-${index}`}
+                  tabIndex={index}
                   role="option"
                   aria-selected={isSelected}
                   aria-disabled={option.disabled}

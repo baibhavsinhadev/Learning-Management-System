@@ -388,3 +388,23 @@
     @apply px-4;
   }
 }
+
+/* ========================================
+   INSTRUCTOR COURSE STATUS
+======================================== */
+
+.instructor-course-status {
+  @apply inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium;
+}
+
+.instructor-course-status-dot {
+  @apply size-1.5 shrink-0 rounded-full bg-current;
+}
+
+.instructor-course-status.is-published {
+  @apply bg-emerald-50 text-emerald-700;
+}
+
+.instructor-course-status.is-draft {
+  @apply bg-zinc-100 text-zinc-600;
+}
