@@ -18,6 +18,7 @@ import { initializePasswordUtilities } from "#app/modules/auth/utils/password";
 import { User } from "#app/modules/users/user.model";
 import { Session } from "./modules/sessions/session.model.js";
 import { Course } from "./modules/courses/course.model.js";
+import { MediaUploadIntent } from "./modules/media/media-upload-intent.model.js";
 
 import {
   startMediaCleanupWorker,
@@ -137,6 +138,7 @@ async function startServer(): Promise<void> {
   );
 
   await MediaCleanup.init();
+  await MediaUploadIntent.init();
   if (isCloudinaryConfigured) {
     startMediaCleanupWorker();
   }

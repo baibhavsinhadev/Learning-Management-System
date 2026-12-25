@@ -4,6 +4,8 @@ import type {
   MEDIA_RESOURCE_TYPES,
   MEDIA_DELIVERY_TYPES,
   MEDIA_CLEANUP_STATUS_VALUES,
+  MEDIA_UPLOAD_INTENT_STATUSES,
+  MEDIA_UPLOAD_PURPOSES,
 } from "./media.constants.js";
 
 import type { CourseMedia } from "#app/modules/courses/course.types";
@@ -60,4 +62,45 @@ export interface IMediaCleanup extends DeleteMediaInput {
   completedAt: Date | null;
   created_at: Date;
   updated_at: Date;
+}
+
+export type MediaUploadIntentStatus =
+  (typeof MEDIA_UPLOAD_INTENT_STATUSES)[keyof typeof MEDIA_UPLOAD_INTENT_STATUSES];
+
+export type MediaUploadPurpose =
+  (typeof MEDIA_UPLOAD_PURPOSES)[keyof typeof MEDIA_UPLOAD_PURPOSES];
+
+export interface ReserveMediaUploadInput {
+  courseId: string;
+  instructorId: string;
+  purpose: MediaUploadPurpose;
+  lectureId?: string;
+}
+
+export interface CreateMediaUploadIntentInput extends DeleteMediaInput {
+  courseId: string;
+  instructorId: string;
+  purpose: MediaUploadPurpose;
+  lectureId?: string;
+}
+
+export interface IMediaUploadIntent extends DeleteMediaInput {
+  _id: Types.ObjectId;
+  courseId: Types.ObjectId;
+  instructorId: Types.ObjectId;
+  lectureId: Types.ObjectId | null;
+  purpose: MediaUploadPurpose;
+  status: MediaUploadIntentStatus;
+  leaseExpiresAt: Date;
+  uploadedAt: Date | null;
+  committedAt: Date | null;
+  abandonedAt: Date | null;
+  cleanedAt: Date | null;
+  expiresAt: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface ReservedMediaUpload extends DeleteMediaInput {
+  intentId: string;
 }

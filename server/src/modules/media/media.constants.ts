@@ -95,3 +95,31 @@ export const MEDIA_CLEANUP_CONFIG = {
   BATCH_SIZE: 10,
   COMPLETED_RETENTION_SECONDS: 7 * 24 * 60 * 60,
 } as const;
+
+export const MEDIA_UPLOAD_INTENT_MODEL_NAME = "MediaUploadIntent";
+export const MEDIA_UPLOAD_INTENT_COLLECTION = "media_upload_intents";
+
+export const MEDIA_UPLOAD_INTENT_STATUSES = {
+  PENDING: "pending",
+  UPLOADED: "uploaded",
+  COMMITTED: "committed",
+  ABANDONED: "abandoned",
+  CLEANED: "cleaned",
+} as const;
+
+export const MEDIA_UPLOAD_INTENT_STATUS_VALUES = Object.values(
+  MEDIA_UPLOAD_INTENT_STATUSES,
+);
+
+export const MEDIA_UPLOAD_PURPOSES = {
+  COURSE_THUMBNAIL: "course_thumbnail",
+  LECTURE_CREATION: "lecture_creation",
+  LECTURE_REPLACEMENT: "lecture_replacement",
+} as const;
+
+export const MEDIA_UPLOAD_PURPOSE_VALUES = Object.values(MEDIA_UPLOAD_PURPOSES);
+
+export const MEDIA_UPLOAD_INTENT_CONFIG = {
+  LEASE_DURATION_MS: 30 * 60 * 1000,
+  TERMINAL_RETENTION_SECONDS: 30 * 24 * 60 * 60,
+} as const;
